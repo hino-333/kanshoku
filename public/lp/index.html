@@ -9,7 +9,7 @@
 <link rel="icon" href="../assets/icons/app.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700&family=Yusei+Magic&display=swap">
 <link rel="preload" as="image" href="img/story/hand-pc.webp" media="(min-aspect-ratio: 85/100)">
 <link rel="preload" as="image" href="img/story/hand-sp.webp" media="(max-aspect-ratio: 85/100)">
 <style>
@@ -67,8 +67,10 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 /* 封筒の紙：拡大しない層に置いて いつも画面ぜんぶを覆う（拡大した絵の中に置くと端がずれて白が見えるため） */
 .kraft{position:absolute;inset:0;opacity:0;pointer-events:none;background:url(img/story/kraft-pc.webp) center/cover no-repeat}
 .is-sp .kraft{background-image:url(img/story/kraft-sp.webp)}
-.scene__line{position:absolute;overflow:visible;pointer-events:none}
-.scene__line path{fill:none;stroke:var(--ink);stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+.scene__write{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+/* 封筒の宛名（手書きの字） */
+.scene__write text{font-family:'Yusei Magic',var(--font);fill:var(--ink);stroke:var(--ink);paint-order:stroke;stroke-linejoin:round}
+.scene__write .mask-stroke{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round}
 
 .hand{position:absolute;left:0;top:0;will-change:transform}
 .hand__shake{position:relative}
@@ -201,8 +203,14 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
       <div class="kraft" id="kraft" aria-hidden="true"></div>
 
       <div class="scene" id="scene2">
-        <svg class="scene__line" id="lineSvg" aria-hidden="true">
-          <g id="lineG"><path id="linePath" d="M 31.0464 0 C 31.0464 0 1.5975 18.413 0.0464 52.5 C -1.7135 91.1756 47.189 74.9561 43.5464 113.5 C 40.6925 143.699 13.7102 136.1888 12.5465 166.5 C 11.0522 205.4187 56.6899 217.0529 56.5465 256 C 56.4195 290.4589 30.5464 339.5 30.5464 339.5"/></g>
+        <!-- 宛名：「漢寺 好美」は最初から書いてあり 「御」のぎょうにんべんだけをペンで書いて手が止まる -->
+        <svg class="scene__write" id="lineSvg" aria-hidden="true">
+          <defs>
+            <mask id="gyoMask" maskUnits="userSpaceOnUse"><g id="gyoMaskG"></g></mask>
+            <clipPath id="gyoClip"><path id="gyoClipPath"/></clipPath>
+          </defs>
+          <g id="nameG"></g>
+          <g clip-path="url(#gyoClip)"><text id="gyo" mask="url(#gyoMask)" text-anchor="middle" dominant-baseline="central">御</text></g>
         </svg>
 
         <div class="hand" id="hand">
@@ -257,7 +265,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     bg: 'img/story/bg-pc.webp', hand: 'img/story/hand-pc.webp', handW: 1015, handH: 1309,
     tip: { x: 44, y: 321 },
     start: { x: 644, y: -74 },
-    line: { x: 592.95, y: 282.5, k: 1 },
+    write: { x: 622, y: 180, s: 72 },
     sweat: [{ x: 558, y: 304, w: 97, h: 116 }, { x: 445, y: 420, w: 97, h: 116 }],
   };
   const SP = {
@@ -265,7 +273,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     bg: 'img/story/bg-sp.webp', hand: 'img/story/hand-sp.webp', handW: 668, handH: 725,
     tip: { x: 42, y: 248 },
     start: { x: 140.54, y: 20.72 },
-    line: { x: 184, y: 330, k: 0.6 },
+    write: { x: 120, y: 200, s: 48 },
     sweat: [{ x: 190, y: 192, w: 44, h: 52 }, { x: 136, y: 116, w: 40, h: 48 }],
   };
 
@@ -281,7 +289,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   const story = $('story'), stage = $('stage'), scene = $('scene'), scene2 = $('scene2');
   const scenes = [scene, scene2];   // 奥（封筒の絵）と手前（線・手・字）を同じように動かす
   const bg = $('bg'), hand = $('hand'), handImg = $('handImg');
-  const lineSvg = $('lineSvg'), lineG = $('lineG'), path = $('linePath');
+  const lineSvg = $('lineSvg'), nameG = $('nameG'), gyo = $('gyo'), gyoMaskG = $('gyoMaskG'), gyoClipPath = $('gyoClipPath');
   const sweats = [$('sweat1'), $('sweat2')];
   const cap1 = $('cap1'), cap2 = $('cap2'), are = $('are');
   const fades = [...cap2.querySelectorAll('.fade')];
@@ -290,8 +298,15 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   const sideDots = [...are.querySelectorAll('.ell i:not(#dot)')];
   const ghosts = [...document.querySelectorAll('.ghost')];   // 左右の丸を画面の大きさで描いたもの
   const hero = $('hero'), heroBox = $('heroBox'), heroWavePath = $('heroWavePath');
-  const len = path.getTotalLength();
-  path.style.strokeDasharray = len;
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  /* 「御」のぎょうにんべんの3画（字の箱に対する割合 [始点x,始点y,終点x,終点y]）
+     マスクの太い線がこの順に伸びて 字の左側だけが少しずつ見える */
+  const GYO = [[0.25, 0.13, 0.08, 0.40], [0.26, 0.42, 0.07, 0.68], [0.20, 0.52, 0.20, 0.98]];
+  // 見せるのは字の左側だけ（右側の「卸」は見せない 1画目の上だけ少し右まで）
+  const GYO_CLIP = [[-1, -1], [0.31, -1], [0.31, 0.235], [0.27, 0.235], [0.27, 2], [-1, 2]];
+  // 書く時間の割り振り（1画目 → ペンを移す → 2画目 → 移す → 3画目）
+  const GYO_T = [[0, 0.26], [0.34, 0.62], [0.70, 1]];
+  let strokes = [], maskPaths = [];
 
   let cfg = null;
   let base = { x: 0, y: 0, s: 1 };   // 画面に合わせたときの位置と倍率
@@ -309,12 +324,39 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     handImg.src = c.hand; handImg.width = c.handW; handImg.height = c.handH;
     handImg.style.width = c.handW + 'px'; handImg.style.height = c.handH + 'px';
     c.sweat.forEach((s, i) => Object.assign(sweats[i].style, { left: s.x + 'px', top: s.y + 'px', width: s.w + 'px', height: s.h + 'px' }));
-    const k = c.line.k;
-    Object.assign(lineSvg.style, { left: c.line.x + 'px', top: c.line.y + 'px' });
-    lineSvg.setAttribute('width', 57 * k); lineSvg.setAttribute('height', 340 * k);
-    lineG.setAttribute('transform', `scale(${k})`);
+    // 宛名を縦に並べる（漢寺 と 好美 のあいだ 名前と御のあいだは少しあける）
+    const W = c.write, sz = W.s;
+    lineSvg.setAttribute('width', c.w); lineSvg.setAttribute('height', c.h);
+    nameG.textContent = '';
+    let y = W.y;
+    [['漢', 0], ['寺', 0], ['好', 0.4], ['美', 0]].forEach(([ch, gap]) => {
+      y += gap * sz;
+      const t = document.createElementNS(SVGNS, 'text');
+      t.setAttribute('x', W.x); t.setAttribute('y', y + sz / 2);
+      t.setAttribute('font-size', sz); t.setAttribute('text-anchor', 'middle'); t.setAttribute('dominant-baseline', 'central');
+      t.style.strokeWidth = sz * 0.045;                    // 絵の線に合わせて少し太くする
+      t.textContent = ch;
+      nameG.appendChild(t);
+      y += sz;
+    });
+    y += 0.5 * sz;
+    const gx = W.x - sz / 2, gy = y;                       // 「御」の字の箱の左上
+    gyo.setAttribute('x', W.x); gyo.setAttribute('y', gy + sz / 2); gyo.setAttribute('font-size', sz);
+    gyo.style.strokeWidth = sz * 0.045;
+    gyoClipPath.setAttribute('d', 'M' + GYO_CLIP.map(([x, yy]) => `${gx + x * sz} ${gy + yy * sz}`).join('L') + 'Z');
+    strokes = GYO.map(([ax, ay, bx, by]) => ({ a: { x: gx + ax * sz, y: gy + ay * sz }, b: { x: gx + bx * sz, y: gy + by * sz } }));
+    gyoMaskG.textContent = '';
+    maskPaths = strokes.map(({ a, b }) => {
+      const m = document.createElementNS(SVGNS, 'path');
+      m.setAttribute('class', 'mask-stroke');
+      m.setAttribute('d', `M${a.x} ${a.y}L${b.x} ${b.y}`);
+      m.setAttribute('pathLength', 1);
+      m.style.strokeWidth = sz * 0.2;
+      m.style.strokeDasharray = '1 2';
+      gyoMaskG.appendChild(m);
+      return m;
+    });
     heroWavePath.setAttribute('d', (c === SP ? HERO.sp : HERO.pc).wave);
-    path.style.strokeWidth = 16;
   }
 
   function fit() {
@@ -329,10 +371,22 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     update();
   }
 
-  // 線の上の点（シーンの座標）
-  function pointAt(t) {
-    const p = path.getPointAtLength(len * t), k = cfg.line.k;
-    return { x: cfg.line.x + p.x * k, y: cfg.line.y + p.y * k };
+  // ぎょうにんべんを書いている途中のペン先（シーンの座標）と 各画の見えている割合
+  function writeAt(t) {
+    const shown = GYO_T.map(([a, b]) => span(t, a, b));
+    let tip = strokes[0].a;
+    for (let i = 0; i < GYO_T.length; i++) {
+      const [a, b] = GYO_T[i], s = strokes[i];
+      if (t >= a && t <= b) { const k = shown[i]; tip = { x: s.a.x + (s.b.x - s.a.x) * k, y: s.a.y + (s.b.y - s.a.y) * k }; break; }
+      const next = strokes[i + 1];
+      if (next && t > b && t < GYO_T[i + 1][0]) {          // 次の画の書き始めへペンを移す
+        const k = ease(span(t, b, GYO_T[i + 1][0]));
+        tip = { x: s.b.x + (next.a.x - s.b.x) * k, y: s.b.y + (next.a.y - s.b.y) * k };
+        break;
+      }
+      if (t > b) tip = s.b;
+    }
+    return { tip, shown };
   }
 
   function scrolled() {
@@ -363,7 +417,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 
   /* 進み方（画面いくつ分スクロールしたか）
      0〜3.1   はじまり→ペンが動く→手が震えて汗が出る
-     2.9〜4.2 「あれ…？」に寄っていく まわりの字とうねうねはじわじわ消える
+     2.9〜4.2 「あれ…？」に寄っていく まわりの字と宛名はじわじわ消える
      4.2〜4.8 「あれ…？」が画面いっぱい 真ん中の丸がぴょんぴょん跳ねる
      4.8〜6.3 「…」の真ん中の丸に寄っていく 丸はだんだん白くなる ほかの字は消える
      6.3〜    （ここから先はスクロールしなくても自動で進む 時間は秒）
@@ -415,18 +469,20 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     const vw = stage.clientWidth, vh = viewH();
     const u = scrolled() / vh;                                 // 画面いくつ分スクロールしたか
     const p = clamp(u / 3.1);
-    const begin = pointAt(0);
+    const begin = strokes[0].a;
     const startTip = { x: cfg.start.x + cfg.tip.x, y: cfg.start.y + cfg.tip.y };
 
-    // 1 ペンを紙に下ろす → 2 線をなぞる
+    // 1 ペンを紙に下ろす → 2 「御」のぎょうにんべんだけ書いて 手が止まる
     const t1 = ease(span(p, 0.08, 0.2));
-    const t2 = span(p, 0.2, 0.64);
-    let tip;
-    if (t2 <= 0) tip = { x: startTip.x + (begin.x - startTip.x) * t1, y: startTip.y + (begin.y - startTip.y) * t1 };
-    else tip = pointAt(t2);
+    const t2 = span(p, 0.2, 0.5);
+    const w = writeAt(t2);
+    // 書き終えたらペン先を少し右上に浮かせて止まる（書いたところがペンに隠れないように）
+    const lift = ease(span(p, 0.5, 0.6)), sz = cfg.write.s;
+    const tip = t2 <= 0 ? { x: startTip.x + (begin.x - startTip.x) * t1, y: startTip.y + (begin.y - startTip.y) * t1 }
+      : { x: w.tip.x + 0.6 * sz * lift, y: w.tip.y - 0.2 * sz * lift };
     hand.style.transform = `translate(${tip.x - cfg.tip.x}px,${tip.y - cfg.tip.y}px)`;
-    path.style.strokeDashoffset = len * (1 - t2);
-    path.style.opacity = t2 > 0 ? 1 - span(u, 3.0, 3.8) : 0;   // 寄っていくときは線も消える
+    maskPaths.forEach((m, i) => { m.style.strokeDashoffset = 1 - w.shown[i]; m.style.visibility = w.shown[i] > 0 ? '' : 'hidden'; });
+    lineSvg.style.opacity = 1 - span(u, 3.0, 3.8);           // 寄っていくときは宛名も消える
 
     // ことば
     cap1.style.opacity = 1 - span(p, 0.06, 0.16);
