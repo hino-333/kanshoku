@@ -228,7 +228,7 @@
   width: 24px;
   height: 24px;
 }
-/* もどるは カードの「進む」矢印と同じ形と色（線の太さは2px） */
+/* もどるは カードの「進む」矢印と同じ形と色 */
 .icon-btn .icon--back {
   width: 24px;
   height: 24px;
