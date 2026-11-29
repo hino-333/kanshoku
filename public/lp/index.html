@@ -203,7 +203,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
       <div class="kraft" id="kraft" aria-hidden="true"></div>
 
       <div class="scene" id="scene2">
-        <!-- 宛名：「漢寺 好美」は最初から書いてあり 「御」のぎょうにんべんだけをペンで書いて手が止まる -->
+        <!-- 宛名：「漢寺大学 学生課」は最初から書いてあり 「御」のぎょうにんべんだけをペンで書いて手が止まる -->
         <svg class="scene__write" id="lineSvg" aria-hidden="true">
           <defs>
             <mask id="gyoMask" maskUnits="userSpaceOnUse"><g id="gyoMaskG"></g></mask>
@@ -265,7 +265,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     bg: 'img/story/bg-pc.webp', hand: 'img/story/hand-pc.webp', handW: 1015, handH: 1309,
     tip: { x: 44, y: 321 },
     start: { x: 644, y: -74 },
-    write: { x: 622, y: 180, s: 72 },
+    write: { x: 622, y: 168, s: 56 },
     sweat: [{ x: 558, y: 304, w: 97, h: 116 }, { x: 445, y: 420, w: 97, h: 116 }],
   };
   const SP = {
@@ -273,7 +273,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     bg: 'img/story/bg-sp.webp', hand: 'img/story/hand-sp.webp', handW: 668, handH: 725,
     tip: { x: 42, y: 248 },
     start: { x: 140.54, y: 20.72 },
-    write: { x: 120, y: 200, s: 48 },
+    write: { x: 120, y: 196, s: 40 },
     sweat: [{ x: 190, y: 192, w: 44, h: 52 }, { x: 136, y: 116, w: 40, h: 48 }],
   };
 
@@ -324,12 +324,12 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     handImg.src = c.hand; handImg.width = c.handW; handImg.height = c.handH;
     handImg.style.width = c.handW + 'px'; handImg.style.height = c.handH + 'px';
     c.sweat.forEach((s, i) => Object.assign(sweats[i].style, { left: s.x + 'px', top: s.y + 'px', width: s.w + 'px', height: s.h + 'px' }));
-    // 宛名を縦に並べる（漢寺 と 好美 のあいだ 名前と御のあいだは少しあける）
+    // 宛名を縦に並べる（漢寺大学 と 学生課 のあいだ 宛名と御のあいだは少しあける）
     const W = c.write, sz = W.s;
     lineSvg.setAttribute('width', c.w); lineSvg.setAttribute('height', c.h);
     nameG.textContent = '';
     let y = W.y;
-    [['漢', 0], ['寺', 0], ['好', 0.4], ['美', 0]].forEach(([ch, gap]) => {
+    [['漢', 0], ['寺', 0], ['大', 0], ['学', 0], ['学', 0.4], ['生', 0], ['課', 0]].forEach(([ch, gap]) => {
       y += gap * sz;
       const t = document.createElementNS(SVGNS, 'text');
       t.setAttribute('x', W.x); t.setAttribute('y', y + sz / 2);
