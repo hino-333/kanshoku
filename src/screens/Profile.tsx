@@ -63,7 +63,7 @@ export function ProfileScreen() {
                         <span className="sr-only">新しいなまえ</span>
                         <input value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={12} autoFocus enterKeyHint="done" />
                       </label>
-                      <button type="submit" className="btn btn--sm btn--primary" disabled={!draft.trim()}>
+                      <button type="submit" className="btn btn--sm" disabled={!draft.trim()}>
                         決定
                       </button>
                     </form>
