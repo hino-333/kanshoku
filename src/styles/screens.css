@@ -870,8 +870,33 @@
   box-shadow: var(--shadow-float);
   pointer-events: none;
 }
+/* 書き順：字ごとのカード（押すともう一度書く） */
+.stroke-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stroke-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 8px 8px 12px;
+  border: 0;
+  border-radius: var(--r-m);
+  background: var(--surface-warm);
+}
 .stroke-img {
   width: 100%;
+  aspect-ratio: 1;
+}
+.stroke-credit,
+.demo-note__credit {
+  white-space: pre-line;
 }
 
 /* ============================================================ あつめた漢字（Figma 06 改善案が全画面の基準） */

@@ -239,14 +239,22 @@ describe('検索', () => {
 });
 
 describe('データ', () => {
-  it('30〜50語で、例文に見出し語が含まれる', () => {
-    expect(WORDS.length).toBeGreaterThanOrEqual(30);
-    expect(WORDS.length).toBeLessThanOrEqual(50);
+  it('300語以上で、例文に見出し語が含まれる', () => {
+    expect(WORDS.length).toBeGreaterThanOrEqual(300);
+    expect(new Set(WORDS.map((w) => w.surface)).size).toBe(WORDS.length);
     expect(new Set(WORDS.map((w) => w.id)).size).toBe(WORDS.length);
     for (const w of WORDS) {
       expect(w.example.includes(w.surface), w.surface).toBe(true);
       expect(/^[ぁ-ゖー]+$/.test(w.reading), w.reading).toBe(true);
       for (const m of w.misreadings ?? []) expect(m).not.toBe(w.reading);
+      expect(['大学', 'バイト', '仕事', 'くらし']).toContain(w.scene);
+      expect(/[、。]/.test(w.meaning + w.example), w.surface).toBe(false);
+    }
+  });
+  it('同じ読みの語は たがいに結ばれている', () => {
+    for (const w of WORDS) {
+      const same = WORDS.filter((o) => o.id !== w.id && o.reading === w.reading);
+      for (const o of same) expect(w.homophones, `${w.surface}→${o.surface}`).toContain(o.id);
     }
   });
   it('使う漢字すべてに画数がある', () => {

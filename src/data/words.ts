@@ -1,10 +1,13 @@
-// デモ用の収録語（50語） 出典と確認方法は docs/DATA_SOURCES.md を参照
-// ・読みは一般的な国語辞典の見出しの読み
+// 収録語 出典と確認方法は docs/DATA_SOURCES.md を参照
+// ・このファイルは はじめに手で作った49語（読みまちがいの選択肢も手作り）
+// ・追加の語は words.more.ts（data-src/words-more.tsv から scripts/build-words.mjs で作る）
+// ・読みは一般的な国語辞典の見出しの読み（全語 JMdict と照合ずみ）
 // ・意味は このアプリ用に書き下ろした短い要約（辞書本文の転載ではありません）
 // ・例文は 大学・バイト・仕事・くらしの場面を想定した作例です
 // ・画数と部首は Unicode Unihan（kTotalStrokes / kRSUnicode）と照合できる値です
 //   部首の分類が辞書によって分かれる字は 部首を空欄にしています
-// ・書き順データは未収録です（根拠のない書き順は表示しません）
+// ・書き順は public/strokes/<16進>.svg（KanjiVG から作成）
+import { KANJI_MORE, PARTS_MORE, WORDS_MORE } from './words.more';
 
 export type Scene = '大学' | 'バイト' | '仕事' | 'くらし';
 
@@ -21,8 +24,6 @@ export interface Word {
   misreadings?: string[];
   /** 同じ読みで意味が違う語の ID */
   homophones?: string[];
-  /** 書き順の画像（確認済みデータがある場合のみ public/ からのパス） */
-  strokeOrder?: string;
 }
 
 export interface KanjiInfo {
@@ -31,7 +32,7 @@ export interface KanjiInfo {
   radicalName?: string;
 }
 
-export const WORDS: Word[] = [
+const BASE_WORDS: Word[] = [
   // ---------------- 大学
   { id: 'w_shimekiri', surface: '締め切り', reading: 'しめきり', meaning: '受け付けや作業を終える最後の期限', example: 'レポートの締め切りは金曜の正午だ', scene: '大学', level: 1, misreadings: ['しめぎり', 'ていきり', 'とじきり'] },
   { id: 'w_kakunin', surface: '確認', reading: 'かくにん', meaning: '本当にそうかはっきり確かめること', example: '提出前に名前の書き忘れがないか確認する', scene: '大学', level: 1, misreadings: ['こうにん', 'かくじん', 'かくみと'] },
@@ -90,7 +91,7 @@ export const WORDS: Word[] = [
   { id: 'w_igai_unexpected', surface: '意外', reading: 'いがい', meaning: '思っていたこととちがうようす', example: '初めての面接は意外と落ち着いて話せた', scene: 'くらし', level: 1, homophones: ['w_igai_except'] },
 ];
 
-export const KANJI: Record<string, KanjiInfo> = {
+const BASE_KANJI: Record<string, KanjiInfo> = {
   締: { strokes: 15, radical: '糸', radicalName: 'いとへん' },
   切: { strokes: 4, radical: '刀', radicalName: 'かたな' },
   確: { strokes: 15, radical: '石', radicalName: 'いしへん' },
@@ -191,6 +192,22 @@ export const KANJI: Record<string, KanjiInfo> = {
   意: { strokes: 13, radical: '心', radicalName: 'こころ' },
 };
 
+/** 画数・部首（手で確かめた49語の字を優先） */
+export const KANJI: Record<string, KanjiInfo> = { ...KANJI_MORE, ...BASE_KANJI };
+
+export const WORDS: Word[] = [...BASE_WORDS, ...WORDS_MORE];
+
+// 同じ読みの語どうしを結ぶ（意味をえらぶ問題で まぎらわしい選択肢にする）
+for (const w of WORDS) {
+  const same = WORDS.filter((o) => o.id !== w.id && o.reading === w.reading).map((o) => o.id);
+  if (same.length) w.homophones = [...new Set([...(w.homophones ?? []), ...same])];
+}
+
+/** 書き順の絵（public/strokes/ の中） */
+export function strokeUrl(ch: string): string {
+  return `strokes/${ch.codePointAt(0)!.toString(16).padStart(5, '0')}.svg`;
+}
+
 /** 漢字（CJK統合漢字）かどうか */
 export function isKanji(ch: string): boolean {
   return /[㐀-鿿豈-﫿々]/.test(ch);
@@ -203,7 +220,7 @@ export const WORD_BY_ID: Record<string, Word> = Object.fromEntries(WORDS.map((w)
  * ・左右や上下にきれいに分かれる字だけ入れる
  * ・ない字は 部首と画数をヒントにする
  */
-export const PARTS: Record<string, [string, string]> = {
+const BASE_PARTS: Record<string, [string, string]> = {
   締: ['糸', '帝'], 切: ['七', '刀'], 確: ['石', '隺'], 認: ['言', '忍'], 提: ['扌', '是'],
   概: ['木', '既'], 要: ['西', '女'], 講: ['言', '冓'], 義: ['羊', '我'], 論: ['言', '侖'],
   刻: ['亥', '刂'], 奨: ['将', '大'], 積: ['禾', '責'], 的: ['白', '勺'], 唆: ['口', '夋'],
@@ -217,3 +234,6 @@ export const PARTS: Record<string, [string, string]> = {
   感: ['咸', '心'], 謝: ['言', '射'], 約: ['糸', '勺'], 鑑: ['金', '監'], 雰: ['雨', '分'],
   囲: ['囗', '井'], 意: ['音', '心'], 録: ['金', '彔'], 恐: ['巩', '心'],
 };
+
+/** ヒントの部品（手で選んだものを優先） */
+export const PARTS: Record<string, [string, string]> = { ...PARTS_MORE, ...BASE_PARTS };

@@ -1,23 +1,40 @@
 # データ・素材の出典とライセンス
 
-## 漢字データ（`src/data/words.ts`）
+## 漢字データ（`src/data/words.ts` と `src/data/words.more.ts`）
 
-デモ用に、大学・バイト・仕事・くらしの場面でよく使う **49語** を収録しています。外部の辞書には接続していません。
+大学・バイト・仕事・くらしの場面でよく使う **322語** を収録しています。外部の辞書には接続していません（すべて端末の中で検索します）。
+
+- `src/data/words.ts`：はじめに手で作った49語
+- `src/data/words.more.ts`：追加の273語。`data-src/words-more.tsv` を直して `scripts/build-words.mjs` で作り直します（手で直さない）
 
 | 項目 | 内容 | 確認方法 |
 |---|---|---|
-| 見出し語・読み | 一般的な国語辞典の見出しと同じ表記・読み | 国語辞典（例：『大辞林』『明鏡国語辞典』など）の見出しで確認できます |
-| 意味 | このアプリのために書き下ろした短い要約。辞書の本文は転載していません | 上記の辞書の語義と照らし合わせて確認できます |
-| 例文 | このアプリのための作例（大学生活・バイト・仕事を想定） | — |
-| 読みまちがいの選択肢 | よくある誤読（例：雰囲気→ふいんき）。出題の選択肢にだけ使います | — |
-| 画数・部首 | Unicode Unihan データベースの `kTotalStrokes`（画数）と `kRSUnicode`（部首）で照合できる値。部首の分類が辞書によって分かれる字（「当」）は空欄にしています | https://www.unicode.org/charts/unihan.html |
-| 書き順 | **未収録**。根拠のある書き順データがないため、「書き順を見る」ボタンは表示していません | — |
+| 見出し語・読み | **全322語の「見出し＋読み」の組み合わせが JMdict にあることをプログラムで確認**（ない組み合わせがあると作り直しが止まる） | JMdict（EDRDG） |
+| 意味 | このアプリのために書き下ろした短い要約。辞書の本文は転載していません | 国語辞典の語義と照らし合わせて確認できます |
+| 例文 | このアプリのための作例（大学生活・バイト・仕事・くらしを想定）。見出し語が必ず入っていることを自動テストで確認 | — |
+| 読みまちがいの選択肢 | 手作りの49語：よくある誤読（例：雰囲気→ふいんき）。追加の語：KANJIDIC2 の音読み・訓読みから自動で作ったもの（ほかの音読み・にごる／にごらない・のばす音など）。JMdict にある正しい読みは選択肢に入れません | — |
+| 画数 | 手作りの49語の字：Unicode Unihan の `kTotalStrokes`。追加の字：KANJIDIC2 の画数 | https://www.unicode.org/charts/unihan.html ／ KANJIDIC2 |
+| 部首 | 手作りの49語の字：Unihan の `kRSUnicode`（部首の分類が辞書によって分かれる字「当」は空欄）。追加の字：KanjiVG の部首の印（`kvg:radical="general"`）。部首の呼び名は よく使われる名前だけを入れ「月（つき・にくづき）」のように分かれるものは字だけ表示 | KanjiVG |
+| ヒントの部品 | 手作りの49語の字：手で選んだ部品。追加の字：KanjiVG で いちばん外側が左右か上下の2つに分かれる字だけ | KanjiVG |
+| 書き順 | **全472字**。KanjiVG の線と番号から作った絵（`public/strokes/<16進>.svg`）。1画ずつ書かれていくように色と動きをつけています | KanjiVG |
 
-**注意**：データは制作者（AIを含む）が手作業で入力したものです。自動での全件照合はしていません。公開前に、国語辞典と Unihan で目視確認することをおすすめします。データの形式チェック（例文に見出し語が入っているか、読みがひらがなか、すべての漢字に画数があるか）は自動テストで確認しています。
+**注意**：意味と例文は制作者（AIを含む）が書いたものです。読みは JMdict と、画数・部首・書き順は KANJIDIC2・KanjiVG と機械的に照合していますが、意味と例文の全件を人が確認したわけではありません。
 
-### 書き順データを追加する場合
+### データのライセンス
 
-確認済みの書き順画像（例：KanjiVG — CC BY-SA 3.0 — から作った画像）を `public/strokes/` に置き、該当する語の `strokeOrder` に画像のパスを書くと、結果画面に「書き順を見る」が表示されます。ライセンス表記の追加が必要です。
+- **JMdict・KANJIDIC2**：Electronic Dictionary Research and Development Group（EDRDG）、CC BY-SA 4.0。https://www.edrdg.org/edrdg/licence.html
+- **KanjiVG**：Copyright (C) 2009-2026 Ulrich Apel、CC BY-SA 3.0。https://kanjivg.tagaini.net
+- これらから作ったデータ（`src/data/words.more.ts` と `public/strokes/`）は、同じ条件（CC BY-SA）で配布します。アプリの中では 調べる画面の収録語一覧と 書き順の画面に出典を表示しています
+
+### データを作り直す
+
+```bash
+node scripts/build-words.mjs JMdict_e.gz kanjidic2.xml.gz kanjivg/kanji
+```
+
+- JMdict_e.gz：http://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz
+- kanjidic2.xml.gz：http://www.edrdg.org/kanjidic/kanjidic2.xml.gz
+- KanjiVG：https://github.com/KanjiVG/kanjivg/releases の `kanjivg-*-main.zip` を展開した `kanji` フォルダ
 
 ### 将来の辞書接続
 

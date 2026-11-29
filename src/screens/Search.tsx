@@ -222,7 +222,7 @@ export function SearchScreen() {
           <EmptyState
             art={<ArtBox def={ASSETS.deco.magnifier} className="state__art state__art--small" />}
             title={`「${result?.normalized || q}」は見つからなかった`}
-            body={'このデモにはまだ入っていないことばです\n関係のない結果は出さないようにしています\n下の収録語から探すこともできます'}
+            body={'このアプリにはまだ入っていないことばです\n関係のない結果は出さないようにしています\n下の収録語から探すこともできます'}
             action={
               <button type="button" className="btn btn--sm" onClick={() => setShowAll(true)}>
                 収録語を見る
@@ -281,7 +281,7 @@ function DemoNote({ open, onToggle, onPick }: { open: boolean; onToggle: () => v
   return (
     <section className="demo-note">
       <Notice>
-        <strong>デモ版：</strong>大学・バイト・仕事・くらしでよく使う{dictionary.size}語に対応しています{'\nほかのことばは辞書の接続後に調べられるようになります'}
+        {`大学・バイト・仕事・くらしでよく使う\n${dictionary.size}語に対応しています`}
         <div>
           <button type="button" className="link" aria-expanded={open} onClick={onToggle}>
             {open ? '収録語をとじる' : '収録語を見る'}
@@ -302,6 +302,7 @@ function DemoNote({ open, onToggle, onPick }: { open: boolean; onToggle: () => v
               </div>
             </div>
           ))}
+          <p className="caption demo-note__credit">{'読みの照合：JMdict　画数：KANJIDIC2（EDRDG CC BY-SA 4.0）\n部首と書き順：KanjiVG（CC BY-SA 3.0）'}</p>
         </div>
       )}
     </section>

@@ -32,8 +32,10 @@ export function pickWords(state: GameState, game: GameKind, difficulty: Difficul
       if (game === 'match' && (p.tags.includes('read') || p.tags.includes('meaning'))) s += 3;
     }
     const st = state.stats[w.id];
-    if (st?.reviewFromRound != null && no >= st.reviewFromRound) s += 5;
-    if (st && st.lastRound === no - 1) s -= 4;
+    const due = st?.reviewFromRound != null && no >= st.reviewFromRound;
+    if (due) s += 5;
+    // 前のラウンドに出た語は続けて出さない（つまずいた語の復習はのぞく）
+    else if (st && st.lastRound === no - 1) s -= 4;
     s += rng() * 1.5;
     return { w, s };
   }).sort((a, b) => b.s - a.s);

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 109 109" role="img" aria-label="了の書き順">
+<!-- 書き順：KanjiVG（CC BY-SA 3.0）Copyright (C) 2009-2026 Ulrich Apel https://kanjivg.tagaini.net 色と動きは漢食で変更 -->
+<style>
+.g path{fill:none;stroke:#ece5d8;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.s path{fill:none;stroke:#3a3029;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;visibility:hidden;animation:d 0.6s ease-out forwards}
+.n text{font:700 8px sans-serif;fill:#2f86a6;opacity:0;animation:o .2s forwards}
+@keyframes d{from{visibility:visible;stroke-dashoffset:1}to{visibility:visible;stroke-dashoffset:0}}
+@keyframes o{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.s path{animation:none;stroke-dashoffset:0;visibility:visible}.n text{animation:none;opacity:1}}
+</style>
+<g class="g"><path d="M23.78,21.29c3.6,0.9,6.76,0.85,10.36,0.3c10.48-1.6,38.27-5.5,40.43-5.84c3.93-0.62,4.68,1.86,2.07,4.08c-2.6,2.22-14.89,12.42-21.68,17.44"/><path d="M51.94,38.24C61.5,42.5,64.75,70.25,57.89,90c-3.24,9.32-8.64,2.5-10.39,0.5"/></g><g class="s"><path pathLength="1" style="animation-delay:0.00s" d="M23.78,21.29c3.6,0.9,6.76,0.85,10.36,0.3c10.48-1.6,38.27-5.5,40.43-5.84c3.93-0.62,4.68,1.86,2.07,4.08c-2.6,2.22-14.89,12.42-21.68,17.44"/><path pathLength="1" style="animation-delay:0.70s" d="M51.94,38.24C61.5,42.5,64.75,70.25,57.89,90c-3.24,9.32-8.64,2.5-10.39,0.5"/></g><g class="n"><text transform="matrix(1 0 0 1 21.50 17.25)" style="animation-delay:0.00s">1</text><text transform="matrix(1 0 0 1 44.25 41.25)" style="animation-delay:0.70s">2</text></g>
+</svg>

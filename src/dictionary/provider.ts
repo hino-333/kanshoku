@@ -1,4 +1,4 @@
-// 辞書の窓口。いまは端末内のデモデータを検索します。
+// 辞書の窓口。いまは端末内の収録語（src/data/words.ts）を検索します。
 // 将来、外部の辞書APIに接続するときは、この DictionaryProvider を差し替えます。
 
 import { WORDS, WORD_BY_ID, type Word } from '../data/words';
@@ -17,7 +17,7 @@ export interface SearchResult {
 }
 
 export interface DictionaryProvider {
-  /** 何語収録しているか（デモ表示用） */
+  /** 何語収録しているか */
   readonly size: number;
   readonly isDemo: boolean;
   search(query: string): Promise<SearchResult>;

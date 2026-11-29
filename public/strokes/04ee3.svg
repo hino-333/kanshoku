@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 109 109" role="img" aria-label="代の書き順">
+<!-- 書き順：KanjiVG（CC BY-SA 3.0）Copyright (C) 2009-2026 Ulrich Apel https://kanjivg.tagaini.net 色と動きは漢食で変更 -->
+<style>
+.g path{fill:none;stroke:#ece5d8;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.s path{fill:none;stroke:#3a3029;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;visibility:hidden;animation:d 0.6s ease-out forwards}
+.n text{font:700 8px sans-serif;fill:#2f86a6;opacity:0;animation:o .2s forwards}
+@keyframes d{from{visibility:visible;stroke-dashoffset:1}to{visibility:visible;stroke-dashoffset:0}}
+@keyframes o{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.s path{animation:none;stroke-dashoffset:0;visibility:visible}.n text{animation:none;opacity:1}}
+</style>
+<g class="g"><path d="M29.76,22.5c0.21,1.94-0.06,4.48-0.74,6.15c-4.36,10.6-8.54,20.07-18.52,32.98"/><path d="M24.38,45c1.25,1.25,1.76,3.12,1.76,4.48c0,10.42-0.02,28.67-0.02,39.27c0,2.64,0,4.8,0,6.25"/><path d="M39.49,44.11c2.64,0.64,5.3,0.4,7.92-0.19c7.24-1.62,22.53-6.21,33.48-8.44c2.26-0.46,4.98-0.86,7.31-0.31"/><path d="M53.19,13.5c1.94,1.7,2.83,3.16,3.15,6.82C58.75,48.12,70,79.88,91.96,92.8c7.28,4.29,6.29,0.98,5.32-6.54"/><path d="M71.75,15.38c3.44,1.47,8.94,4.82,10.55,7.33"/></g><g class="s"><path pathLength="1" style="animation-delay:0.00s" d="M29.76,22.5c0.21,1.94-0.06,4.48-0.74,6.15c-4.36,10.6-8.54,20.07-18.52,32.98"/><path pathLength="1" style="animation-delay:0.70s" d="M24.38,45c1.25,1.25,1.76,3.12,1.76,4.48c0,10.42-0.02,28.67-0.02,39.27c0,2.64,0,4.8,0,6.25"/><path pathLength="1" style="animation-delay:1.40s" d="M39.49,44.11c2.64,0.64,5.3,0.4,7.92-0.19c7.24-1.62,22.53-6.21,33.48-8.44c2.26-0.46,4.98-0.86,7.31-0.31"/><path pathLength="1" style="animation-delay:2.10s" d="M53.19,13.5c1.94,1.7,2.83,3.16,3.15,6.82C58.75,48.12,70,79.88,91.96,92.8c7.28,4.29,6.29,0.98,5.32-6.54"/><path pathLength="1" style="animation-delay:2.80s" d="M71.75,15.38c3.44,1.47,8.94,4.82,10.55,7.33"/></g><g class="n"><text transform="matrix(1 0 0 1 21.75 23.50)" style="animation-delay:0.00s">1</text><text transform="matrix(1 0 0 1 18.75 61.50)" style="animation-delay:0.70s">2</text><text transform="matrix(1 0 0 1 38.50 41.50)" style="animation-delay:1.40s">3</text><text transform="matrix(1 0 0 1 44.50 14.50)" style="animation-delay:2.10s">4</text><text transform="matrix(1 0 0 1 65.50 13.50)" style="animation-delay:2.80s">5</text></g>
+</svg>

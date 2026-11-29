@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 109 109" role="img" aria-label="不の書き順">
+<!-- 書き順：KanjiVG（CC BY-SA 3.0）Copyright (C) 2009-2026 Ulrich Apel https://kanjivg.tagaini.net 色と動きは漢食で変更 -->
+<style>
+.g path{fill:none;stroke:#ece5d8;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.s path{fill:none;stroke:#3a3029;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;visibility:hidden;animation:d 0.6s ease-out forwards}
+.n text{font:700 8px sans-serif;fill:#2f86a6;opacity:0;animation:o .2s forwards}
+@keyframes d{from{visibility:visible;stroke-dashoffset:1}to{visibility:visible;stroke-dashoffset:0}}
+@keyframes o{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.s path{animation:none;stroke-dashoffset:0;visibility:visible}.n text{animation:none;opacity:1}}
+</style>
+<g class="g"><path d="M18.5,23.7c2.46,0.54,6.98,0.73,9.44,0.54c19.44-1.49,39.69-4.12,56.57-4.73c4.1-0.15,6.57,0.26,8.62,0.53"/><path d="M60.25,24.88c0.13,1.08-0.07,2.6-0.76,4.09c-4.33,9.27-22.7,30.16-46.18,41.5"/><path d="M52.5,35.5c0.75,0.75,1.46,1.5,1.46,3.5c0,0.86,0.02,36.38,0.03,51.75c0,2.96,0,5.18,0,6.25"/><path d="M72.52,49.08c8.4,3.64,20.86,14.29,23.79,20.63"/></g><g class="s"><path pathLength="1" style="animation-delay:0.00s" d="M18.5,23.7c2.46,0.54,6.98,0.73,9.44,0.54c19.44-1.49,39.69-4.12,56.57-4.73c4.1-0.15,6.57,0.26,8.62,0.53"/><path pathLength="1" style="animation-delay:0.70s" d="M60.25,24.88c0.13,1.08-0.07,2.6-0.76,4.09c-4.33,9.27-22.7,30.16-46.18,41.5"/><path pathLength="1" style="animation-delay:1.40s" d="M52.5,35.5c0.75,0.75,1.46,1.5,1.46,3.5c0,0.86,0.02,36.38,0.03,51.75c0,2.96,0,5.18,0,6.25"/><path pathLength="1" style="animation-delay:2.10s" d="M72.52,49.08c8.4,3.64,20.86,14.29,23.79,20.63"/></g><g class="n"><text transform="matrix(1 0 0 1 12.50 25.50)" style="animation-delay:0.00s">1</text><text transform="matrix(1 0 0 1 49.50 31.50)" style="animation-delay:0.70s">2</text><text transform="matrix(1 0 0 1 46.50 56.50)" style="animation-delay:1.40s">3</text><text transform="matrix(1 0 0 1 68.25 57.13)" style="animation-delay:2.10s">4</text></g>
+</svg>

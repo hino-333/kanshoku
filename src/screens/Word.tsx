@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { KANJI, WORD_BY_ID, isKanji, type Word } from '../data/words';
+import { KANJI, WORD_BY_ID, isKanji, strokeUrl, type Word } from '../data/words';
 import { assetUrl } from '../art/AssetImage';
 import { sfx, useReducedMotion } from '../lib/env';
 import { navigate, useRoute } from '../lib/router';
@@ -63,7 +63,7 @@ export function WordScreen({ id }: { id: string }) {
               <Icon name="expand" className="btn__icon" />
               大きく見る
             </button>
-            {word.strokeOrder && (
+            {[...word.surface].some(isKanji) && (
               <button type="button" className="btn btn--sm" onClick={() => setStrokes(true)}>
                 書き順を見る
               </button>
@@ -140,11 +140,32 @@ export function WordScreen({ id }: { id: string }) {
 
       {sheet && <SaveSheet word={word} initial={entry?.tags ?? []} saved={!!entry} onClose={() => setSheet(false)} onSave={onSaved} />}
       {big && <BigView word={word} onClose={() => setBig(false)} />}
-      {strokes && word.strokeOrder && (
+      {strokes && (
         <Sheet title="書き順" onClose={() => setStrokes(false)}>
-          <img src={assetUrl(word.strokeOrder)} alt={`${word.surface}の書き順`} className="stroke-img" />
+          <StrokeOrder word={word} />
         </Sheet>
       )}
+    </div>
+  );
+}
+
+/** 書き順：字ごとに1画ずつ書かれていく 押すともう一度 */
+function StrokeOrder({ word }: { word: Word }) {
+  const chars = [...new Set([...word.surface].filter((c) => isKanji(c) && c !== '々'))];
+  const [replay, setReplay] = useState<Record<string, number>>({});
+  return (
+    <div className="stack stack--s">
+      <ul className="stroke-list">
+        {chars.map((c) => (
+          <li key={c}>
+            <button type="button" className="stroke-card" onClick={() => setReplay((r) => ({ ...r, [c]: (r[c] ?? 0) + 1 }))} aria-label={`${c}の書き順をもう一度見る`}>
+              <img key={replay[c] ?? 0} src={assetUrl(strokeUrl(c))} alt={`${c}の書き順`} className="stroke-img" />
+              <span className="caption">{KANJI[c] ? `${KANJI[c].strokes}画` : ''}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p className="caption stroke-credit">{'押すともう一度書きます\n書き順のデータ：KanjiVG（CC BY-SA 3.0）'}</p>
     </div>
   );
 }
@@ -177,7 +198,7 @@ function KanjiDetails({ word }: { word: Word }) {
               </div>
               <div>
                 <dt>部首</dt>
-                <dd>{k?.radical ? `${k.radical}（${k.radicalName}）` : '辞書により分類が異なります'}</dd>
+                <dd>{k?.radical ? (k.radicalName ? `${k.radical}（${k.radicalName}）` : k.radical) : '辞書により分類が異なります'}</dd>
               </div>
             </dl>
           </li>
