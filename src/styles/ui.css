@@ -611,10 +611,19 @@
     transform: translateX(-50%) scale(0.92);
     transform-origin: 50% 100%;
   }
+  /* アイコンは縮めたあとも画面で24pxにする */
+  .nav .nav__icon {
+    width: calc(24px / 0.92);
+    height: calc(24px / 0.92);
+  }
 }
 @media (max-width: 335px) {
   .nav {
     transform: translateX(-50%) scale(0.84);
+  }
+  .nav .nav__icon {
+    width: calc(24px / 0.84);
+    height: calc(24px / 0.84);
   }
 }
 .nav--hidden {
@@ -835,8 +844,8 @@
 }
 .notice__icon {
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 .skeleton {
   border-radius: var(--r-m);
@@ -873,8 +882,8 @@
   color: var(--ink-mute);
 }
 .field__icon {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   flex: none;
   color: var(--ink-strong);
 }

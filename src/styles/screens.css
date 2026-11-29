@@ -71,8 +71,8 @@
   transform: scale(0.98);
 }
 .search-pill__icon {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   color: var(--ink-strong);
 }
 .search-pill__text {
@@ -120,8 +120,8 @@
   color: var(--primary);
 }
 .name-tag__icon .icon {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 .name-tag__name {
   overflow: hidden;
@@ -444,8 +444,8 @@
   color: var(--primary);
 }
 .decor-item__check svg {
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
 }
 .decor-item--locked {
   background: #f5f0e2;
@@ -478,8 +478,8 @@
   color: var(--ink-soft);
 }
 .field__clear svg {
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
 }
 .search-alt {
   display: grid;
@@ -815,8 +815,8 @@
   color: #fff;
 }
 .tag-option__check svg {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 .tag-option__label {
   font-size: 16px;
@@ -1420,8 +1420,8 @@
   display: none;
 }
 .option__mark svg {
-  width: 16px;
-  height: 16px;
+  width: 24px;
+  height: 24px;
 }
 .option.is-correct {
   background: var(--mint-tint);
@@ -1546,8 +1546,8 @@
   line-height: 1.6;
 }
 .hint__icon {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   flex: none;
   margin-top: 2px;
   color: #b07d00;
@@ -1649,8 +1649,8 @@
   transition: transform var(--t-fast);
 }
 .tool svg {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 .tool:active:not(:disabled) {
   transform: scale(0.95);
@@ -2609,8 +2609,8 @@
   white-space: nowrap;
 }
 .kitchen-tool svg {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 .kitchen-tool:disabled {
   color: var(--ink-faint, #b8aea4);
@@ -2757,8 +2757,8 @@
   color: var(--coral-deep);
 }
 .ticket-note__icon {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 
 /* しらべ放題プラン（デモ） */
@@ -2796,8 +2796,8 @@
   line-height: 1.5;
 }
 .plan-card__mark {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   margin-top: 2px;
   color: var(--primary);
 }
