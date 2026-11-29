@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ASSETS } from '../config/assets.config';
 import { FOODS, FOOD_IDS, isFoodId } from '../data/catalog';
 import { ArtBox } from '../art/AssetImage';
@@ -9,6 +9,7 @@ import { navigate } from '../lib/router';
 import { dispatch, store, useGame } from '../store/store';
 import { Dialog, Header, Icon } from '../ui/parts';
 import { toast } from '../lib/ui';
+import { canPromptInstall, isIOS, isStandalone, onInstallChange, promptInstall } from '../lib/install';
 
 const fmtDate = (t: number) => {
   const d = new Date(t);
@@ -24,6 +25,10 @@ export function ProfileScreen() {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(pet.name);
   const [confirmWipe, setConfirmWipe] = useState(false);
+  const [howToInstall, setHowToInstall] = useState(false);
+  const [canPrompt, setCanPrompt] = useState(canPromptInstall);
+  useEffect(() => onInstallChange(() => setCanPrompt(canPromptInstall())), []);
+  const standalone = isStandalone();
   const fav = favoriteFood({ meals });
   const counts = FOOD_IDS.map((id) => ({ id, n: meals.filter((m) => m.foodId === id).length })).filter((c) => c.n > 0);
 
@@ -139,6 +144,25 @@ export function ProfileScreen() {
               onChange={(e) => dispatch({ type: 'setSetting', key: 'reduceMotion', value: e.target.checked ? 'on' : 'system' })}
             />
           </label>
+          {!standalone && (
+            <button
+              type="button"
+              className="go-card setting-go"
+              onClick={async () => {
+                if (canPrompt) {
+                  if (await promptInstall()) toast('ホーム画面に置きました');
+                } else setHowToInstall(true);
+              }}
+            >
+              <span className="go-card__title grow">
+                ホーム画面に置く
+                <span className="caption setting__desc">アプリのように開けて電波がなくても遊べる</span>
+              </span>
+              <span className="go-card__strip go-card__strip--meaning" aria-hidden="true">
+                <Icon name="arrow" />
+              </span>
+            </button>
+          )}
           <button type="button" className="go-card setting-go" onClick={() => navigate('/search/plan')}>
             <span className="go-card__title grow">
               {GAME.plan.name}
@@ -167,6 +191,24 @@ export function ProfileScreen() {
           </button>
         </section>
       </div>
+
+      {howToInstall && (
+        <Dialog
+          title="ホーム画面に置く"
+          onClose={() => setHowToInstall(false)}
+          actions={
+            <button type="button" className="btn btn--primary btn--block" onClick={() => setHowToInstall(false)}>
+              わかった
+            </button>
+          }
+        >
+          <p className="lead">
+            {isIOS()
+              ? 'ブラウザの共有メニューをひらいて\n「ホーム画面に追加」をえらんでね\n\nホーム画面から開いたアプリの記録は\nブラウザで開いたときとは別になります'
+              : 'ブラウザのメニューをひらいて\n「ホーム画面に追加」か\n「アプリをインストール」をえらんでね'}
+          </p>
+        </Dialog>
+      )}
 
       {confirmWipe && (
         <Dialog

@@ -1,6 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
+import { setupInstall } from './lib/install';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/ui.css';
@@ -11,6 +12,8 @@ import './styles/screens.css';
 for (const type of ['gesturestart', 'gesturechange', 'gestureend']) {
   document.addEventListener(type, (e) => e.preventDefault(), { passive: false });
 }
+
+setupInstall();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
