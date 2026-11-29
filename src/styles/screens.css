@@ -2295,7 +2295,10 @@
   --wall: #ddf2f9;
   --counter: #d9a866;
   --counter-edge: #c99252;
-  --pad-h: clamp(160px, calc(100dvh - 528px - var(--safe-t) - var(--safe-b)), 296px);
+  /* まな板の大きさは .board の幅で決める（手書き欄はその中いっぱい） */
+  --pad-h: 296px;
+  /* まな板の下にいるもの（道具とボタン）の高さ */
+  --below-board: 212px;
   background:
     linear-gradient(90deg, #fff 3px, transparent 3px) -1.5px 0 / 67px 68px,
     linear-gradient(#fff 3px, transparent 3px) 0 -1.5px / 67px 68px,
@@ -2436,7 +2439,7 @@
   /* 台の高さに収まる大きさにする（はみ出すと台がスクロールして 上のヒントが切れるため）
      212px＝上のあき16＋下の道具とボタン（20＋56＋20＋56）＋影10＋まな板の内側の余白32
      まな板の高さ＝(幅−32)÷1.08＋32 */
-  width: min(354px, calc(100% - 8px), calc((100cqh - 212px) * 1.08 + 32px));
+  width: min(354px, calc(100% - 8px), calc((100cqh - var(--below-board)) * 1.08 + 32px));
   padding: 16px;
   border-radius: 24px;
   background: var(--grain) center / 100% 100% no-repeat, #e8c08a;
@@ -2570,6 +2573,16 @@
   font-size: 14px;
 }
 
+/* 道具と次へのボタンの入れもの */
+.kitchen-bar {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
 /* 道具：白い四角に アイコンと名前 */
 .kitchen-tools {
   flex: none;
@@ -2625,6 +2638,75 @@
   position: relative;
   z-index: 4;
   margin-top: -24px;
+}
+
+/* まな板がいちばん大きくならない高さのスマホ（ブラウザのバーで高さがへる iPhone など）
+   道具とボタンを1列にまとめ そのぶん まな板を大きくする
+   864px以上なら 2段のままでも まな板はいちばん大きい */
+@media (max-height: 863px) {
+  .kitchen {
+    /* まな板の上のあき12＋影10＋列とのすき間16＋道具の列56＋まな板の内側の余白32 */
+    --below-board: 128px;
+  }
+  .counter {
+    gap: 16px;
+    padding-top: 8px;
+  }
+  .board {
+    margin-top: 12px;
+  }
+  .kitchen-bar {
+    flex-direction: row;
+    gap: 8px;
+    /* 高さがあまったら 道具とボタンは下（指の近く）に置く */
+    margin-top: auto;
+  }
+  .kitchen-tools {
+    gap: 8px;
+  }
+  .kitchen-tool {
+    width: 68px;
+  }
+  .kitchen-cta {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
+}
+/* 低いとき（ブラウザのバーが出ている iPhone など）伝票を少しつめる */
+@media (max-height: 759px) {
+  .ticket {
+    margin: 12px auto 20px;
+    padding: 16px 16px 20px;
+  }
+  .ticket__word {
+    height: 48px;
+    margin: 8px 0 12px;
+    font-size: 40px;
+    line-height: 48px;
+  }
+  .ticket__blank {
+    width: 44px;
+    height: 44px;
+  }
+}
+/* もっと低いとき（小さいiPhoneのブラウザなど） */
+@media (max-height: 599px) {
+  .ticket {
+    margin: 12px auto 16px;
+    padding: 12px 12px 16px;
+  }
+  .ticket__word {
+    height: 40px;
+    margin: 4px 0 8px;
+    font-size: 32px;
+    line-height: 40px;
+  }
+  .ticket__blank {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
 }
 
 /* ============================================================ おなかが0のときの検索 */

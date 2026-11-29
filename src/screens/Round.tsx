@@ -509,33 +509,36 @@ function WriteQuestion({
           />
         </div>
 
-        <div className="kitchen-tools">
-          <button type="button" className="kitchen-tool" onClick={() => pad.current?.undo()} disabled={strokeCount === 0} {...mochi}>
-            <Icon name="undo" />
-            1画戻す
-          </button>
-          <button type="button" className="kitchen-tool" onClick={() => pad.current?.clear()} disabled={strokeCount === 0} {...mochi}>
-            <Icon name="erase" />
-            消す
-          </button>
-          <button type="button" className="kitchen-tool" onClick={() => setHints((h) => Math.min(maxHints, h + 1))} disabled={hints >= maxHints} {...mochi}>
-            <Icon name="hint" />
-            ヒント {hints}/{maxHints}
+        {/* 道具と次へのボタン（画面が低いときは1列にまとめて まな板を広くする） */}
+        <div className="kitchen-bar">
+          <div className="kitchen-tools">
+            <button type="button" className="kitchen-tool" onClick={() => pad.current?.undo()} disabled={strokeCount === 0} {...mochi}>
+              <Icon name="undo" />
+              1画戻す
+            </button>
+            <button type="button" className="kitchen-tool" onClick={() => pad.current?.clear()} disabled={strokeCount === 0} {...mochi}>
+              <Icon name="erase" />
+              消す
+            </button>
+            <button type="button" className="kitchen-tool" onClick={() => setHints((h) => Math.min(maxHints, h + 1))} disabled={hints >= maxHints} {...mochi}>
+              <Icon name="hint" />
+              ヒント {hints}/{maxHints}
+            </button>
+          </div>
+
+          <button
+            type="button"
+            className="kitchen-cta"
+            disabled={!hasInk}
+            {...mochi}
+            onClick={() => {
+              setDrawing(pad.current?.snapshot(120) ?? null);
+              setPhase('compare');
+            }}
+          >
+            {cta}
           </button>
         </div>
-
-        <button
-          type="button"
-          className="kitchen-cta"
-          disabled={!hasInk}
-          {...mochi}
-          onClick={() => {
-            setDrawing(pad.current?.snapshot(120) ?? null);
-            setPhase('compare');
-          }}
-        >
-          {cta}
-        </button>
       </div>
     </>
   );
