@@ -181,6 +181,16 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .is-after .top__skip{display:none}
 .is-after .top{transition:background-color .3s ease,box-shadow .3s ease;padding-bottom:12px}
 .is-after .top.is-solid{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 4px 16px rgba(75,64,56,.08)}
+/* ヘッダーの4つのこと（はじまりの場面では出さない） */
+.hnav{display:none;align-items:center;gap:0;height:44px}
+.is-after .hnav{display:flex}
+.hnav__a{display:flex;align-items:center;gap:8px;height:44px;padding:0 8px;border-radius:12px;color:var(--primary);text-decoration:none;
+  font:700 16px/1 var(--font);opacity:0;pointer-events:none;will-change:transform,opacity}
+.hnav__a svg{flex:none;width:24px;height:24px;fill:currentColor}
+.hnav__a span{display:none;color:#3a3029}
+.hnav__a:focus-visible{outline:4px solid var(--primary);outline-offset:2px}
+@media (min-width:768px){.hnav{height:52px}.hnav__a{height:52px}}
+@media (min-width:880px){.hnav{gap:4px}.hnav__a{padding:0 12px}.hnav__a span{display:inline}}
 @media (min-width:768px){.is-after .top{padding-top:12px;padding-top:calc(12px + env(safe-area-inset-top,0px))}}
 
 /* ============================================================
@@ -522,6 +532,13 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 
 <header class="top">
   <a class="top__logo" href="#story" aria-label="ページの先頭へ"><img src="../assets/logo.svg" alt="漢食" width="64" height="55"></a>
+  <!-- 4つのこと：地図のカードがスクロールでここへ乗り移ってくる -->
+  <nav class="hnav" aria-label="できること">
+    <a class="hnav__a" href="#search"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg><span>調べる</span></a>
+    <a class="hnav__a" href="#pocket"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pocket"/></svg><span>あつめる</span></a>
+    <a class="hnav__a" href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg><span>遊ぶ</span></a>
+    <a class="hnav__a" href="#feed"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-room"/></svg><span>ごちそうする</span></a>
+  </nav>
   <div class="top__right">
     <a class="top__start" href="../">はじめる</a>
     <button class="top__skip" id="skip" type="button">スキップする</button>
@@ -1339,7 +1356,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     onAfterScroll();
   }
   const topBar = document.querySelector('.top');
-  function onAfterScroll() { topBar.classList.toggle('is-solid', scrollY > 8); }
+  function onAfterScroll() { topBar.classList.toggle('is-solid', scrollY > 8); morph(); }
 
   // スキップ：はじまりの場面をとばして最後（いぬの場面）まで進む
   const skip = $('skip');
@@ -1396,7 +1413,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     ticking = true;
     requestAnimationFrame(() => { ticking = false; update(); });
   }, { passive: true });
-  addEventListener('resize', () => { fit(); if (finished) layoutHero(); });
+  addEventListener('resize', () => { fit(); if (finished) { layoutHero(); slots = null; morph(); } });
   // 読み込み直したら いつも最初のアニメーションから（ブラウザがスクロール位置を戻さないようにする）
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   scrollTo(0, 0);
@@ -1405,6 +1422,42 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { scrollTo(0, 0); M = null; update(); startPlay(); });
 
   /* ============================================================ 続き（ヒーローのあと） */
+  // 4つのことの地図のアイコンが スクロールに合わせてヘッダーのボタンへ乗り移る
+  // 地図のアイコンがヘッダーの少し下まで来たら ヘッダーのボタンをアイコンの上に重ねて入れかえ そこからヘッダーの位置へ動かす
+  const hnavA = [...document.querySelectorAll('.hnav__a')];
+  const mapIcs = [...document.querySelectorAll('.map__ic')];
+  let slots = null;
+  function measureSlots() {
+    hnavA.forEach((a) => { a.style.transform = 'none'; });
+    slots = hnavA.map((a) => {
+      const ic = a.querySelector('svg').getBoundingClientRect(), r = a.getBoundingClientRect();
+      return { x: ic.left + ic.width / 2, y: ic.top + ic.height / 2, w: ic.width, ox: ic.left + ic.width / 2 - r.left };
+    });
+  }
+  function morph() {
+    if (!finished || !hnavA.length) return;
+    if (!slots) measureSlots();
+    const hb = topBar.getBoundingClientRect().bottom;
+    hnavA.forEach((a, i) => {
+      const s = slots[i], t = mapIcs[i].getBoundingClientRect();
+      const cx = t.left + t.width / 2, cy = t.top + t.height / 2;
+      // カードといっしょに上がってきて ヘッダーのふちに届いたら ヘッダーに移ってボタンの場所へすべっていく
+      const edge = hb + t.height / 2 + 4;
+      let p = clamp((edge - cy) / 160);
+      if (reduce) p = p > 0 ? 1 : 0;
+      const e = ease(p);
+      const x = cx + (s.x - cx) * e, y = edge + (s.y - edge) * e;
+      const sc = (t.width / s.w) * (1 - e) + e;
+      a.style.transform = `translate(${x - s.x}px,${y - s.y}px) scale(${sc})`;
+      a.style.transformOrigin = `${s.ox}px 50%`;
+      a.style.opacity = p > 0 ? 1 : 0;
+      a.style.pointerEvents = p >= 1 ? 'auto' : 'none';
+      a.querySelector('span').style.opacity = span(p, 0.6, 1);
+      mapIcs[i].style.visibility = p > 0 ? 'hidden' : '';
+    });
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { slots = null; morph(); });
+
   // ページ内のリンク（ヒーローの↓・4つのことの地図）はなめらかに移動する
   document.querySelectorAll('a[href^="#"]').forEach((a) => {
     const id = a.getAttribute('href').slice(1);
