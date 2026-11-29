@@ -257,14 +257,12 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 (() => {
   /* 絵の置き場所（Figmaの座標そのまま）
      tip  = 手の画像の中のペン先
-     start= はじめの手の位置
      line = 線のパスを置く位置と倍率
      sweat= 手の画像の中の汗の位置と大きさ */
   const PC = {
     w: 1280, h: 832, bleed: 1582,
     bg: 'img/story/bg-pc.webp', hand: 'img/story/hand-pc.webp', handW: 1015, handH: 1309,
     tip: { x: 44, y: 321 },
-    start: { x: 644, y: -74 },
     write: { x: 622, y: 168, s: 56 },
     sweat: [{ x: 558, y: 304, w: 97, h: 116 }, { x: 445, y: 420, w: 97, h: 116 }],
   };
@@ -272,7 +270,6 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     w: 402, h: 874, bleed: 560,
     bg: 'img/story/bg-sp.webp', hand: 'img/story/hand-sp.webp', handW: 668, handH: 725,
     tip: { x: 42, y: 248 },
-    start: { x: 250, y: -60 },
     write: { x: 201, y: 196, s: 40 },
     sweat: [{ x: 190, y: 192, w: 44, h: 52 }, { x: 136, y: 116, w: 40, h: 48 }],
   };
@@ -307,6 +304,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   // 書く時間の割り振り（1画目 → ペンを移す → 2画目 → 移す → 3画目）
   const GYO_T = [[0, 0.26], [0.34, 0.62], [0.70, 1]];
   let strokes = [], maskPaths = [];
+  let nameEnd = { x: 0, y: 0 };                             // 「学生課」を書き終えたところのペン先
 
   let cfg = null;
   let base = { x: 0, y: 0, s: 1 };   // 画面に合わせたときの位置と倍率
@@ -339,6 +337,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
       nameG.appendChild(t);
       y += sz;
     });
+    nameEnd = { x: W.x + 0.3 * sz, y: y - 0.05 * sz };      // 「課」の右下の払いのあたり
     y += 0.5 * sz;
     const gx = W.x - sz / 2, gy = y;                       // 「御」の字の箱の左上
     gyo.setAttribute('x', W.x); gyo.setAttribute('y', gy + sz / 2); gyo.setAttribute('font-size', sz);
@@ -470,7 +469,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     const u = scrolled() / vh;                                 // 画面いくつ分スクロールしたか
     const p = clamp(u / 3.1);
     const begin = strokes[0].a;
-    const startTip = { x: cfg.start.x + cfg.tip.x, y: cfg.start.y + cfg.tip.y };
+    // はじまりは「学生課」を書き終えたところ（ペン先が「課」の右下にある）
+    const startTip = nameEnd;
 
     // 1 ペンを紙に下ろす → 2 「御」のぎょうにんべんだけ書いて 手が止まる
     const t1 = ease(span(p, 0.08, 0.2));
