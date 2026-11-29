@@ -230,8 +230,8 @@
 }
 /* もどるは カードの「進む」矢印と同じ形と色（線の太さは2px） */
 .icon-btn .icon--back {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   color: var(--primary-deep);
 }
 
