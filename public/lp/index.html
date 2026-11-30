@@ -42,7 +42,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .top__skip:focus-visible{outline:4px solid var(--primary);outline-offset:2px}
 .top__logo{display:block;line-height:0}
 .top__logo img{width:64px;height:auto}
-.top__start{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 24px;border-radius:24px;
+.top__start{flex:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 24px;border-radius:24px;
   background:var(--primary);color:#fffed5;font:700 16px/1 var(--font);text-decoration:none;
   box-shadow:0 8px 20px rgba(56,170,207,.32);transition:transform .2s cubic-bezier(.34,1.4,.5,1)}
 .top__start:hover{transform:translateY(-4px)}
@@ -144,7 +144,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .is-sp .hero__phone{left:40px;top:384px;width:190px;height:395px;padding:7px;border-radius:32px}
 .is-sp .hero__screen{border-radius:25px}
 .is-sp .hero__island{top:8px;width:58px;height:17px;margin-left:-29px;border-radius:9px}
-.is-sp .hero__dog{left:252px;top:540px;width:124px}
+.is-sp .hero__dog{left:248px;top:556px;width:124px}
 .is-sp .hero__dl{left:20px;top:282px;width:350px}
 .is-sp .hero__dl-label{font-size:20px;line-height:28px;margin-bottom:12px;gap:8px}
 .is-sp .hero__dl-label svg{width:10px;height:24px}
@@ -182,9 +182,9 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .is-after .top{transition:background-color .3s ease,box-shadow .3s ease;padding-bottom:12px}
 .is-after .top.is-solid{background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 4px 16px rgba(75,64,56,.08)}
 /* ヘッダーの4つのこと（はじまりの場面では出さない） */
-.hnav{display:none;align-items:center;gap:0;height:44px}
+.hnav{display:none;align-items:center;gap:8px;height:44px}
 .is-after .hnav{display:flex}
-.hnav__a{display:flex;align-items:center;gap:8px;height:44px;padding:0 8px;border-radius:12px;color:var(--primary);text-decoration:none;
+.hnav__a{display:flex;align-items:center;gap:8px;height:44px;padding:0 4px;border-radius:12px;color:var(--primary);text-decoration:none;
   font:700 16px/1 var(--font);opacity:0;pointer-events:none;will-change:transform,opacity}
 .hnav__a svg{flex:none;width:24px;height:24px;fill:currentColor}
 .hnav__a span{display:none;color:#3a3029}
@@ -1020,7 +1020,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   // ヒーローの大きさと青い波の形（ヒーローの座標）
   const HERO = {
     pc: { w: 1280, h: 832, wave: 'M -3000 610 L -200 610 C 0 610 120 548 300 548 C 520 548 600 640 820 640 C 1020 640 1100 520 1300 520 C 1500 520 1600 560 4300 560 L 4300 3000 L -3000 3000 Z' },
-    sp: { w: 390, h: 844, wave: 'M -3000 700 L 0 700 C 90 700 150 722 230 704 C 300 688 330 630 420 630 L 4300 630 L 4300 3000 L -3000 3000 Z' },
+    sp: { w: 390, h: 844, wave: 'M -3000 704 L -40 704 C 140 704 220 648 430 648 L 4300 648 L 4300 3000 L -3000 3000 Z' },
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (id) => document.getElementById(id);
