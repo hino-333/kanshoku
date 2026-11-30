@@ -194,7 +194,7 @@ export const ASSETS = {
       chest: { x: 76.9, bottom: 39.9, width: 24.3, z: 2 },
       plant: { x: 83, bottom: 58, width: 7, z: 3 },
       rug: { x: 49.6, bottom: 16, width: 81.8, z: 2 },
-      cushion: { x: 24.1, bottom: 27.8, width: 32.5, z: 3 },
+      cushion: { x: 24.1, bottom: 27.8, width: 32.5, z: 4 }, // 冷蔵庫（z3）より前 冷蔵庫はクッションの後ろに見える
       table: { x: 80.4, bottom: 10.5, width: 37.5, z: 6 },
       bone: { x: 76.8, bottom: 33, width: 10, z: 3 },
       bowl: { x: 87.4, bottom: 28.5, width: 11.5, z: 3 }, // 見本より少し上（水玉のテーブルと重なって見えにくいため）
