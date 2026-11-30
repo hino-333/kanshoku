@@ -112,9 +112,9 @@ export function RoomStage({ room, pet, onPetTap, petLabel, landed, petRef, child
             </div>
           )}
 
-          {/* おなかゲージ：相棒の頭の上に小さく 少なくなると赤くなる */}
-          <div className={`fullness ${pet.fullness < GAME.pet.hungryBelow ? 'is-low' : ''}`} role="meter" aria-label="おなか" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pet.fullness}>
-            <span className="fullness__label">おなか</span>
+          {/* まんぷくゲージ：相棒の頭の上の白い台 少なくなると赤くなって「はらぺこ」になる */}
+          <div className={`fullness ${pet.fullness < GAME.pet.hungryBelow ? 'is-low' : ''}`} role="meter" aria-label="まんぷく" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pet.fullness}>
+            <span className="fullness__label">{pet.fullness < GAME.pet.hungryBelow ? 'はらぺこ' : 'まんぷく'}</span>
             <span className="fullness__track">
               <span className="fullness__fill" style={{ width: `${pet.fullness}%` }} />
             </span>
