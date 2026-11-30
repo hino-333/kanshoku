@@ -81,9 +81,9 @@ export function HungryGate({ hold, onStart, onEarned }: { hold: string; onStart:
   return (
     <section className="hungry-gate rise-in" aria-labelledby="hungry-title">
       <h2 className="h3 hungry-gate__title" id="hungry-title">
-        おなかがぺこぺこ
+        まんぷく度が0
       </h2>
-      <p className="hungry-gate__lead">{`${name}はおなかがすいて\nいまは調べられないみたい`}</p>
+      <p className="hungry-gate__lead">{`${name}のまんぷく度が0になって\nいまは調べられないみたい`}</p>
       {hold && <p className="caption hungry-gate__hold">{`しらべたいことば「${hold}」`}</p>}
       <div className="stack stack--s">
         <button

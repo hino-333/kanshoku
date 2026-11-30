@@ -25,7 +25,7 @@ export function PlanScreen() {
       <Header title={P.name} back="/search" />
       <div className="screen__body stack">
         <section className="plan-card card card--pad stack stack--s" aria-labelledby="plan-title">
-          <p className="eyebrow">{plan.unlimited ? '利用中' : 'おなかがすいていても'}</p>
+          <p className="eyebrow">{plan.unlimited ? '利用中' : 'まんぷく度が0でも'}</p>
           <h2 className="h2 plan-card__title" id="plan-title">
             {P.name}
           </h2>
@@ -36,7 +36,7 @@ export function PlanScreen() {
           <ul className="plan-card__list">
             <li>
               <Icon name="check" className="plan-card__mark" />
-              {`${name}のおなかが0でも\n何回でも調べられる`}
+              {`${name}のまんぷく度が0でも\n何回でも調べられる`}
             </li>
             <li>
               <Icon name="check" className="plan-card__mark" />
@@ -89,7 +89,7 @@ export function PlanScreen() {
           <p className="lead">
             {confirm === 'join'
               ? `デモなのでお金はかかりません\n本当のアプリでは${P.per}${P.priceYen}円です`
-              : 'おなかが0のときは\n1問こたえると調べられるようになります'}
+              : 'まんぷく度が0のときは\n1問こたえると調べられるようになります'}
           </p>
         </Dialog>
       )}

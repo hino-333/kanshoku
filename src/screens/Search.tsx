@@ -268,7 +268,7 @@ function TicketNote() {
   return (
     <p className="ticket-note caption" role="status">
       <Icon name="food" className="ticket-note__icon" />
-      {`おなかがぺこぺこ
+      {`まんぷく度が0
 あと${n}回しらべられるよ`}
     </p>
   );

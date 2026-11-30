@@ -267,7 +267,7 @@ function parseAttrs(s) {
   for (const m of s.matchAll(/([a-zA-Z-:]+)="([^"]*)"/g)) a[m[1]] = m[2];
   return a;
 }
-const KEEP = ['fill', 'opacity', 'fill-opacity', 'fill-rule', 'clip-rule', 'data-rough'];
+const KEEP = ['fill', 'opacity', 'fill-opacity', 'fill-rule', 'clip-rule', 'stroke', 'stroke-width', 'stroke-linejoin', 'data-rough'];
 
 function processSvg(text, rel) {
   const vb = text.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);

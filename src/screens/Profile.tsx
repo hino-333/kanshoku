@@ -166,7 +166,7 @@ export function ProfileScreen() {
           <button type="button" className="go-card setting-go" onClick={() => navigate('/search/plan')}>
             <span className="go-card__title grow">
               {GAME.plan.name}
-              <span className="caption setting__desc">{unlimited ? '利用中（デモ）' : 'おなかが0でも何回でも調べられる（デモ）'}</span>
+              <span className="caption setting__desc">{unlimited ? '利用中（デモ）' : 'まんぷく度が0でも何回でも調べられる（デモ）'}</span>
             </span>
             <span className="go-card__strip go-card__strip--meaning" aria-hidden="true">
               <Icon name="arrow" />
