@@ -1641,10 +1641,10 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   }
   // 食べかすのかたまり（まん丸 中心からのずれと直径 字の大きさを1として）
   const PAT = [
-    [[-0.09, 0, 0.15], [0.09, 0.01, 0.13]],
-    [[-0.1, 0.02, 0.13], [0.07, -0.01, 0.15]],
-    [[-0.13, 0, 0.14], [0.04, 0.01, 0.13], [-0.04, 0.16, 0.1]],
-    [[-0.08, 0.01, 0.14], [0.09, -0.01, 0.12]],
+    [[-0.08, 0, 0.11], [0.05, 0.02, 0.07], [0.14, -0.01, 0.055]],
+    [[-0.07, 0.02, 0.08], [0.05, -0.01, 0.11]],
+    [[-0.1, 0, 0.1], [0.03, 0.01, 0.075], [-0.03, 0.12, 0.055]],
+    [[-0.06, 0.01, 0.1], [0.07, -0.02, 0.065], [0.15, 0.03, 0.055]],
   ];
   function splitKanji() {
     // 1 漢字を包む
@@ -1707,7 +1707,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
             const cy = side === 'top' ? topE - gap - 0.08 * fs * u : botE + gap + 0.08 * fs * u;
             pat.forEach(([dx, dy, w]) => {
               const i = document.createElement('i');
-              const W = w * u, X = (o.x - o.r.left) / fs + dx * u, Y = (cy - o.r.top) / fs + (side === 'top' ? -dy : dy) * u;
+              const W = Math.max(w * u, (w >= 0.1 ? 4.5 : w >= 0.07 ? 3.5 : 2.8) / fs), X = (o.x - o.r.left) / fs + dx * u, Y = (cy - o.r.top) / fs + (side === 'top' ? -dy : dy) * u;
               const fx = ((o.x - o.r.left) / fs - X) * 0.8, fy = ((side === 'top' ? 0 : 1) - Y) * 0.8;   // かじった角から飛び出す
               i.style.cssText = `width:${W.toFixed(3)}em;height:${W.toFixed(3)}em;left:${(X - W / 2).toFixed(3)}em;top:${(Y - W / 2).toFixed(3)}em;--fx:${fx.toFixed(3)}em;--fy:${fy.toFixed(3)}em`;
               o.k.append(i);
