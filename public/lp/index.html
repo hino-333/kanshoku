@@ -401,6 +401,19 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 @media (min-width:640px){.foods{grid-template-columns:repeat(3,1fr)}}
 @media (min-width:880px){.foods{grid-template-columns:repeat(6,1fr);gap:16px;margin-top:40px}.food img{width:88px;height:88px}}
 
+/* Figmaで置いた飾り（04のおにぎり・家具の時計） */
+.feat__text{position:relative}
+.feat--clock{position:relative}
+.deco{position:absolute;z-index:0;pointer-events:none;height:auto}
+.feat__text > :not(.deco){position:relative;z-index:1}
+.deco--oni{right:0;top:-64px;width:112px;transform:rotate(-16deg)}
+.deco--clock{right:0;top:-56px;width:88px;transform:rotate(19deg)}
+/* スマホは幅が狭いので 長い文の決まった改行はやめて自然に折り返す */
+@media (max-width:879px){.small-cards .card:first-child p br,.ways--num span br{display:none}.deco--clock{top:-80px}}
+@media (min-width:880px){
+  .deco--oni{left:351px;right:auto;top:-112px;width:259px}
+  .deco--clock{left:375px;right:auto;top:-3px;width:205px}
+}
 /* ---------- パートナーのこと ---------- */
 .states{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
 .state{overflow:hidden;border-radius:24px;background:#fff;box-shadow:var(--shadow)}
@@ -416,7 +429,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 @media (min-width:880px){.states{grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}.keep{padding:24px 32px}.keep img{width:96px}}
 .ways--num{counter-reset:w}
 .ways--num li{counter-increment:w}
-.ways__n{grid-row:span 2;display:grid;place-items:center;width:32px;height:32px;border-radius:12px;background:var(--primary);color:var(--cream);font-weight:700;font-size:16px}
+.ways__n{grid-row:span 2;display:grid;place-items:center;width:32px;height:32px;border-radius:12px;background:var(--primary);color:#fff;font-weight:700;font-size:16px}
 .ways__n::before{content:counter(w)}
 .small-cards{display:grid;gap:16px;margin-top:96px}
 .small-cards .card{display:grid;grid-template-columns:56px 1fr;column-gap:16px;align-items:center}
@@ -620,25 +633,25 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
           <li class="rv"><a class="map__item" href="#search">
             <span class="map__top"><svg class="map__ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg><span class="map__no">01</span></span>
             <b class="map__name">調べる</b>
-            <span class="map__desc">文字・カメラ・声で<br>漢字を調べる</span>
+            <span class="map__desc">文字・カメラ・声で漢字を<br>調べる。</span>
             <svg class="map__go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg>
           </a></li>
           <li class="rv"><a class="map__item" href="#pocket">
             <span class="map__top"><svg class="map__ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pocket"/></svg><span class="map__no">02</span></span>
             <b class="map__name">あつめる</b>
-            <span class="map__desc">気になった言葉を<br>保存しておく</span>
+            <span class="map__desc">気になった言葉を保存<br>しておく。</span>
             <svg class="map__go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg>
           </a></li>
           <li class="rv"><a class="map__item" href="#play">
             <span class="map__top"><svg class="map__ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg><span class="map__no">03</span></span>
             <b class="map__name">遊ぶ</b>
-            <span class="map__desc">3問の言葉遊びで<br>ごはんを手に入れる</span>
+            <span class="map__desc">3問の言葉遊びでごはんを<br>手に入れる。</span>
             <svg class="map__go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg>
           </a></li>
           <li class="rv"><a class="map__item" href="#feed">
             <span class="map__top"><svg class="map__ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-room"/></svg><span class="map__no">04</span></span>
             <b class="map__name">ごちそうする</b>
-            <span class="map__desc">ごはんを<br>パートナーに食べさせる</span>
+            <span class="map__desc">ごはんをパートナーに<br>食べさせる。</span>
             <svg class="map__go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg>
           </a></li>
         </ol>
@@ -652,11 +665,11 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
           <div class="feat__text">
             <p class="num rv"><span class="num__n">01</span>調べる</p>
             <h2 class="h2 rv" id="s1-title">分からない漢字を<br><mark>その場で調べる</mark></h2>
-            <p class="lead rv">文字・カメラ・声の3つの方法で探せる<br>読みをひらがなで打っても見つかる</p>
+            <p class="lead rv">文字・カメラ・声の3つの方法で探すことができちゃう。<br>読みをひらがなで打っても見つかる！</p>
             <ul class="ways">
-              <li class="rv"><svg class="ways__ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg><b>文字で</b><span>漢字やひらがなで打つ<br>例：おんちゅう</span></li>
-              <li class="rv"><svg class="ways__ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-camera"/></svg><b>カメラで</b><span>紙や画面の漢字を写すと<br>文字を読み取って調べる</span></li>
-              <li class="rv"><svg class="ways__ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-voice"/></svg><b>声で</b><span>調べたい言葉を話す<br>例：りれきしょってどう書く？</span></li>
+              <li class="rv"><svg class="ways__ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg><b>文字で</b><span>漢字やひらがなで打つ。<br>例：おんちゅう</span></li>
+              <li class="rv"><svg class="ways__ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-camera"/></svg><b>カメラで</b><span>紙や画面の漢字をカメラで写すと、<br>文字を読み取ってすぐに調べる。</span></li>
+              <li class="rv"><svg class="ways__ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-voice"/></svg><b>声で</b><span>調べたい言葉を声に出して調べる。<br>例：「りれきしょってどう書く？」</span></li>
             </ul>
           </div>
           <figure class="feat__art rv"><img class="phone" src="img/app/ph-search.webp" alt="調べる画面 ことばを入れる欄の下にカメラで・声でのボタンと最近しらべたことばが並ぶ" width="600" height="1227" loading="lazy" decoding="async"></figure>
@@ -665,7 +678,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
         <div class="block">
           <div class="head rv">
             <h3 class="h3">「おんちゅう」で調べると</h3>
-            <p class="lead">読み・意味・使い方・書き順が一目で分かる</p>
+            <p class="lead">読み・意味・使い方・書き順が一目で分かる！</p>
           </div>
           <div class="spec__body">
             <figure class="rv"><img class="phone" src="img/app/ph-word.webp" alt="御中を調べた画面 読みのおんちゅうと意味と例文が出ている" width="600" height="1227" loading="lazy" decoding="async"></figure>
@@ -686,7 +699,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
                     <button type="button" data-stroke="../strokes/05fa1.svg" aria-label="御の書き順をもう一度見る"><span class="ph"></span>12画</button>
                     <button type="button" data-stroke="../strokes/04e2d.svg" aria-label="中の書き順をもう一度見る"><span class="ph"></span>4画</button>
                   </div>
-                  <p class="note" style="margin-top:12px">1画ずつ書かれていく<br>押すともう一度書く</p>
+                  <p class="note" style="margin-top:12px">1画ずつ書かれていくアニメーションで、書き順を<br>分かりやすく。タップすると最初から。</p>
                 </div>
                 <div class="card rv">
                   <p class="card__label">くわしく（画数と部首）</p>
@@ -697,11 +710,10 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
                 </div>
               </div>
               <ul class="more">
-                <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-expand"/></svg><b>大きく見る</b><span>お手本にして<br>紙に書くときに</span></li>
-                <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg><b>同じ読みのことば</b><span>読みが同じで意味が違う<br>言葉も並ぶ</span></li>
-                <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-undo"/></svg><b>最近しらべた</b><span>調べた言葉が並ぶ<br>履歴は消せる</span></li>
+                <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-expand"/></svg><b>大きく見る</b><span>お手本などに。<br>紙に書くときに便利かも？</span></li>
+                <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg><b>同じ読みのことば</b><span>例：「移動」と「異動」<br>間違えやすい言葉を対策。</span></li>
+                <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-undo"/></svg><b>最近しらべた</b><span>調べた言葉を一覧で。<br>履歴は削除可能。</span></li>
               </ul>
-              <p class="note rv">意味と例文はこのアプリ用に書いた短い説明です<br>レポートや大事な書類では辞書でも確かめてください</p>
             </div>
           </div>
         </div>
@@ -715,14 +727,14 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
           <div class="feat__text">
             <p class="num rv"><span class="num__n">02</span>あつめる</p>
             <h2 class="h2 rv" id="s2-title">気になった言葉を<br><mark>あつめておく</mark></h2>
-            <p class="lead rv">どう覚えたいかをタグで選んで保存<br>あつめた言葉は遊びに優先して出てくる</p>
+            <p class="lead rv">どう覚えたいかをタグで選んで保存。<br>あつめた言葉は遊びに優先して出てくる！</p>
             <ul class="tags">
               <li class="rv"><span class="tag tag--read">読み</span>読み方を確かめたい</li>
               <li class="rv"><span class="tag tag--write">書き</span>手で書けるようになりたい</li>
               <li class="rv"><span class="tag tag--meaning">意味</span>意味や使い方を覚えたい</li>
             </ul>
             <ul class="checks rv">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>タグはいくつでも選べて後から変えられる</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>タグはいくつでも選べて後から変更可能</li>
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>あつめた漢字の画面で探したりタグで絞ったりできる</li>
             </ul>
           </div>
@@ -741,7 +753,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
           <div class="feat__text">
             <p class="num rv"><span class="num__n">03</span>遊ぶ</p>
             <h2 class="h2 rv" id="s3-title">3問の言葉遊びで<br><mark>ごはんを手に入れる</mark></h2>
-            <p class="lead rv">遊び方は2つで難しさは3つ<br>1問ごとに料理が進んで最後にできあがる</p>
+            <p class="lead rv">遊び方は2つで難しさは3つ！<br>1問ごとに料理が進んで最後にできあがる。</p>
             <ul class="chips rv"><li>3問</li><li>時間制限なし</li><li>おわるとごはん</li></ul>
             <ul class="checks rv">
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>あつめた言葉が優先して出てくる</li>
@@ -759,10 +771,10 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
               <img class="phone" src="img/app/ph-write.webp" alt="漢字を書く画面 まな板に御と手で書いてある" width="600" height="1227" loading="lazy" decoding="async">
               <div>
                 <p class="game__name"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gameWrite"/></svg>漢字を書く</p>
-                <p class="game__desc">読みと例文を見て<br>空いている字をまな板に手で書く</p>
+                <p class="game__desc">読みと例文を見て、問題の漢字を<br>まな板に手で書く。</p>
                 <ul class="checks">
-                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>ヒントは字の部品<br>（例：糸＋帝）</li>
-                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>自動では判定しない<br>見本と比べて自分で選ぶ</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>ヒントを押すと字の部品が出る<br>（例：糸＋帝）</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>見本と比べて自分で合っているか確かめられる</li>
                 </ul>
                 <p class="self"><span class="self__ok">◯書けた</span><span class="self__un">△あやしい</span><span class="self__ng">✕まだ書けない</span></p>
               </div>
@@ -771,10 +783,10 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
               <img class="phone" src="img/app/ph-match.webp" alt="答えをえらぶ画面 割愛の読みを4つの中からえらんで正解した" width="600" height="1227" loading="lazy" decoding="async">
               <div>
                 <p class="game__name"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gameMatch"/></svg>答えをえらぶ</p>
-                <p class="game__desc">読みや意味を<br>3つか4つの中から選ぶ</p>
+                <p class="game__desc">読みや意味を3つか4つの選択肢の<br>中から選ぶ。</p>
                 <ul class="checks">
-                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>答えるたびに<br>料理の材料がそろっていく</li>
-                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>間違えても正しい答えを見て<br>そのまま続けられる</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>答えるたびに料理の材料が<br>揃っていく</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>間違えても正しい答えを見て、<br>そのまま続けられる</li>
                 </ul>
               </div>
             </article>
@@ -791,7 +803,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
         </div>
 
         <div class="block">
-          <div class="head rv"><h3 class="h3">難しさは3つ</h3><p class="lead">難しいほどおまけのごはんと家具が出やすい</p></div>
+          <div class="head rv"><h3 class="h3">難しさは3つ</h3><p class="lead">難しいほど、おまけのごはんと家具が出やすくなる！</p></div>
           <div class="levels">
             <section class="level level--easy rv" aria-label="やさしい">
               <div class="level__top"><div><p class="level__name">やさしい</p><p class="level__desc">ヒント多め<br>似た選択肢は出ない</p></div><img src="../assets/people/owl.webp" alt="" width="237" height="239" loading="lazy"></div>
@@ -833,19 +845,20 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
       <div class="inner">
         <div class="feat feat--rev">
           <div class="feat__text">
+            <img class="deco deco--oni" src="../assets/food/onigiri.svg" alt="" width="259" height="259" loading="lazy">
             <p class="num rv"><span class="num__n">04</span>ごちそうする</p>
-            <h2 class="h2 rv" id="s4-title">遊んだごほうびで<br><mark>パートナーにごちそう</mark></h2>
-            <p class="lead rv">遊ぶたびにごはんが1つ必ずもらえる<br>難しいほどおまけが出やすい</p>
+            <h2 class="h2 rv" id="s4-title">手に入れたご飯を<br><mark>パートナーにごちそう</mark></h2>
+            <p class="lead rv">遊ぶ度にごはんが1つ必ずもらえる！<br>難しいほどおまけの家具が出やすい。</p>
             <ul class="checks rv">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>すぐ食べさせてもごはんかごに入れておいてもいい</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>食べるとパートナーのまんぷく度がたまる</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>すぐ食べさせても、ごはんかごに入れておいてもOK</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>食べるとパートナーのまんぷく度がアップ</li>
             </ul>
           </div>
           <figure class="feat__art rv"><img class="phone" src="img/app/ph-reward.webp" alt="できあがりの画面 おにぎりとおまけのたいやきと家具の引き出しをもらった" width="600" height="1227" loading="lazy" decoding="async"></figure>
         </div>
 
         <div class="block">
-          <div class="head rv"><h3 class="h3">ごはんは6種類</h3><p class="lead">食べているときの様子もごはんごとに違う</p></div>
+          <div class="head rv"><h3 class="h3">ごはんは6種類</h3><p class="lead">食べているときの様子もごはんごとに違う！？</p></div>
           <ul class="foods">
             <li class="food rv"><img src="../assets/food/onigiri.svg" alt="" width="88" height="88" loading="lazy"><b>おにぎり</b><span class="food__say">もぐもぐ</span><span class="food__kind food__kind--base">毎回どれか1つ</span></li>
             <li class="food rv"><img src="../assets/food/pudding.svg" alt="" width="88" height="88" loading="lazy"><b>プリン</b><span class="food__say">ぷるん…</span><span class="food__kind food__kind--base">毎回どれか1つ</span></li>
@@ -856,13 +869,14 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
           </ul>
         </div>
 
-        <div class="feat block">
+        <div class="feat block feat--clock">
+          <img class="deco deco--clock" src="../assets/room2/clock.webp" alt="" width="205" height="199" loading="lazy">
           <div class="feat__text">
             <h3 class="h3 rv">ときどき家具も見つかる</h3>
             <p class="lead rv">見つけた家具はお部屋に置いて模様替え<br>かべ・家具・ゆかに置ける家具は13個</p>
             <ul class="checks rv">
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>最初のお部屋はラグとクッションだけ</li>
-              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>4回遊ぶうちに少なくとも1つは見つかる</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>最初のお部屋にあるものはラグとクッション</li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>4回遊ぶ内に少なくとも1つは見つけられる</li>
             </ul>
           </div>
           <div class="feat__art pair rv">
@@ -891,11 +905,11 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
         <div class="feat feat--rev block">
           <div class="feat__text">
             <h3 class="h3 rv">まんぷく度が0になったら</h3>
-            <p class="lead rv">パートナーは調べられなくなる<br>次のどれかでまた調べられる</p>
+            <p class="lead rv">パートナーは漢字を調べられなくなる...<br>そして、次のどれかでまた調べられる！</p>
             <ol class="ways ways--num">
-              <li class="rv"><span class="ways__n" aria-hidden="true"></span><b>1問答える</b><span>1問答えると1回調べられる<br>3回分までためておける</span></li>
-              <li class="rv"><span class="ways__n" aria-hidden="true"></span><b>ごはんをあげる</b><span>まんぷく度がたまれば<br>いつも通り調べられる</span></li>
-              <li class="rv"><span class="ways__n" aria-hidden="true"></span><b>しらべ放題プラン</b><span>まんぷく度が0でも何回でも調べられる<br>月300円（今は授業用のデモなので<br>申し込んでもお金はかからない）</span></li>
+              <li class="rv"><span class="ways__n" aria-hidden="true"></span><b>1問答える</b><span>1問答えると1回調べられる。<br>3回分まで使用可能！</span></li>
+              <li class="rv"><span class="ways__n" aria-hidden="true"></span><b>ごはんをあげる</b><span>まんぷく度が溜まればいつも通り調べられる！<br>ごはんは言葉遊びからゲット。</span></li>
+              <li class="rv"><span class="ways__n" aria-hidden="true"></span><b>しらべ放題プラン</b><span>まんぷく度が0でも何回でも調べられる！<br>月300円。（今は授業用のデモなので、<br>申し込んでもお金はかかりません。）</span></li>
             </ol>
           </div>
           <figure class="feat__art rv"><img class="phone" src="img/app/ph-hungry.webp" alt="まんぷく度が0の画面 1問こたえて1回しらべるボタンとごはんをあげるボタン" width="600" height="1227" loading="lazy" decoding="async"></figure>
@@ -905,12 +919,12 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
           <div class="card rv">
             <img src="../assets/deco/zzz.svg" alt="" width="72" height="72" loading="lazy">
             <b>続けて調べるとひと休み</b>
-            <p>調べたあとはふうとひと息つく<br>10分の間に4回調べると少し休憩する<br>休憩中も調べられて3分で戻る</p>
+            <p>10分の間に4回調べると、パートナーは少し<br>休憩する。ただし、休憩している時でも<br>いつも通り調べられる。</p>
           </div>
           <div class="card rv">
             <img src="../assets/character/dog-normal.webp" alt="" width="257" height="252" loading="lazy">
             <b>プロフィール</b>
-            <p>出会った日・なまえ・好きなごはん<br>あつめた漢字の数・食べたごはん<br>名前は12文字まででいつでも変えられる</p>
+            <p>出会った日・なまえ・好きなごはん<br>あつめた漢字の数・食べたごはん<br>名前は12文字まででいつでも変更可能。</p>
           </div>
         </div>
       </div>
@@ -945,7 +959,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
           <details class="rv"><summary>どんな言葉を調べられる？<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary>
             <p>大学・バイト・仕事・くらしでよく使う322語です。<br>調べる画面の「収録語を見る」から一覧を見られます。</p></details>
           <details class="rv"><summary>入っていない言葉を調べたら？<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary>
-            <p>「見つからなかった」と出ます。<br>関係のない結果は出さないようにしています。</p></details>
+            <p>「見つからなかった」と出ます。</p></details>
           <details class="rv"><summary>読みや意味は正しい？<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary>
             <p>読みは辞書のデータ（JMdict）と照らし合わせています。<br>意味と例文はこのアプリ用に書いた短い説明なので<br>レポートや大事な書類では辞書でも確かめてください。</p></details>
           <details class="rv"><summary>手で書いた字は自動で採点される？<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary>
@@ -963,10 +977,9 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
       <div class="inner start__in">
         <figure class="start__art rv"><img class="phone" src="img/app/ph-onboard.webp" alt="はじめての案内 パートナーになまえをつける画面" width="600" height="1227" loading="lazy" decoding="async"></figure>
         <div class="start__text">
-          <h2 class="start__title rv" id="s8-title">漢食を始める</h2>
-          <p class="rv">初めにパートナーに名前をつける<br>最初のおにぎりを1つ用意しています</p>
+          <h2 class="start__title rv" id="s8-title">漢食を始めてみない？</h2>
+          <p class="rv">初めに名前をつけてあげてください。<br>きっとパートナーはあなたを楽しみに待っています！</p>
           <a class="start__btn rv" href="../">はじめる<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <p class="start__sub rv">会員登録なしですぐ使える</p>
         </div>
       </div>
     </section>
