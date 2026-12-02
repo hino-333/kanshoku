@@ -42,7 +42,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .top__skip:focus-visible{outline:4px solid var(--primary);outline-offset:2px}
 .top__logo{display:block;line-height:0}
 .top__logo img{width:64px;height:auto}
-.top__start{flex:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 24px;border-radius:24px;
+.top__start{flex:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 24px;border-radius:999px;
   background:var(--primary);color:#fffed5;font:700 16px/1 var(--font);text-decoration:none;
   box-shadow:0 8px 20px rgba(56,170,207,.32);transition:transform .2s cubic-bezier(.34,1.4,.5,1)}
 .top__start:hover{transform:translateY(-4px)}
@@ -213,6 +213,29 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 @media (min-width:768px){.hnav{height:52px}.hnav__a{height:52px}}
 @media (min-width:880px){.hnav{gap:4px}.hnav__a{padding:0 12px}.hnav__a span{display:inline}}
 @media (min-width:768px){.is-after .top{padding-top:12px;padding-top:calc(12px + env(safe-area-inset-top,0px))}}
+/* スマホ：はじめるボタンのかわりにメニュー 4つのことはメニューに吸いこまれる */
+.top__menu{display:none}
+.mmenu{display:none}
+@media (max-width:767px){
+  .top__start{display:none}
+  .top__menu{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:999px;background:var(--primary);color:#fffed5;cursor:pointer;
+    box-shadow:0 8px 20px rgba(56,170,207,.32);opacity:0;transform:scale(.6);pointer-events:none;will-change:transform,opacity}
+  .top .top__menu{pointer-events:none}
+  .top__menu svg{width:24px;height:24px;fill:currentColor}
+  .top__menu .top__menu-x{display:none}
+  .top__menu[aria-expanded="true"] .top__menu-x{display:block}
+  .top__menu[aria-expanded="true"] .top__menu-bars{display:none}
+  .top__menu:focus-visible{outline:4px solid var(--primary);outline-offset:4px}
+  .mmenu{position:absolute;right:16px;top:100%;margin-top:8px;width:min(280px,calc(100vw - 32px));box-sizing:border-box;padding:12px;border-radius:24px;background:#fff;
+    box-shadow:0 16px 40px rgba(75,64,56,.16);flex-direction:column;gap:4px;pointer-events:auto;opacity:0;transform:translateY(-8px);transition:opacity .2s ease,transform .25s cubic-bezier(.34,1.4,.5,1)}
+  .mmenu.is-open{display:flex}
+  .mmenu.is-shown{opacity:1;transform:none}
+  .mmenu__a{display:flex;align-items:center;gap:12px;height:52px;padding:0 12px;border-radius:16px;color:var(--ink-strong);font:700 16px/1 var(--font);text-decoration:none}
+  .mmenu__a svg{flex:none;width:24px;height:24px;fill:var(--primary)}
+  .mmenu__a:active{background:var(--primary-tint,#ddf2f9)}
+  .mmenu__start{display:flex;align-items:center;justify-content:center;height:52px;margin-top:8px;border-radius:999px;background:var(--primary);color:#fffed5;font:700 16px/1 var(--font);text-decoration:none}
+  .mmenu a:focus-visible{outline:4px solid var(--primary);outline-offset:2px}
+}
 
 /* ============================================================
    続き（ヒーローのあと）
@@ -335,7 +358,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .about .kb,.start .kb{color:var(--sun)}
 .kb__c{display:inline-block}
 .kb.is-on .kb__c{-webkit-mask:var(--bite) 0 0/100% 100% no-repeat;mask:var(--bite) 0 0/100% 100% no-repeat;animation:kbjolt .24s ease-out}
-.kb i{position:absolute;background:currentColor;opacity:0;pointer-events:none;transform:translate(var(--fx),var(--fy)) scale(.4);
+.kb i{position:absolute;background:currentColor;border-radius:50%;opacity:0;pointer-events:none;transform:translate(var(--fx),var(--fy)) scale(.4);
   transition:opacity .12s ease,transform .5s cubic-bezier(.2,1.3,.4,1)}
 .kb.is-on i{opacity:1;transform:none}
 @keyframes kbjolt{0%{transform:none}35%{transform:translate(var(--jx),var(--jy))}100%{transform:none}}
@@ -453,13 +476,16 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .feat--clock{position:relative}
 .deco{position:absolute;z-index:0;pointer-events:none;height:auto}
 .feat__text > :not(.deco){position:relative;z-index:1}
-.deco--oni{right:0;top:-64px;width:112px;transform:rotate(-16deg)}
-.deco--clock{right:0;top:-56px;width:88px;transform:rotate(19deg)}
+.deco--oni{right:8px;top:-8px;width:80px;rotate:-16deg}
+.deco--clock{right:8px;top:-16px;width:64px;rotate:19deg}
+/* ヒーローの家具と同じ ふわふわ浮く動き */
+.deco{animation:h2bob 3.4s ease-in-out infinite}
+.deco--clock{animation-duration:3.1s;animation-delay:.6s}
 /* スマホは幅が狭いので 長い文の決まった改行はやめて自然に折り返す */
-@media (max-width:879px){.small-cards .card:first-child p br,.ways--num span br{display:none}.deco--clock{top:-80px}}
+@media (max-width:879px){.small-cards .card:first-child p br,.ways--num span br{display:none}}
 @media (min-width:880px){
-  .deco--oni{left:351px;right:auto;top:-112px;width:259px}
-  .deco--clock{left:375px;right:auto;top:-3px;width:205px}
+  .deco--oni{right:24px;top:-8px;width:104px}
+  .deco--clock{left:448px;right:auto;top:-24px;width:82px}
 }
 /* ---------- パートナーのこと ---------- */
 .states{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
@@ -555,6 +581,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   .h2-char{transform:none}
   .h2-rise{opacity:1}
   .hero.is-dog .h2-char,.hero.is-dog .hero__shake,.hero.is-dog .h2-rise,.hero.is-dog .h2-f .h2-bob{animation:none!important}
+  .deco{animation:none}
+  .top__menu,.mmenu{transition:none}
 }
 </style>
 </head>
@@ -597,8 +625,19 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   </nav>
   <div class="top__right">
     <a class="top__start" href="../">はじめる</a>
+    <button class="top__menu" id="menuBtn" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="mmenu" tabindex="-1">
+      <svg class="top__menu-bars" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="2" rx="1"/><rect x="3" y="11" width="18" height="2" rx="1"/><rect x="3" y="17" width="18" height="2" rx="1"/></svg>
+      <svg class="top__menu-x" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.21 4.39.08-.1a1 1 0 0 1 1.32-.08l.1.08L12 10.6l6.3-6.3a1 1 0 1 1 1.4 1.42L13.42 12l6.3 6.3a1 1 0 0 1 .08 1.31l-.08.1a1 1 0 0 1-1.32.08l-.1-.08L12 13.4l-6.3 6.3a1 1 0 0 1-1.4-1.42L10.58 12l-6.3-6.3a1 1 0 0 1-.07-1.31l.08-.1-.08.1Z"/></svg>
+    </button>
     <button class="top__skip" id="skip" type="button">スキップする</button>
   </div>
+  <nav class="mmenu" id="mmenu" aria-label="メニュー">
+    <a class="mmenu__a" href="#search"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>調べる</a>
+    <a class="mmenu__a" href="#pocket"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pocket"/></svg>あつめる</a>
+    <a class="mmenu__a" href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>遊ぶ</a>
+    <a class="mmenu__a" href="#feed"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-room"/></svg>ごちそうする</a>
+    <a class="mmenu__start" href="../">はじめる</a>
+  </nav>
 </header>
 
 <div class="probe" id="probe" aria-hidden="true"></div>
@@ -1489,18 +1528,26 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   // 地図のアイコンがヘッダーの少し下まで来たら ヘッダーのボタンをアイコンの上に重ねて入れかえ そこからヘッダーの位置へ動かす
   const hnavA = [...document.querySelectorAll('.hnav__a')];
   const mapIcs = [...document.querySelectorAll('.map__ic')];
+  // スマホはヘッダーにならべず 右上のメニューボタンへ吸いこまれる
+  const phone = matchMedia('(max-width:767px)');
+  const menuBtn = document.getElementById('menuBtn');
+  const mmenu = document.getElementById('mmenu');
   let slots = null;
   function measureSlots() {
     hnavA.forEach((a) => { a.style.transform = 'none'; });
+    const m = phone.matches ? menuBtn.getBoundingClientRect() : null;
     slots = hnavA.map((a) => {
       const ic = a.querySelector('svg').getBoundingClientRect(), r = a.getBoundingClientRect();
-      return { x: ic.left + ic.width / 2, y: ic.top + ic.height / 2, w: ic.width, ox: ic.left + ic.width / 2 - r.left };
+      const nx = ic.left + ic.width / 2, ny = ic.top + ic.height / 2;
+      return { nx, ny, x: m ? m.left + m.width / 2 : nx, y: m ? m.top + m.height / 2 : ny, w: ic.width, ox: nx - r.left };
     });
   }
   function morph() {
     if (!finished || !hnavA.length) return;
     if (!slots) measureSlots();
     const hb = topBar.getBoundingClientRect().bottom;
+    const ph = phone.matches;
+    let first = 0, pulse = 0;
     hnavA.forEach((a, i) => {
       const s = slots[i], t = mapIcs[i].getBoundingClientRect();
       const cx = t.left + t.width / 2, cy = t.top + t.height / 2;
@@ -1508,92 +1555,98 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
       const edge = hb + t.height / 2 + 4;
       let p = clamp((edge - cy) / 160);
       if (reduce) p = p > 0 ? 1 : 0;
+      if (i === 0) first = p;
       const e = ease(p);
       const x = cx + (s.x - cx) * e, y = edge + (s.y - edge) * e;
-      const sc = (t.width / s.w) * (1 - e) + e;
-      a.style.transform = `translate(${x - s.x}px,${y - s.y}px) scale(${sc})`;
+      const sc = (t.width / s.w) * (1 - e) + (ph ? 0.4 : 1) * e;
+      a.style.transform = `translate(${x - s.nx}px,${y - s.ny}px) scale(${sc})`;
       a.style.transformOrigin = `${s.ox}px 50%`;
-      a.style.opacity = p > 0 ? 1 : 0;
-      a.style.pointerEvents = p >= 1 ? 'auto' : 'none';
+      a.style.opacity = p > 0 ? (ph ? 1 - span(p, 0.75, 1) : 1) : 0;
+      a.style.pointerEvents = !ph && p >= 1 ? 'auto' : 'none';
       a.querySelector('span').style.opacity = span(p, 0.6, 1);
       mapIcs[i].style.visibility = p > 0 ? 'hidden' : '';
+      // 吸いこまれた瞬間に メニューボタンが少しふくらむ
+      pulse = Math.max(pulse, Math.sin(Math.PI * span(p, 0.8, 1)));
     });
+    if (ph) {
+      // 「調べる」が動きだしたら メニューボタンが出てくる
+      const show = reduce ? (first > 0 ? 1 : 0) : span(first, 0, 0.35);
+      menuBtn.style.opacity = show;
+      menuBtn.style.transform = `scale(${(0.6 + 0.4 * ease(show)) * (1 + 0.12 * pulse)})`;
+      menuBtn.style.pointerEvents = show >= 1 ? 'auto' : 'none';
+      menuBtn.tabIndex = show >= 1 ? 0 : -1;
+      if (show < 1) closeMenu();
+    } else {
+      menuBtn.style.cssText = '';
+      closeMenu();
+    }
   }
+  function openMenu() {
+    mmenu.classList.add('is-open');
+    menuBtn.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(() => mmenu.classList.add('is-shown'));
+  }
+  function closeMenu() {
+    if (!mmenu.classList.contains('is-open')) return;
+    mmenu.classList.remove('is-open', 'is-shown');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+  menuBtn.addEventListener('click', () => (mmenu.classList.contains('is-open') ? closeMenu() : openMenu()));
+  mmenu.addEventListener('click', (e) => { if (e.target.closest('a')) closeMenu(); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('#mmenu, #menuBtn')) closeMenu(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mmenu.classList.contains('is-open')) { closeMenu(); menuBtn.focus(); } });
+  phone.addEventListener('change', () => { slots = null; morph(); });
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { slots = null; morph(); });
 
 
   // 見出しの漢字だけ かじられる（見えたら ばらばらの時間で1文字ずつ ガブッ）
-  // 字の形をキャンバスで測って インクのある外側の角や辺をかじる 向きと食べかすは字ごとに変える
+  // 1行目の漢字は上の角を 最後の行の漢字は下の角をかじる（字の形をキャンバスで測って インクのある角を選ぶ）
+  // 食べかすは 見出しのかたまりの外（上と下）に すきまをあけて 丸を2〜3こ ひとかたまりで置く
   const KANJI = /[一-鿿々]/;
   const heads = [...document.querySelectorAll('.after .h2, .after .h3, .about__title, .start__title')];
   const ink = document.createElement('canvas'); ink.width = ink.height = 100;
   const ig = ink.getContext('2d', { willReadFrequently: true });
   const rnd = (seed) => { const x = Math.sin(seed * 12.9898) * 43758.5453; return x - Math.floor(x); };   // 毎回同じになる乱数
-  let kbN = 0, lastSpot = -1;
-  function biteOf(ch) {
+  const inkOf = new Map();
+  function glyphInk(ch) {
+    if (inkOf.has(ch)) return inkOf.get(ch);
     ig.clearRect(0, 0, 100, 100);
     ig.font = '700 100px "LINE Seed JP"'; ig.textBaseline = 'middle'; ig.textAlign = 'center';
     ig.fillText(ch, 50, 52);
     const d = ig.getImageData(0, 0, 100, 100).data;
     let x0 = 100, y0 = 100, x1 = 0, y1 = 0;
     for (let y = 0; y < 100; y++) for (let x = 0; x < 100; x++) if (d[(y * 100 + x) * 4 + 3] > 128) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-    const my = (y0 + y1) / 2;
-    // 右上 左上 右下 左下 右の真ん中 左の真ん中
-    const spots = [[x1 + 3, y0 - 3], [x0 - 3, y0 - 3], [x1 + 3, y1 + 3], [x0 - 3, y1 + 3], [x1 + 3, my], [x0 - 3, my]];
-    const R = 19;
-    const score = spots.map(([cx, cy]) => { let n = 0; for (let y = 0; y < 100; y += 2) for (let x = 0; x < 100; x += 2) if ((x - cx) ** 2 + (y - cy) ** 2 < R * R && d[(y * 100 + x) * 4 + 3] > 128) n++; return n; });
-    const top = Math.max(...score);
-    // インクが十分ある場所の中から 前の字と違う場所を 字ごとに順番に選ぶ（同じ向きが続かないように）
-    let cand = score.map((v, k) => k).filter((k) => score[k] >= top * 0.6 && k !== lastSpot);
-    if (!cand.length) cand = [score.indexOf(top)];
-    const k = cand[kbN % cand.length];
-    lastSpot = k;
-    const seed = ch.codePointAt(0) + kbN * 7;
+    // 右上 左上 右下 左下
+    const spots = [[x1 + 3, y0 - 3], [x0 - 3, y0 - 3], [x1 + 3, y1 + 3], [x0 - 3, y1 + 3]];
+    const score = spots.map(([cx, cy]) => { let n = 0; for (let y = 0; y < 100; y += 2) for (let x = 0; x < 100; x += 2) if ((x - cx) ** 2 + (y - cy) ** 2 < 19 * 19 && d[(y * 100 + x) * 4 + 3] > 128) n++; return n; });
+    const m = { spots, score }; inkOf.set(ch, m); return m;
+  }
+  const R = 19;
+  function biteOf(ch, side, n) {
+    const { spots, score } = glyphInk(ch);
+    const ok = side === 'top' ? [0, 1] : [2, 3];
+    const top = Math.max(...ok.map((k) => score[k]));
+    const cand = ok.filter((k) => score[k] >= top * 0.6);                      // インクが十分ある角の中から 字ごとに左右を変える
+    const k = cand[(ch.codePointAt(0) + n) % cand.length];
     const [cx, cy] = spots[k];
-    const a = Math.atan2(52 - cy, 50 - cx) + (rnd(seed) - 0.5) * 0.6;          // 字の中心へ向かう向き（少しずつずらす）
+    const a = Math.atan2(52 - cy, 50 - cx) + (rnd(ch.codePointAt(0) + n * 7) - 0.5) * 0.5;   // 字の中心へ向かう向き（少しずつずらす）
     let circles = `<circle cx="${cx}" cy="${cy}" r="${R}"/>`;
-    for (let t = 0; t < 4; t++) {
-      const b = a + (-39 + t * 26) * Math.PI / 180;
-      circles += `<circle cx="${(cx + R * Math.cos(b)).toFixed(1)}" cy="${(cy + R * Math.sin(b)).toFixed(1)}" r="${(5.5 + rnd(seed + t) * 2).toFixed(1)}"/>`;
+    for (let t = 0; t < 3; t++) {                                              // 同じ大きさの歯のあと3つ
+      const b = a + (-34 + t * 34) * Math.PI / 180;
+      circles += `<circle cx="${(cx + R * Math.cos(b)).toFixed(1)}" cy="${(cy + R * Math.sin(b)).toFixed(1)}" r="8"/>`;
     }
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><mask id="m" maskUnits="userSpaceOnUse" x="-50" y="-50" width="200" height="200"><rect x="-50" y="-50" width="200" height="200" fill="#fff"/><g fill="#000">${circles}</g></mask></defs><rect width="100" height="100" mask="url(#m)"/></svg>`;
-    // 食べかす：かじった跡のまわりに 2〜4こ。大きさはふぞろい
-    // ・ほかの食べかすと重ならない ・字の線の上に乗らない（かじって消えた所はいい）・となりの字まで飛ばない
-    const ox = Math.cos(a + Math.PI), oy = Math.sin(a + Math.PI);               // 外へ向かう向き
-    const inkAt = (x, y) => {
-      if (x < 0 || x > 99 || y < 0 || y > 99) return false;
-      if ((x - cx) ** 2 + (y - cy) ** 2 < (R + 4) ** 2) return false;          // かじって消えた所
-      return d[(Math.round(y) * 100 + Math.round(x)) * 4 + 3] > 60;
-    };
-    const crumbs = [];
-    const n = 8;                                                               // 多めに候補を作って あとで重なるものをはぶく
-    for (let t = 0, tries = 0; crumbs.length < n && tries < 90; tries++) {
-      const r1 = rnd(seed + 20 + tries), r2 = rnd(seed + 40 + tries), r3 = rnd(seed + 60 + tries);
-      const w = 4.5 + r1 * r1 * 7;                                            // 字の箱を100としたときの大きさ（小さいのが多め）
-      const h = w * (0.7 + r2 * 0.35);
-      const dist = R * (0.15 + r2 * 0.95);                                     // かじって空いた所と そのすぐ外
-      const ang = (r3 - 0.5) * 2.4;                                             // 外向きから左右に ±70° くらい
-      const px = cx + dist * (ox * Math.cos(ang) - oy * Math.sin(ang));
-      const py = cy + dist * (ox * Math.sin(ang) + oy * Math.cos(ang));
-      if (px < -9 || px > 109 || py < -26 || py > 126) continue;                 // となりの字や行まで行かない
-      if (crumbs.some((q) => Math.hypot(q.x - px, q.y - py) < (q.w + w) / 2 + 3)) continue;
-      let hit = false;
-      for (const [sx, sy] of [[0, 0], [-w / 2, 0], [w / 2, 0], [0, -h / 2], [0, h / 2]]) if (inkAt(px + sx, py + sy)) { hit = true; break; }
-      if (hit) continue;
-      crumbs.push({ x: px, y: py, w, h, k: t++ });
-    }
-    return { url: `url("data:image/svg+xml,${encodeURIComponent(svg)}")`, cx, cy, a, seed, crumbs, keep: 2 + Math.floor(rnd(seed + 9) * 3) };
+    return { url: `url("data:image/svg+xml,${encodeURIComponent(svg)}")`, a, right: k === 0 || k === 2 };
   }
-  function addCrumbs(o, m) {
-    m.crumbs.forEach((q, t) => {
-      const i = document.createElement('i');
-      const br = [0, 1, 2, 3].map((z) => 35 + Math.round(rnd(m.seed + z + t * 5) * 30) + '%').join(' ');
-      const fx = ((m.cx - q.x) * 0.8 / 100).toFixed(3), fy = ((m.cy - q.y) * 0.8 / 100).toFixed(3);   // かじった所から飛び出す
-      i.style.cssText = `width:${(q.w / 100).toFixed(3)}em;height:${(q.h / 100).toFixed(3)}em;left:calc(${q.x.toFixed(1)}% - ${(q.w / 200).toFixed(3)}em);top:calc(${q.y.toFixed(1)}% - ${(q.h / 200).toFixed(3)}em);border-radius:${br};--fx:${fx}em;--fy:${fy}em`;
-      o.append(i);
-    });
-  }
+  // 食べかすのかたまり（まん丸 中心からのずれと直径 字の大きさを1として）
+  const PAT = [
+    [[-0.09, 0, 0.15], [0.09, 0.01, 0.13]],
+    [[-0.1, 0.02, 0.13], [0.07, -0.01, 0.15]],
+    [[-0.13, 0, 0.14], [0.04, 0.01, 0.13], [-0.04, 0.16, 0.1]],
+    [[-0.08, 0.01, 0.14], [0.09, -0.01, 0.12]],
+  ];
   function splitKanji() {
+    // 1 漢字を包む
     heads.forEach((h) => {
       const walk = (node) => {
         [...node.childNodes].forEach((chn) => {
@@ -1602,55 +1655,69 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
           const frag = document.createDocumentFragment();
           for (const c of chn.textContent) {
             if (!KANJI.test(c)) { frag.append(c); continue; }
-            const m = biteOf(c);
             const o = document.createElement('span'); o.className = 'kb';
-            o.style.setProperty('--bite', m.url);
-            o.style.setProperty('--jx', (-Math.cos(m.a) * 0.04).toFixed(3) + 'em');
-            o.style.setProperty('--jy', (-Math.sin(m.a) * 0.04).toFixed(3) + 'em');
             const i = document.createElement('span'); i.className = 'kb__c'; i.textContent = c;
-            o.dataset.keep = m.keep;
-            o.append(i); addCrumbs(o, m); frag.append(o);
-            kbN++;
+            o.append(i); frag.append(o);
           }
           chn.replaceWith(frag);
         });
       };
-      lastSpot = -1; walk(h);
+      walk(h);
     });
-    // 見出しの中で 食べかすどうし・食べかすととなりの字が重ならないように 重なるものは出さない
-    function prune() {
-      heads.forEach((h) => {
-        const glyphs = [];
-        const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
-        for (let n = tw.nextNode(); n; n = tw.nextNode()) {
-          const owner = n.parentElement.closest('.kb');
-          for (let k = 0; k < n.length; k++) {
-            if (!n.data[k].trim()) continue;
-            const rg = document.createRange(); rg.setStart(n, k); rg.setEnd(n, k + 1);
-            const r = rg.getBoundingClientRect();
-            const sx = r.width * 0.06, sy = r.height * 0.12;                    // 字の線のあるあたりだけ
-            glyphs.push({ owner, l: r.left + sx, t: r.top + sy, r: r.right - sx, b: r.bottom - sy });
-          }
-        }
-        const kept = [];
-        h.querySelectorAll('.kb').forEach((kb) => {
-          const kr = kb.getBoundingClientRect();
-          let left = +kb.dataset.keep || 3;                                    // 1文字に2〜4こまで
-          kb.querySelectorAll('i').forEach((i) => {
-            i.style.display = '';
-            if (left <= 0) { i.style.display = 'none'; return; }
-            const l = kr.left + i.offsetLeft, t = kr.top + i.offsetTop, r = l + i.offsetWidth, b = t + i.offsetHeight;
-            const hitGlyph = glyphs.some((g) => g.owner !== kb && l < g.r && r > g.l && t < g.b && b > g.t);
-            const hitCrumb = kept.some((c) => l < c.r + 2 && r > c.l - 2 && t < c.b + 2 && b > c.t - 2);
-            if (hitGlyph || hitCrumb) { i.style.display = 'none'; return; }
-            kept.push({ l, t, r, b }); left--;
+    // 2 行の折り返しを見て かじる角と食べかすを決める（画面の幅が変わったら決め直す）
+    function layout() {
+      heads.forEach((h, hi) => {
+        const kbs = [...h.querySelectorAll('.kb')];
+        kbs.forEach((k) => k.querySelectorAll('i').forEach((i) => i.remove()));
+        if (!kbs.length) return;
+        const cs = getComputedStyle(h);
+        const fs = parseFloat(cs.fontSize);
+        const lh = parseFloat(cs.lineHeight) || fs * 1.5;
+        const hr = h.getBoundingClientRect();
+        const rects = kbs.map((k) => k.getBoundingClientRect());
+        const first = Math.min(...rects.map((r) => r.top));
+        const last = Math.max(...rects.map((r) => r.top));
+        const oneLine = hr.height < lh * 1.5;
+        const topE = hr.top + (lh - fs) / 2;
+        const botE = hr.bottom - (lh - fs) / 2;
+        const lastIsKanjiLine = botE - (last + fs) < fs * 0.5;
+        kbs.forEach((k, n) => {
+          const r = rects[n];
+          const side = oneLine ? (n % 2 ? 'bottom' : 'top') : (Math.abs(r.top - first) < 2 ? 'top' : (Math.abs(r.top - last) < 2 && lastIsKanjiLine ? 'bottom' : 'top'));
+          const m = biteOf(k.textContent, side, n + hi);
+          k.style.setProperty('--bite', m.url);
+          k.style.setProperty('--jx', (-Math.cos(m.a) * 0.04).toFixed(3) + 'em');
+          k.style.setProperty('--jy', (-Math.sin(m.a) * 0.04).toFixed(3) + 'em');
+          k.dataset.side = side; k.dataset.right = m.right ? 1 : 0;
+          // 上の角は1行目だけ 下の角は最後の行だけ 食べかすの候補にする
+          k.dataset.edge = (side === 'top' && Math.abs(r.top - first) < 2) || (side === 'bottom' && Math.abs(r.top - last) < 2 && lastIsKanjiLine) ? 1 : 0;
+        });
+        const u = Math.min(fs, 64) / fs;                                         // 大きな見出しでも 食べかすは大きくしすぎない
+        ['top', 'bottom'].forEach((side, si) => {
+          const list = kbs.map((k, n) => ({ k, r: rects[n] })).filter((o) => o.k.dataset.side === side && o.k.dataset.edge === '1');
+          if (!list.length) return;
+          list.forEach((o) => { o.x = o.k.dataset.right === '1' ? o.r.right - fs * 0.12 : o.r.left + fs * 0.12; });
+          const picks = [list[(hi + si) % list.length]];
+          const far = list.filter((o) => Math.abs(o.x - picks[0].x) > Math.min(fs, 64) * 1.3);
+          if (far.length) picks.push(far[(hi * 3 + si) % far.length]);
+          picks.forEach((o, pn) => {
+            const pat = PAT[(hi + pn * 2 + si) % PAT.length];
+            const gap = 0.16 * Math.min(fs, 64);
+            const cy = side === 'top' ? topE - gap - 0.08 * fs * u : botE + gap + 0.08 * fs * u;
+            pat.forEach(([dx, dy, w]) => {
+              const i = document.createElement('i');
+              const W = w * u, X = (o.x - o.r.left) / fs + dx * u, Y = (cy - o.r.top) / fs + (side === 'top' ? -dy : dy) * u;
+              const fx = ((o.x - o.r.left) / fs - X) * 0.8, fy = ((side === 'top' ? 0 : 1) - Y) * 0.8;   // かじった角から飛び出す
+              i.style.cssText = `width:${W.toFixed(3)}em;height:${W.toFixed(3)}em;left:${(X - W / 2).toFixed(3)}em;top:${(Y - W / 2).toFixed(3)}em;--fx:${fx.toFixed(3)}em;--fy:${fy.toFixed(3)}em`;
+              o.k.append(i);
+            });
           });
         });
       });
     }
-    prune();
-    let pruneT = 0;
-    addEventListener('resize', () => { clearTimeout(pruneT); pruneT = setTimeout(prune, 200); });
+    layout();
+    let lw = innerWidth, lt = 0;
+    addEventListener('resize', () => { if (innerWidth === lw) return; lw = innerWidth; clearTimeout(lt); lt = setTimeout(layout, 200); });
 
     // 見出しが画面のまん中あたり（上下30%をのぞいた所）に入って ちゃんと目に入ってから ガブッ
     // まん中に来る前に通りすぎたら やめて 次にまん中へ来たときにかじる
