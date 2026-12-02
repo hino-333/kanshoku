@@ -432,8 +432,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 
 /* ---------- 使うときのこと ---------- */
 .uses{display:grid;gap:12px;margin-top:40px}
-.uses li{display:grid;grid-template-columns:40px 1fr;column-gap:16px;align-items:start;padding:20px 24px;border-radius:24px;background:#fff}
-.uses svg,.uses .appicon{grid-row:span 2;width:40px;height:40px;color:var(--primary)}
+.uses li{display:grid;grid-template-columns:40px 1fr;grid-template-rows:auto 1fr;align-content:start;column-gap:16px;align-items:start;padding:20px 24px;border-radius:24px;background:#fff}
+.uses svg,.uses .appicon{grid-row:1/3;width:40px;height:40px;color:var(--primary)}
 .uses .appicon{border-radius:12px}
 .uses b{font-size:16px;color:var(--ink-strong);line-height:1.6}
 .uses span{font-size:16px;line-height:1.6;color:var(--ink-soft)}
@@ -921,14 +921,13 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
       <div class="inner">
         <div class="head rv">
           <p class="eyebrow">使うときのこと</p>
-          <h2 class="h2" id="s6-title">会員登録なしで<br><mark>ブラウザですぐ使える</mark></h2>
+          <h2 class="h2" id="s6-title">会員登録なしで<br><mark>すぐ使える</mark></h2>
         </div>
         <ul class="uses">
-          <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-profile"/></svg><b>会員登録なし</b><span>記録はこの端末の<br>ブラウザの中だけに保存<br>外部には送らない</span></li>
-          <li class="rv"><img class="appicon" src="../pwa/icon-192.png" alt="" width="40" height="40" loading="lazy"><b>ホーム画面に置ける</b><span>アプリのように開けて<br>電波がなくても遊べる</span></li>
+          <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-profile"/></svg><b>会員登録なし</b><span>記録はこのスマホの中だけに保存<br>外部には送らない</span></li>
+          <li class="rv"><img class="appicon" src="../pwa/icon-192.png" alt="" width="40" height="40" loading="lazy"><b>電波がなくても遊べる</b><span>電波がないところでも<br>文字で調べたり遊んだりできる</span></li>
           <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg><b>収録語は322語</b><span>大学・バイト・仕事・くらしで<br>よく使う言葉<br>書き順は472字</span></li>
-          <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-camera"/></svg><b>写した画像は送らない</b><span>文字の読み取りは<br>この端末の中で行う<br>初回だけ読み取り用の<br>データ（約6MB）を取得</span></li>
-          <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-voice"/></svg><b>声はブラウザの音声認識</b><span>Google&nbsp;Chromeなどでは<br>音声がブラウザ提供元の<br>サーバーに送られる</span></li>
+          <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-camera"/></svg><b>写した画像は送らない</b><span>文字の読み取りは<br>このスマホの中で行う</span></li>
           <li class="rv"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sound"/></svg><b>音と動きは設定で変えられる</b><span>効果音のオンとオフ<br>動きを減らす設定</span></li>
         </ul>
       </div>
@@ -942,7 +941,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
           <details class="rv"><summary>お金はかかる？<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary>
             <p>まんぷく度が0でも何回でも調べられる「しらべ放題プラン」は本当のアプリでは月300円です。<br>今は授業用のデモなので申し込んでもお金はかかりません。</p></details>
           <details class="rv"><summary>会員登録はいる？<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary>
-            <p>いりません。<br>記録はこの端末のブラウザの中だけに保存され外部には送りません。</p></details>
+            <p>いりません。<br>記録はこのスマホの中だけに保存され外部には送りません。</p></details>
           <details class="rv"><summary>どんな言葉を調べられる？<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary>
             <p>大学・バイト・仕事・くらしでよく使う322語です。<br>調べる画面の「収録語を見る」から一覧を見られます。</p></details>
           <details class="rv"><summary>入っていない言葉を調べたら？<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary>
@@ -952,9 +951,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
           <details class="rv"><summary>手で書いた字は自動で採点される？<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary>
             <p>されません。<br>見本と比べて書けたかどうかを自分で選びます。</p></details>
           <details class="rv"><summary>別の端末に記録を移せる？<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary>
-            <p>記録を移す仕組みはありません。<br>記録はそのブラウザの中だけにあります。<br>iPhoneなどではホーム画面から開いたときの記録もブラウザとは別になります。</p></details>
-          <details class="rv"><summary>パソコンでも使える？<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary>
-            <p>パソコンのブラウザでも開けます。<br>画面はスマホの大きさで表示されます。</p></details>
+            <p>記録を移す仕組みはありません。<br>記録はそのスマホの中だけにあります。</p></details>
           <details class="rv"><summary>記録を消して初めからにしたい<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></summary>
             <p>パートナーのプロフィールの「この端末の記録を消してはじめからにする」で消せます。<br>元には戻せません。</p></details>
         </div>
@@ -969,7 +966,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
           <h2 class="start__title rv" id="s8-title">漢食を始める</h2>
           <p class="rv">初めにパートナーに名前をつける<br>最初のおにぎりを1つ用意しています</p>
           <a class="start__btn rv" href="../">はじめる<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <p class="start__sub rv">会員登録なし・ブラウザですぐ使える</p>
+          <p class="start__sub rv">会員登録なしですぐ使える</p>
         </div>
       </div>
     </section>
