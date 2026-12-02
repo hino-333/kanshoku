@@ -1557,22 +1557,41 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
       circles += `<circle cx="${(cx + R * Math.cos(b)).toFixed(1)}" cy="${(cy + R * Math.sin(b)).toFixed(1)}" r="${(5.5 + rnd(seed + t) * 2).toFixed(1)}"/>`;
     }
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><mask id="m" maskUnits="userSpaceOnUse" x="-50" y="-50" width="200" height="200"><rect x="-50" y="-50" width="200" height="200" fill="#fff"/><g fill="#000">${circles}</g></mask></defs><rect width="100" height="100" mask="url(#m)"/></svg>`;
-    return { url: `url("data:image/svg+xml,${encodeURIComponent(svg)}")`, cx, cy, a, seed };
+    // 食べかす：かじった跡のまわりに 2〜4こ。大きさはふぞろい
+    // ・ほかの食べかすと重ならない ・字の線の上に乗らない（かじって消えた所はいい）・となりの字まで飛ばない
+    const ox = Math.cos(a + Math.PI), oy = Math.sin(a + Math.PI);               // 外へ向かう向き
+    const inkAt = (x, y) => {
+      if (x < 0 || x > 99 || y < 0 || y > 99) return false;
+      if ((x - cx) ** 2 + (y - cy) ** 2 < (R + 4) ** 2) return false;          // かじって消えた所
+      return d[(Math.round(y) * 100 + Math.round(x)) * 4 + 3] > 60;
+    };
+    const crumbs = [];
+    const n = 8;                                                               // 多めに候補を作って あとで重なるものをはぶく
+    for (let t = 0, tries = 0; crumbs.length < n && tries < 90; tries++) {
+      const r1 = rnd(seed + 20 + tries), r2 = rnd(seed + 40 + tries), r3 = rnd(seed + 60 + tries);
+      const w = 4.5 + r1 * r1 * 7;                                            // 字の箱を100としたときの大きさ（小さいのが多め）
+      const h = w * (0.7 + r2 * 0.35);
+      const dist = R * (0.15 + r2 * 0.95);                                     // かじって空いた所と そのすぐ外
+      const ang = (r3 - 0.5) * 2.4;                                             // 外向きから左右に ±70° くらい
+      const px = cx + dist * (ox * Math.cos(ang) - oy * Math.sin(ang));
+      const py = cy + dist * (ox * Math.sin(ang) + oy * Math.cos(ang));
+      if (px < -9 || px > 109 || py < -26 || py > 126) continue;                 // となりの字や行まで行かない
+      if (crumbs.some((q) => Math.hypot(q.x - px, q.y - py) < (q.w + w) / 2 + 3)) continue;
+      let hit = false;
+      for (const [sx, sy] of [[0, 0], [-w / 2, 0], [w / 2, 0], [0, -h / 2], [0, h / 2]]) if (inkAt(px + sx, py + sy)) { hit = true; break; }
+      if (hit) continue;
+      crumbs.push({ x: px, y: py, w, h, k: t++ });
+    }
+    return { url: `url("data:image/svg+xml,${encodeURIComponent(svg)}")`, cx, cy, a, seed, crumbs, keep: 2 + Math.floor(rnd(seed + 9) * 3) };
   }
   function addCrumbs(o, m) {
-    const ax = Math.cos(m.a), ay = Math.sin(m.a);                              // 字の中心へ向かう向き 食べかすは外へ
-    const n = 2 + Math.floor(rnd(m.seed + 9) * 3);                              // 2〜4こ
-    for (let t = 0; t < n; t++) {
-      const r1 = rnd(m.seed + 20 + t), r2 = rnd(m.seed + 40 + t), r3 = rnd(m.seed + 60 + t);
-      const w = 0.035 + r1 * r1 * 0.075;                                        // 大きさはふぞろい（小さいのが多め）
-      const h = w * (0.7 + r2 * 0.35);
-      const dd = 0.05 + r2 * 0.13, side = (r3 - 0.5) * 0.28;
-      const px = m.cx / 100 - ax * dd - ay * side, py = m.cy / 100 - ay * dd + ax * side;
+    m.crumbs.forEach((q, t) => {
       const i = document.createElement('i');
-      const br = [0, 1, 2, 3].map((q) => 35 + Math.round(rnd(m.seed + q + t * 5) * 30) + '%').join(' ');
-      i.style.cssText = `width:${w.toFixed(3)}em;height:${h.toFixed(3)}em;left:calc(${(px * 100).toFixed(1)}% - ${(w / 2).toFixed(3)}em);top:calc(${(py * 100).toFixed(1)}% - ${(h / 2).toFixed(3)}em);border-radius:${br};--fx:${(ax * dd * 0.8).toFixed(3)}em;--fy:${(ay * dd * 0.8).toFixed(3)}em`;
+      const br = [0, 1, 2, 3].map((z) => 35 + Math.round(rnd(m.seed + z + t * 5) * 30) + '%').join(' ');
+      const fx = ((m.cx - q.x) * 0.8 / 100).toFixed(3), fy = ((m.cy - q.y) * 0.8 / 100).toFixed(3);   // かじった所から飛び出す
+      i.style.cssText = `width:${(q.w / 100).toFixed(3)}em;height:${(q.h / 100).toFixed(3)}em;left:calc(${q.x.toFixed(1)}% - ${(q.w / 200).toFixed(3)}em);top:calc(${q.y.toFixed(1)}% - ${(q.h / 200).toFixed(3)}em);border-radius:${br};--fx:${fx}em;--fy:${fy}em`;
       o.append(i);
-    }
+    });
   }
   function splitKanji() {
     heads.forEach((h) => {
@@ -1589,6 +1608,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
             o.style.setProperty('--jx', (-Math.cos(m.a) * 0.04).toFixed(3) + 'em');
             o.style.setProperty('--jy', (-Math.sin(m.a) * 0.04).toFixed(3) + 'em');
             const i = document.createElement('span'); i.className = 'kb__c'; i.textContent = c;
+            o.dataset.keep = m.keep;
             o.append(i); addCrumbs(o, m); frag.append(o);
             kbN++;
           }
@@ -1597,15 +1617,63 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
       };
       lastSpot = -1; walk(h);
     });
-    const ko = new IntersectionObserver((es) => es.forEach((en) => {
-      if (!en.isIntersecting) return;
-      ko.unobserve(en.target);
-      en.target.querySelectorAll('.kb').forEach((k) => {
-        if (reduce) { k.classList.add('is-on'); return; }
-        setTimeout(() => k.classList.add('is-on'), 700 + Math.random() * 250);   // 見えてから0.8秒くらいで ガブッ（字ごとに少しずらす）
+    // 見出しの中で 食べかすどうし・食べかすととなりの字が重ならないように 重なるものは出さない
+    function prune() {
+      heads.forEach((h) => {
+        const glyphs = [];
+        const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+        for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+          const owner = n.parentElement.closest('.kb');
+          for (let k = 0; k < n.length; k++) {
+            if (!n.data[k].trim()) continue;
+            const rg = document.createRange(); rg.setStart(n, k); rg.setEnd(n, k + 1);
+            const r = rg.getBoundingClientRect();
+            const sx = r.width * 0.06, sy = r.height * 0.12;                    // 字の線のあるあたりだけ
+            glyphs.push({ owner, l: r.left + sx, t: r.top + sy, r: r.right - sx, b: r.bottom - sy });
+          }
+        }
+        const kept = [];
+        h.querySelectorAll('.kb').forEach((kb) => {
+          const kr = kb.getBoundingClientRect();
+          let left = +kb.dataset.keep || 3;                                    // 1文字に2〜4こまで
+          kb.querySelectorAll('i').forEach((i) => {
+            i.style.display = '';
+            if (left <= 0) { i.style.display = 'none'; return; }
+            const l = kr.left + i.offsetLeft, t = kr.top + i.offsetTop, r = l + i.offsetWidth, b = t + i.offsetHeight;
+            const hitGlyph = glyphs.some((g) => g.owner !== kb && l < g.r && r > g.l && t < g.b && b > g.t);
+            const hitCrumb = kept.some((c) => l < c.r + 2 && r > c.l - 2 && t < c.b + 2 && b > c.t - 2);
+            if (hitGlyph || hitCrumb) { i.style.display = 'none'; return; }
+            kept.push({ l, t, r, b }); left--;
+          });
+        });
       });
-    }), { threshold: 0.6 });
+    }
+    prune();
+    let pruneT = 0;
+    addEventListener('resize', () => { clearTimeout(pruneT); pruneT = setTimeout(prune, 200); });
+
+    // 見出しが画面のまん中あたり（上下30%をのぞいた所）に入って ちゃんと目に入ってから ガブッ
+    // まん中に来る前に通りすぎたら やめて 次にまん中へ来たときにかじる
+    const timers = new Map();
+    const bite = (h) => {
+      if (timers.has(h)) return;
+      const ks = [...h.querySelectorAll('.kb:not(.is-on)')];
+      if (!ks.length) { ko.unobserve(h); return; }
+      if (reduce) { ks.forEach((k) => k.classList.add('is-on')); ko.unobserve(h); return; }
+      const ids = ks.map((k) => setTimeout(() => k.classList.add('is-on'), 550 + Math.random() * 250));
+      timers.set(h, ids);
+      setTimeout(() => { if (timers.get(h) === ids) { timers.delete(h); ko.unobserve(h); } }, 900);
+    };
+    const cancel = (h) => { const ids = timers.get(h); if (!ids) return; ids.forEach(clearTimeout); timers.delete(h); };
+    const ko = new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting) bite(en.target); else cancel(en.target);
+    }), { rootMargin: '-30% 0px -30% 0px', threshold: 0 });
     heads.forEach((h) => ko.observe(h));
+    // ページのいちばん下まで来て まん中まで上がれない見出しは 見えていればかじる
+    addEventListener('scroll', () => {
+      if (innerHeight + scrollY < document.documentElement.scrollHeight - 4) return;
+      heads.forEach((h) => { const r = h.getBoundingClientRect(); if (r.top > 0 && r.bottom < innerHeight) bite(h); });
+    }, { passive: true });
   }
   // 字の形を測るので フォントが読みこめてから
   (document.fonts ? document.fonts.load('700 100px "LINE Seed JP"', '漢').then(() => document.fonts.ready) : Promise.resolve()).then(splitKanji);
