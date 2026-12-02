@@ -1609,35 +1609,46 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   const ig = ink.getContext('2d', { willReadFrequently: true });
   const rnd = (seed) => { const x = Math.sin(seed * 12.9898) * 43758.5453; return x - Math.floor(x); };   // 毎回同じになる乱数
   const inkOf = new Map();
+  const R = 19, MIN_INK = 80;                                                   // かじった所に これだけインクがないと「かじってない」に見える
   function glyphInk(ch) {
     if (inkOf.has(ch)) return inkOf.get(ch);
     ig.clearRect(0, 0, 100, 100);
-    ig.font = '700 100px "LINE Seed JP"'; ig.textBaseline = 'middle'; ig.textAlign = 'center';
-    ig.fillText(ch, 50, 52);
+    // ページの字（line-height:1 の箱）と同じ位置に描く：ベースラインは 箱の高さとフォントの上下の差の半分 + 上の高さ
+    ig.font = '700 100px "LINE Seed JP"'; ig.textBaseline = 'alphabetic'; ig.textAlign = 'left';
+    const mt = ig.measureText(ch);
+    const A = mt.fontBoundingBoxAscent, D = mt.fontBoundingBoxDescent;
+    ig.fillText(ch, (100 - mt.width) / 2, (100 - (A + D)) / 2 + A);
     const d = ig.getImageData(0, 0, 100, 100).data;
     let x0 = 100, y0 = 100, x1 = 0, y1 = 0;
     for (let y = 0; y < 100; y++) for (let x = 0; x < 100; x++) if (d[(y * 100 + x) * 4 + 3] > 128) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-    // 右上 左上 右下 左下
-    const spots = [[x1 + 3, y0 - 3], [x0 - 3, y0 - 3], [x1 + 3, y1 + 3], [x0 - 3, y1 + 3]];
-    const score = spots.map(([cx, cy]) => { let n = 0; for (let y = 0; y < 100; y += 2) for (let x = 0; x < 100; x += 2) if ((x - cx) ** 2 + (y - cy) ** 2 < 19 * 19 && d[(y * 100 + x) * 4 + 3] > 128) n++; return n; });
-    const m = { spots, score }; inkOf.set(ch, m); return m;
+    const inkIn = (cx, cy) => { let n = 0; for (let y = 0; y < 100; y += 2) for (let x = 0; x < 100; x += 2) if ((x - cx) ** 2 + (y - cy) ** 2 < R * R && d[(y * 100 + x) * 4 + 3] > 128) n++; return n; };
+    // 上と下それぞれ 字のはしから はしまで5か所を試す。インクが少なければ 字の内がわへ少しずつ寄せる
+    const side = (top) => [0, 0.25, 0.5, 0.75, 1].map((f) => {
+      const cx = f === 0 ? x0 - 3 : f === 1 ? x1 + 3 : x0 + (x1 - x0) * f;
+      let cy = top ? y0 - 3 : y1 + 3, n = inkIn(cx, cy);
+      for (let s = 1; s <= 4 && n < MIN_INK / 2; s++) { const yy = top ? y0 - 3 + s * 3 : y1 + 3 - s * 3; const nn = inkIn(cx, yy); if (nn > n) { n = nn; cy = yy; } }
+      return { cx, cy, n };
+    });
+    const m = { top: side(true), bottom: side(false), mx: (x0 + x1) / 2, my: (y0 + y1) / 2 }; inkOf.set(ch, m); return m;
   }
-  const R = 19;
   function biteOf(ch, side, n) {
-    const { spots, score } = glyphInk(ch);
-    const ok = side === 'top' ? [0, 1] : [2, 3];
-    const top = Math.max(...ok.map((k) => score[k]));
-    const cand = ok.filter((k) => score[k] >= top * 0.6);                      // インクが十分ある角の中から 字ごとに左右を変える
-    const k = cand[(ch.codePointAt(0) + n) % cand.length];
-    const [cx, cy] = spots[k];
-    const a = Math.atan2(52 - cy, 50 - cx) + (rnd(ch.codePointAt(0) + n * 7) - 0.5) * 0.5;   // 字の中心へ向かう向き（少しずつずらす）
+    const g = glyphInk(ch);
+    const enough = (sd) => g[sd].some((p) => p.n >= MIN_INK);
+    if (!enough(side) && enough(side === 'top' ? 'bottom' : 'top')) side = side === 'top' ? 'bottom' : 'top';   // その側にインクが少ない字は 反対側をかじる
+    const spots = g[side];
+    // 角を先に使う。角にインクが足りない字だけ 1/4の所 それでもだめなら まん中をかじる
+    let cand = [];
+    for (const grp of [[0, 4], [1, 3], [2]]) { cand = grp.map((i) => spots[i]).filter((p) => p.n >= MIN_INK); if (cand.length) break; }
+    if (!cand.length) { const best = Math.max(...spots.map((p) => p.n)); cand = spots.filter((p) => p.n === best); }
+    const { cx, cy, n: inkN } = cand[(ch.codePointAt(0) + n) % cand.length];
+    const a = Math.atan2(g.my - cy, g.mx - cx) + (rnd(ch.codePointAt(0) + n * 7) - 0.5) * 0.5;   // 字の中心へ向かう向き（少しずつずらす）
     let circles = `<circle cx="${cx}" cy="${cy}" r="${R}"/>`;
     for (let t = 0; t < 3; t++) {                                              // 同じ大きさの歯のあと3つ
       const b = a + (-34 + t * 34) * Math.PI / 180;
       circles += `<circle cx="${(cx + R * Math.cos(b)).toFixed(1)}" cy="${(cy + R * Math.sin(b)).toFixed(1)}" r="8"/>`;
     }
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><mask id="m" maskUnits="userSpaceOnUse" x="-50" y="-50" width="200" height="200"><rect x="-50" y="-50" width="200" height="200" fill="#fff"/><g fill="#000">${circles}</g></mask></defs><rect width="100" height="100" mask="url(#m)"/></svg>`;
-    return { url: `url("data:image/svg+xml,${encodeURIComponent(svg)}")`, a, right: k === 0 || k === 2 };
+    return { url: `url("data:image/svg+xml,${encodeURIComponent(svg)}")`, a, fx: Math.min(Math.max(cx, 8), 92) / 100, ink: inkN, side };
   }
   // 食べかすのかたまり（まん丸 中心からのずれと直径 字の大きさを1として）
   const PAT = [
@@ -1684,12 +1695,12 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
         const lastIsKanjiLine = botE - (last + fs) < fs * 0.5;
         kbs.forEach((k, n) => {
           const r = rects[n];
-          const side = oneLine ? (n % 2 ? 'bottom' : 'top') : (Math.abs(r.top - first) < 2 ? 'top' : (Math.abs(r.top - last) < 2 && lastIsKanjiLine ? 'bottom' : 'top'));
+          let side = oneLine ? (n % 2 ? 'bottom' : 'top') : (Math.abs(r.top - first) < 2 ? 'top' : (Math.abs(r.top - last) < 2 && lastIsKanjiLine ? 'bottom' : 'top'));
           const m = biteOf(k.textContent, side, n + hi);
           k.style.setProperty('--bite', m.url);
           k.style.setProperty('--jx', (-Math.cos(m.a) * 0.04).toFixed(3) + 'em');
           k.style.setProperty('--jy', (-Math.sin(m.a) * 0.04).toFixed(3) + 'em');
-          k.dataset.side = side; k.dataset.right = m.right ? 1 : 0;
+          side = m.side; k.dataset.side = side; k.dataset.fx = m.fx; k.dataset.ink = m.ink;
           // 上の角は1行目だけ 下の角は最後の行だけ 食べかすの候補にする
           k.dataset.edge = (side === 'top' && Math.abs(r.top - first) < 2) || (side === 'bottom' && Math.abs(r.top - last) < 2 && lastIsKanjiLine) ? 1 : 0;
         });
@@ -1697,7 +1708,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
         ['top', 'bottom'].forEach((side, si) => {
           const list = kbs.map((k, n) => ({ k, r: rects[n] })).filter((o) => o.k.dataset.side === side && o.k.dataset.edge === '1');
           if (!list.length) return;
-          list.forEach((o) => { o.x = o.k.dataset.right === '1' ? o.r.right - fs * 0.12 : o.r.left + fs * 0.12; });
+          list.forEach((o) => { o.x = o.r.left + o.r.width * +o.k.dataset.fx; });     // かじった所の真上か真下
           const picks = [list[(hi + si) % list.length]];
           const far = list.filter((o) => Math.abs(o.x - picks[0].x) > Math.min(fs, 64) * 1.3);
           if (far.length) picks.push(far[(hi * 3 + si) % far.length]);
