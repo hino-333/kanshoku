@@ -113,48 +113,74 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   transition:opacity .16s ease .08s,transform .26s cubic-bezier(.6,-.6,.7,.2);pointer-events:none}
 .say.is-on{opacity:1;transform:translate(0,-50%);transition:opacity .2s ease .24s,transform .5s cubic-bezier(.34,1.56,.64,1) .24s}
 
-/* ---------- ヒーロー（白い丸が広がってこの画面になる） ---------- */
-.hero{position:absolute;inset:0;z-index:7;background:#fff;display:none;overflow:hidden}
+/* ---------- ヒーロー（白い丸が広がってこの画面になる） ----------
+   ① かべだけ → ② 上から4人が降ってくる → ③ どっしーん！でかべがゆれる
+   → ④ その勢いで家具とロゴが下からふわっ 家具はそのままふわふわ浮かぶ
+   位置はFigma「ヒーロー（PC）1280×832」と同じ（家具の傾きもFigmaのとおり） */
+.hero{position:absolute;inset:0;z-index:7;background:#d6f0fa;display:none;overflow:hidden}
 .hero.is-on{display:block}
+.hero__shake{position:absolute;inset:0}
+.hero__bg{position:absolute;inset:-32px;background:#d6f0fa url(img/hero2/wall.webp) center top/cover no-repeat}
 .hero__box{position:absolute;left:0;top:0;width:1280px;height:832px;transform-origin:0 0}
-.hero__logo{position:absolute;left:97px;top:158px;width:330px;height:auto}
-/* スマホ：続きのセクションと同じ実機フレームの画像 */
-.hero__phone{position:absolute;left:505px;top:120px;width:270px;height:auto;display:block}
-.hero__dog{position:absolute;left:1000px;top:410px;width:220px;height:auto}
-.hero__wave{position:absolute;left:-3000px;top:0;width:7300px;height:3000px;overflow:visible;
-  transform:translateY(480px);transition:transform .3s cubic-bezier(.6,-.5,.7,.2)}
-/* 青い波は丸が広がりきってから下からポンと上がってくる */
-.hero.is-dog .hero__wave{transform:none;transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
-.hero__wave path{fill:var(--primary)}
-.hero__dl{position:absolute;left:865px;top:236px;width:306px;text-align:center}
-.hero__dl-label{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 16px;font-weight:700;font-size:24px;line-height:32px;color:var(--primary)}
-.hero__dl-label svg{width:12px;height:28px;flex:none}
-.hero__dl-label path{fill:none;stroke:var(--primary);stroke-width:4;stroke-linecap:round}
-.hero__badges{display:flex;justify-content:center;align-items:center;gap:12px}
-.hero__badges a{display:block;line-height:0;border-radius:8px}
-.hero__badges a:focus-visible{outline:4px solid var(--primary);outline-offset:4px}
-.hero__badges img{height:48px;width:auto;display:block}
+.hx{position:absolute;display:block}
+.hx img{display:block;width:100%;height:auto}
+.h2-logo{left:450px;top:65px;width:380px}
+.h2-ojisan{left:83px;top:443px;width:238px}
+.h2-hamster{left:315px;top:508px;width:281px}
+.h2-dog{left:603px;top:467px;width:326px}
+.h2-owl{left:926px;top:443px;width:279px}
+.h2-clock{left:1046px;top:84px;width:117px}
+.h2-clock img{transform:rotate(19deg)}
+.h2-poster{left:1134px;top:237px;width:135px}
+.h2-poster img{transform:rotate(-32.47deg)}
+.h2-table{left:21px;top:114px;width:228px}
+.h2-table img{transform:rotate(-22.67deg)}
+.h2-carrot{left:278px;top:93px;width:117px}
+.h2-carrot img{transform:rotate(30.84deg)}
+.h2-cushion{left:218px;top:290px;width:170px}
+.h2-cushion img{transform:rotate(28.67deg)}
+.h2-chest{left:915px;top:252px;width:113px}
+.h2-chest img{transform:rotate(21.1deg)}
 
-/* スマホのヒーロー */
+/* スマホのヒーロー（4人は2列 家具はロゴのまわり） */
 .is-sp .hero__box{width:390px;height:844px}
-.is-sp .hero__logo{left:95px;top:96px;width:200px}
-.is-sp .hero__phone{left:40px;top:384px;width:190px}
-.is-sp .hero__dog{left:248px;top:556px;width:124px}
-.is-sp .hero__dl{left:20px;top:282px;width:350px}
-.is-sp .hero__dl-label{font-size:20px;line-height:28px;margin-bottom:12px;gap:8px}
-.is-sp .hero__dl-label svg{width:10px;height:24px}
-.is-sp .hero__badges{gap:10px}
-.is-sp .hero__badges img{height:40px}
+.is-sp .h2-logo{left:83px;top:124px;width:224px}
+.is-sp .h2-ojisan{left:22px;top:418px;width:150px}
+.is-sp .h2-owl{left:206px;top:416px;width:166px}
+.is-sp .h2-hamster{left:28px;top:604px;width:162px}
+.is-sp .h2-dog{left:190px;top:582px;width:184px}
+.is-sp .h2-table{left:-14px;top:112px;width:104px}
+.is-sp .h2-carrot{left:112px;top:100px;width:58px}
+.is-sp .h2-cushion{left:2px;top:300px;width:88px}
+.is-sp .h2-clock{left:300px;top:100px;width:62px}
+.is-sp .h2-poster{left:316px;top:214px;width:60px}
+.is-sp .h2-chest{left:302px;top:318px;width:54px}
 
-/* ポップに出てくる（大きさは縦横そろえて変える 傾けない） */
-.hero__logo,.hero__phone,.hero__dl{opacity:0;transform:scale(.5);transition:opacity .2s ease,transform .3s cubic-bezier(.6,-.5,.7,.2)}
-.hero__phone{transform:translateY(96px)}
-.hero.is-in .hero__logo,.hero.is-in .hero__phone,.hero.is-in .hero__dl{opacity:1;transform:none;transition:opacity .2s ease,transform .6s cubic-bezier(.34,1.56,.64,1)}
-.hero.is-in .hero__phone{transition-delay:.08s}
-.hero.is-in .hero__dl{transition-delay:.16s}
-.hero__dog{transform:translateY(90%);transition:transform .3s cubic-bezier(.6,-.5,.7,.2)}
-.hero.is-dog .hero__dog{transform:none;transition:transform .56s cubic-bezier(.34,1.56,.64,1) .42s}
-
+/* 動き（丸が広がりきったら is-dog がつく） */
+.h2-char{transform:translateY(-1400px)}
+.h2-rise{opacity:0}
+.hero.is-dog .h2-char{animation:h2fall .62s cubic-bezier(.55,0,1,.55) .12s both}
+.hero.is-dog .hero__shake{animation:h2shake .5s ease-out .74s both}
+.hero.is-dog .h2-rise{animation:h2rise .9s cubic-bezier(.22,1.25,.36,1) both}
+.hero.is-dog .h2-logo{animation-delay:.86s}
+.hero.is-dog .h2-table{animation-delay:.8s}
+.hero.is-dog .h2-carrot{animation-delay:.9s}
+.hero.is-dog .h2-cushion{animation-delay:.84s}
+.hero.is-dog .h2-clock{animation-delay:.94s}
+.hero.is-dog .h2-poster{animation-delay:.88s}
+.hero.is-dog .h2-chest{animation-delay:.82s}
+.h2-bob{display:block}
+.hero.is-dog .h2-f .h2-bob{animation:h2bob 3.4s ease-in-out infinite}
+.hero.is-dog .h2-table .h2-bob{animation-delay:1.7s}
+.hero.is-dog .h2-carrot .h2-bob{animation-delay:2.3s;animation-duration:3s}
+.hero.is-dog .h2-cushion .h2-bob{animation-delay:2s;animation-duration:3.8s}
+.hero.is-dog .h2-clock .h2-bob{animation-delay:1.9s;animation-duration:3.1s}
+.hero.is-dog .h2-poster .h2-bob{animation-delay:2.5s;animation-duration:3.6s}
+.hero.is-dog .h2-chest .h2-bob{animation-delay:2.1s}
+@keyframes h2fall{0%{transform:translateY(-1400px)}100%{transform:none}}
+@keyframes h2shake{0%{transform:none}14%{transform:translateY(14px)}34%{transform:translateY(-9px)}54%{transform:translateY(6px)}74%{transform:translateY(-3px)}100%{transform:none}}
+@keyframes h2rise{0%{opacity:0;transform:translateY(140px)}35%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes h2bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 
 /* スマホの絵（縦長） */
 .scene--sp{width:402px;height:874px}
@@ -164,11 +190,11 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 
 /* ヒーローから下へ進む印（青い波の上） */
 .hero__cue{position:absolute;left:50%;bottom:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:2;width:56px;height:56px;margin-left:-28px;
-  display:grid;place-items:center;color:#fffed5;opacity:0;pointer-events:none;transition:opacity .4s ease;border-radius:20px}
+  display:grid;place-items:center;color:var(--primary);opacity:0;pointer-events:none;transition:opacity .4s ease;border-radius:20px}
 .hero__cue svg{width:32px;height:32px;fill:currentColor}
-.hero.is-dog .hero__cue{opacity:1;pointer-events:auto;transition:opacity .4s ease 1s}
-.hero.is-dog .hero__cue svg{animation:cue 1.6s ease-in-out 1.4s infinite}
-.hero__cue:focus-visible{outline:4px solid #fffed5;outline-offset:2px}
+.hero.is-dog .hero__cue{opacity:1;pointer-events:auto;transition:opacity .4s ease 2s}
+.hero.is-dog .hero__cue svg{animation:cue 1.6s ease-in-out 2.4s infinite}
+.hero__cue:focus-visible{outline:4px solid var(--primary);outline-offset:2px}
 @keyframes cue{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
 
 /* ヒーローまで来たら はじまりの場面は画面1枚分にちぢめて 続きを読めるようにする（上には戻れない） */
@@ -300,6 +326,13 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   .map__desc br{display:inline}
   .map__go{position:absolute;right:24px;bottom:24px}
 }
+
+/* ---------- パートナー紹介 ---------- */
+.pals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+.pal{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 12px 20px;border-radius:24px;background:#fff;text-align:center}
+.pal img{width:100%;max-width:160px;height:160px;object-fit:contain}
+.pal b{font-size:20px;color:var(--ink-strong)}
+@media (min-width:880px){.pals{grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}.pal{padding:32px 20px 28px}.pal img{max-width:200px;height:200px}}
 
 /* ---------- 01 調べる ---------- */
 .ways{display:grid;gap:12px;margin-top:32px}
@@ -505,9 +538,9 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   .peek img{transition:transform .2s ease}
   .say{transform:translate(0,-50%)}
   .say.is-on{transition-delay:0s}
-  .hero__logo,.hero__phone,.hero__dl,.hero__dog,.hero__wave{transform:none!important}
-  .hero__dog{opacity:0;transition:opacity .2s}
-  .hero.is-dog .hero__dog{opacity:1}
+  .h2-char{transform:none}
+  .h2-rise{opacity:1}
+  .hero.is-dog .h2-char,.hero.is-dog .hero__shake,.hero.is-dog .h2-rise,.hero.is-dog .h2-f .h2-bob{animation:none!important}
 }
 </style>
 </head>
@@ -599,17 +632,20 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
       </div>
 
       <div class="hero" id="hero">
-        <div class="hero__box" id="heroBox">
-          <img class="hero__phone" src="img/app/ph-room.webp" alt="漢食のお部屋の画面" width="600" height="1227">
-          <img class="hero__dog" src="../assets/character/dog-normal.webp" alt="" width="257" height="252">
-          <svg class="hero__wave" id="heroWave" viewBox="-3000 0 7300 3000" aria-hidden="true"><path id="heroWavePath" d=""/></svg>
-          <img class="hero__logo" src="../assets/logo.svg" alt="漢食 KANSHOKU" width="650" height="560">
-          <div class="hero__dl">
-            <p class="hero__dl-label"><svg viewBox="0 0 12 28" aria-hidden="true"><path d="M2 2L10 26"/></svg>漢食をダウンロード！<svg viewBox="0 0 12 28" aria-hidden="true"><path d="M10 2L2 26"/></svg></p>
-            <div class="hero__badges">
-              <a href="../" aria-label="App Storeからダウンロード"><img src="img/hero/appstore-ja.svg" alt="App Storeからダウンロード" width="109" height="40"></a>
-              <a href="../" aria-label="Google Playで手に入れよう"><img src="img/hero/googleplay-ja.png" alt="Google Playで手に入れよう" width="646" height="192"></a>
-            </div>
+        <div class="hero__shake">
+          <div class="hero__bg" aria-hidden="true"></div>
+          <div class="hero__box" id="heroBox">
+            <span class="hx h2-char h2-ojisan"><img src="img/hero2/ojisan.webp" alt="おじさん" width="214" height="260"></span>
+            <span class="hx h2-char h2-hamster"><img src="img/hero2/hamster.webp" alt="ハムスター" width="220" height="222"></span>
+            <span class="hx h2-char h2-dog"><img src="img/hero2/dog.webp" alt="いぬ" width="262" height="267"></span>
+            <span class="hx h2-char h2-owl"><img src="img/hero2/owl.webp" alt="フクロウ" width="256" height="265"></span>
+            <span class="hx h2-rise h2-logo"><img src="../assets/logo.svg" alt="漢食 KANSHOKU" width="650" height="560"></span>
+            <span class="hx h2-rise h2-f h2-table" aria-hidden="true"><span class="h2-bob"><img src="img/hero2/table.webp" alt="" width="405" height="241"></span></span>
+            <span class="hx h2-rise h2-f h2-carrot" aria-hidden="true"><span class="h2-bob"><img src="img/hero2/carrot.webp" alt="" width="146" height="65"></span></span>
+            <span class="hx h2-rise h2-f h2-cushion" aria-hidden="true"><span class="h2-bob"><img src="img/hero2/cushion.webp" alt="" width="351" height="210"></span></span>
+            <span class="hx h2-rise h2-f h2-clock" aria-hidden="true"><span class="h2-bob"><img src="img/hero2/clock.webp" alt="" width="161" height="152"></span></span>
+            <span class="hx h2-rise h2-f h2-poster" aria-hidden="true"><span class="h2-bob"><img src="img/hero2/poster.webp" alt="" width="252" height="238"></span></span>
+            <span class="hx h2-rise h2-f h2-chest" aria-hidden="true"><span class="h2-bob"><img src="img/hero2/chest.webp" alt="" width="262" height="352"></span></span>
           </div>
         </div>
         <a class="hero__cue" id="heroCue" href="#about" aria-label="続きを見る"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg></a>
@@ -656,6 +692,23 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
             <svg class="map__go" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg>
           </a></li>
         </ol>
+      </div>
+    </section>
+
+    <!-- パートナー紹介（ヒーローに降ってきた4人） -->
+    <section class="sec sec--pale" id="partners" aria-labelledby="s0-title">
+      <div class="inner">
+        <div class="head head--center rv">
+          <p class="eyebrow">パートナー</p>
+          <h2 class="h2" id="s0-title">素敵な仲間を<br><mark>紹介するぜ！</mark></h2>
+          <p class="lead">パートナーは4人の中から選べる。</p>
+        </div>
+        <ul class="pals">
+          <li class="pal rv"><img src="img/hero2/ojisan.webp" alt="" width="214" height="260" loading="lazy"><b>おじさん</b></li>
+          <li class="pal rv"><img src="img/hero2/hamster.webp" alt="" width="220" height="222" loading="lazy"><b>ハムスター</b></li>
+          <li class="pal rv"><img src="img/hero2/dog.webp" alt="" width="262" height="267" loading="lazy"><b>いぬ</b></li>
+          <li class="pal rv"><img src="img/hero2/owl.webp" alt="" width="256" height="265" loading="lazy"><b>フクロウ</b></li>
+        </ul>
       </div>
     </section>
 
@@ -1019,8 +1072,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 
   // ヒーローの大きさと青い波の形（ヒーローの座標）
   const HERO = {
-    pc: { w: 1280, h: 832, wave: 'M -3000 610 L -200 610 C 0 610 120 548 300 548 C 520 548 600 640 820 640 C 1020 640 1100 520 1300 520 C 1500 520 1600 560 4300 560 L 4300 3000 L -3000 3000 Z' },
-    sp: { w: 390, h: 844, wave: 'M -3000 704 L -40 704 C 140 704 220 648 430 648 L 4300 648 L 4300 3000 L -3000 3000 Z' },
+    pc: { w: 1280, h: 832 },
+    sp: { w: 390, h: 844 },
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (id) => document.getElementById(id);
@@ -1037,7 +1090,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   const others = [...are.querySelectorAll('.are-t, .ell i:not(#dot)')];
   const sideDots = [...are.querySelectorAll('.ell i:not(#dot)')];
   const ghosts = [...document.querySelectorAll('.ghost')];   // 左右の丸を画面の大きさで描いたもの
-  const hero = $('hero'), heroBox = $('heroBox'), heroWavePath = $('heroWavePath');
+  const hero = $('hero'), heroBox = $('heroBox');
   const SVGNS = 'http://www.w3.org/2000/svg';
   /* 「御」のぎょうにんべんの3画（字の箱に対する割合 [始点x,始点y,終点x,終点y]）
      マスクの太い線がこの順に伸びて 字の左側だけが少しずつ見える */
@@ -1098,7 +1151,6 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
       gyoMaskG.appendChild(m);
       return m;
     });
-    heroWavePath.setAttribute('d', (c === SP ? HERO.sp : HERO.pc).wave);
   }
 
   function fit() {
@@ -1337,7 +1389,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     }
     hero.classList.toggle('is-in', E >= 0.45);
     hero.classList.toggle('is-dog', E >= 1);
-    if (E > 0) document.documentElement.style.background = document.body.style.background = 'rgb(56,170,207)';
+    if (E > 0) document.documentElement.style.background = document.body.style.background = '#d6f0fa';
     if (E >= 1) finish();
   }
 
@@ -1349,8 +1401,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     locked = false;
     story.classList.add('is-done');
     document.documentElement.classList.add('is-after');
-    // 引っぱりすぎたときに見える色：上はヒーローの白
-    document.documentElement.style.background = '#fff';
+    // 引っぱりすぎたときに見える色：上はヒーローのかべの色
+    document.documentElement.style.background = '#d6f0fa';
     document.body.style.background = '';
     scrollTo(0, 0);
     onAfterScroll();
