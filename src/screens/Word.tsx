@@ -109,7 +109,7 @@ export function WordScreen({ id }: { id: string }) {
           <KanjiDetails word={word} />
         </details>
 
-        <p className="caption source-note">{'意味と例文はこのアプリ用に書いた短い説明です\n正式な文書では辞書でも確かめてください'}</p>
+        <p className="caption source-note">{'意味と例文はこのアプリ用に書いた短い説明です\nレポートや大事な書類では辞書でも確かめてください'}</p>
       </div>
 
       <div className="screen__footer">
