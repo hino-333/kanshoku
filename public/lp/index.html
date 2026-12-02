@@ -218,8 +218,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .mmenu{display:none}
 @media (max-width:767px){
   .top__start{display:none}
-  .top__menu{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:999px;background:var(--primary);color:#fffed5;cursor:pointer;
-    box-shadow:0 8px 20px rgba(56,170,207,.32);opacity:0;transform:scale(.6);pointer-events:none;will-change:transform,opacity}
+  .top__menu{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:12px;background:none;color:var(--primary);cursor:pointer;
+    opacity:0;transform:scale(.6);pointer-events:none;will-change:transform,opacity}
   .top .top__menu{pointer-events:none}
   .top__menu svg{width:24px;height:24px;fill:currentColor}
   .top__menu .top__menu-x{display:none}
@@ -476,16 +476,17 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .feat--clock{position:relative}
 .deco{position:absolute;z-index:0;pointer-events:none;height:auto}
 .feat__text > :not(.deco){position:relative;z-index:1}
-.deco--oni{right:8px;top:-8px;width:80px;rotate:-16deg}
-.deco--clock{right:8px;top:-16px;width:64px;rotate:19deg}
+.deco--oni{left:88px;top:4px;width:68px;rotate:-16deg}
+.deco--clock{left:280px;top:12px;width:52px;rotate:19deg}
 /* ヒーローの家具と同じ ふわふわ浮く動き */
 .deco{animation:h2bob 3.4s ease-in-out infinite}
 .deco--clock{animation-duration:3.1s;animation-delay:.6s}
 /* スマホは幅が狭いので 長い文の決まった改行はやめて自然に折り返す */
 @media (max-width:879px){.small-cards .card:first-child p br,.ways--num span br{display:none}}
 @media (min-width:880px){
-  .deco--oni{right:24px;top:-8px;width:104px}
-  .deco--clock{left:448px;right:auto;top:-24px;width:82px}
+  /* 字のすぐとなり（04の右・見出しの右） */
+  .deco--oni{left:120px;right:auto;top:0;width:104px}
+  .deco--clock{left:332px;right:auto;top:-6px;width:82px}
 }
 /* ---------- パートナーのこと ---------- */
 .states{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
@@ -976,8 +977,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
         </div>
 
         <div class="feat block feat--clock">
-          <img class="deco deco--clock" src="../assets/room2/clock.webp" alt="" width="205" height="199" loading="lazy">
           <div class="feat__text">
+            <img class="deco deco--clock" src="../assets/room2/clock.webp" alt="" width="205" height="199" loading="lazy">
             <h3 class="h3 rv">ときどき家具も見つかる</h3>
             <p class="lead rv">見つけた家具はお部屋に置いて模様替え<br>かべ・家具・ゆかに置ける家具は13個</p>
             <ul class="checks rv">
