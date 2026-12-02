@@ -476,7 +476,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .feat--clock{position:relative}
 .deco{position:absolute;z-index:0;pointer-events:none;height:auto}
 .feat__text > :not(.deco){position:relative;z-index:1}
-.deco--oni{left:88px;top:4px;width:68px;rotate:-16deg}
+.deco--oni{right:0;top:0;width:68px;rotate:-16deg}
 .deco--clock{left:280px;top:12px;width:52px;rotate:19deg}
 /* ヒーローの家具と同じ ふわふわ浮く動き */
 .deco{animation:h2bob 3.4s ease-in-out infinite}
@@ -484,8 +484,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 /* スマホは幅が狭いので 長い文の決まった改行はやめて自然に折り返す */
 @media (max-width:879px){.small-cards .card:first-child p br,.ways--num span br{display:none}}
 @media (min-width:880px){
-  /* 字のすぐとなり（04の右・見出しの右） */
-  .deco--oni{left:120px;right:auto;top:0;width:104px}
+  /* おにぎりは04の行の右はし 時計は見出しのすぐ右 */
+  .deco--oni{left:352px;right:auto;top:-12px;width:104px}
   .deco--clock{left:332px;right:auto;top:-6px;width:82px}
 }
 /* ---------- パートナーのこと ---------- */
