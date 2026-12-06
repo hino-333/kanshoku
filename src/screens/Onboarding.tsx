@@ -6,6 +6,7 @@ import { useReducedMotion } from '../lib/env';
 import { DEFAULT_PET_NAME } from '../store/reducer';
 import { dispatch, useGame } from '../store/store';
 import { SPECIES, type Species } from '../store/types';
+import { Icon } from '../ui/parts';
 
 // はじめの案内（Figma オンボーディング 6画面）
 //   0 タイトル（LPと同じ 落ちてくるキャラと浮かぶ家具）
@@ -66,9 +67,15 @@ export function Onboarding() {
               <span key={i} className={i < step ? 'is-on' : ''} />
             ))}
           </span>
-          <button type="button" className="ob-skip" onClick={finish}>
-            スキップ
+          <button type="button" className="ob-back" onClick={() => setStep((s) => s - 1)} aria-label="もどる">
+            <Icon name="back" />
           </button>
+          {/* 最後の画面はボタンで始めるので スキップは出さない */}
+          {step < PAGES.length && (
+            <button type="button" className="ob-skip" onClick={finish}>
+              スキップ
+            </button>
+          )}
         </div>
       </header>
 
