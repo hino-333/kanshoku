@@ -1,5 +1,6 @@
 import { useEffect, useState, type CSSProperties, type ReactNode } from 'react';
-import { ASSETS, type DecoKey, type Placement } from '../config/assets.config';
+import { ASSETS, partnerArt, type DecoKey, type Placement } from '../config/assets.config';
+import { useGame } from '../store/store';
 import { GAME } from '../config/game.config';
 import { FOODS, SLOT_IDS, type FoodId, type FurnitureId, type SlotId } from '../data/catalog';
 import { AssetImage } from './AssetImage';
@@ -48,6 +49,7 @@ interface Props {
  * 位置と重なり順は assets.config.ts の layout で調整できる
  */
 export function RoomStage({ room, pet, onPetTap, petLabel, landed, petRef, children, compact }: Props) {
+  const species = useGame((s) => s.pet.species);
   const spot = L.pet[pet.spot];
   const petH = petHeightPct(spot);
   // ひとことは 出てきて 少しして消える（同じことばのあいだは出し直さない）
@@ -121,7 +123,7 @@ export function RoomStage({ room, pet, onPetTap, petLabel, landed, petRef, child
           </div>
 
           {/* 専用の食事の絵（おにぎりを持つ絵など）があるときは ごはんを別に重ねない */}
-          {pet.eatingFood && !ASSETS.pet.eatingByFood[pet.eatingFood] && <EatingFood food={pet.eatingFood} spotWidth={spot.width} motionKey={pet.motionKey} />}
+          {pet.eatingFood && !partnerArt(species).eatingByFood[pet.eatingFood] && <EatingFood food={pet.eatingFood} spotWidth={spot.width} motionKey={pet.motionKey} />}
 
           <div className="stage__fx" aria-hidden="true">
             {pet.effects.map((e) => (

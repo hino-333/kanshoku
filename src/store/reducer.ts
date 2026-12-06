@@ -13,8 +13,8 @@ import { WORD_BY_ID } from '../data/words';
 import { fullnessOf } from '../game/pet';
 import { searchAccess } from '../game/searchGate';
 import { computeReward } from '../game/rewards';
-import type { Action, ActiveRound, Answer, GameState, Tag, WordStat } from './types';
-import { TAGS } from './types';
+import type { Action, ActiveRound, Answer, GameState, Species, Tag, WordStat } from './types';
+import { SPECIES, TAGS } from './types';
 
 export const DEFAULT_PET_NAME = 'もち';
 
@@ -25,7 +25,7 @@ export function createInitialState(now: number): GameState {
     version: 1,
     createdAt: now,
     onboarded: false,
-    pet: { name: DEFAULT_PET_NAME, metAt: now, lastFedAt: null, fullness: GAME.pet.startFullness },
+    pet: { name: DEFAULT_PET_NAME, species: 'dog', metAt: now, lastFedAt: null, fullness: GAME.pet.startFullness },
     recentSearches: [],
     meals: [],
     foods,
@@ -93,7 +93,11 @@ export function reducer(state: GameState, action: Action): GameState {
   switch (action.type) {
     case 'onboard': {
       const name = action.name?.trim();
-      return { ...state, onboarded: true, pet: { ...state.pet, name: name ? name.slice(0, 12) : state.pet.name } };
+      return {
+        ...state,
+        onboarded: true,
+        pet: { ...state.pet, name: name ? name.slice(0, 12) : state.pet.name, species: action.species ?? state.pet.species },
+      };
     }
     case 'resetOnboarding':
       return { ...state, onboarded: false };
@@ -244,6 +248,7 @@ export function sanitize(raw: unknown, now: number): GameState {
   if (isObj(raw.pet)) {
     s.pet = {
       name: typeof raw.pet.name === 'string' && raw.pet.name.trim() ? raw.pet.name.slice(0, 12) : base.pet.name,
+      species: SPECIES.includes(raw.pet.species as Species) ? (raw.pet.species as Species) : 'dog',
       metAt: num(raw.pet.metAt, s.createdAt),
       lastFedAt: typeof raw.pet.lastFedAt === 'number' ? raw.pet.lastFedAt : null,
       // おなかの量がない古い保存は 最後に食べた直後を満腹として扱う

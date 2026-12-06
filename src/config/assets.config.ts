@@ -18,6 +18,7 @@
 // ============================================================
 
 import type { FoodId, FurnitureId } from '../data/catalog';
+import type { Species } from '../store/types';
 
 export interface AssetDef {
   src: string;
@@ -86,6 +87,39 @@ export const ASSETS = {
       onigiri: { src: A + 'character/dog-eat-onigiri.webp', aspect: 257 / 252 },
     } as Partial<Record<FoodId, AssetDef>>,
   },
+
+  // ---------------------------------------------------------- パートナーの種類
+  /**
+   * はじめの案内で選べる子（dog は上の pet をそのまま使う）
+   * 箱の形は犬と同じ 257×252 にそろえ scale で見た目の大きさを犬に合わせている
+   * 状態の絵がない子は base の絵と動きだけで表現します
+   */
+  partners: {
+    hamster: {
+      name: 'ハムスター',
+      base: { src: A + 'people/hamster.webp', aspect: 257 / 252, scale: 0.8, pivotX: 0.5, pivotY: 1, alt: 'パートナーのハムスター' },
+      states: {
+        flop: { src: A + 'people/hamster-dizzy.webp', scale: 0.8 },
+        rest: { src: A + 'people/hamster-dizzy.webp', scale: 0.8 },
+      },
+      eatingByFood: { onigiri: { src: A + 'people/hamster-onigiri.webp', scale: 0.8 } },
+    },
+    owl: {
+      name: 'ふくろう',
+      base: { src: A + 'people/owl.webp', aspect: 257 / 252, scale: 0.8, pivotX: 0.5, pivotY: 1, alt: 'パートナーのふくろう' },
+      states: {
+        flop: { src: A + 'people/owl-sleepy.webp', scale: 0.8 },
+        rest: { src: A + 'people/owl-sleepy.webp', scale: 0.8 },
+      },
+      eatingByFood: { onigiri: { src: A + 'people/owl-onigiri.webp', scale: 0.8 } },
+    },
+    ojisan: {
+      name: 'おじさん',
+      base: { src: A + 'people/ojisan.webp', aspect: 257 / 252, scale: 0.8, pivotX: 0.5, pivotY: 1, alt: 'パートナーのおじさん' },
+      states: {},
+      eatingByFood: {},
+    },
+  } satisfies Record<Exclude<Species, 'dog'>, PartnerArt>,
 
   // ---------------------------------------------------------- ごはん
   food: {
@@ -218,3 +252,17 @@ export const ASSETS = {
 };
 
 export type DecoKey = keyof typeof ASSETS.deco;
+
+export interface PartnerArt {
+  /** 種類の呼び名（パートナーを選ぶ画面に出す） */
+  name: string;
+  base: AssetDef;
+  states: Partial<Record<PetVisualState, AssetDef>>;
+  eatingByFood: Partial<Record<FoodId, AssetDef>>;
+}
+
+/** 選んだ種類の絵のセット */
+export function partnerArt(species: Species): PartnerArt {
+  if (species === 'dog') return { name: '犬', ...ASSETS.pet };
+  return ASSETS.partners[species];
+}

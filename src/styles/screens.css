@@ -2030,116 +2030,638 @@
   transform: translateX(20px);
 }
 
-/* ============================================================ はじめの案内 */
+/* ============================================================ はじめの案内（Figma オンボーディング） */
 .onboard {
   position: absolute;
   inset: 0;
   z-index: 80;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: var(--top-gap) var(--gutter) var(--bottom-gap);
   background: var(--bg);
-  overflow-y: auto;
+  overflow: hidden;
+  /* スマホの絵が下で切れるので 中身がスクロールでずれないようにする */
+  overflow: clip;
 }
-.onboard__top {
+
+/* ---------- 0 タイトル（402×874 の絵を画面に合わせて縮める） */
+.ob-title {
+  background: #d6f0fa;
+}
+.ob-title__stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 402px;
+  height: 874px;
+  transform: translate(-50%, -50%) scale(var(--k, 1));
+}
+.ob-title__shake {
+  position: absolute;
+  inset: 0;
+  animation: ob-shake 0.5s ease-out 0.74s both;
+}
+/* かべは画面の外までのばしておく（縦横比のちがう端末でもすき間が出ない） */
+.ob-title__bg {
+  position: absolute;
+  left: -505px;
+  top: -200px;
+  width: 1058px;
+  height: 1280px;
+  background: #d6f0fa 0 195px / 1058px 1883px no-repeat;
+}
+.ob-title__char {
+  position: absolute;
+  height: auto;
+  animation: ob-fall 0.62s cubic-bezier(0.55, 0, 1, 0.55) 0.12s both;
+}
+.ob-title__rise {
+  position: absolute;
+  margin: 0;
+  line-height: 0;
+  animation: ob-rise 0.9s cubic-bezier(0.22, 1.25, 0.36, 1) both;
+}
+.ob-title__furni {
+  translate: -50% -50%;
+}
+.ob-title__furni img,
+.ob-title__logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ob-title__bob {
+  display: block;
+  animation: ob-bob 3.4s ease-in-out infinite;
+}
+.ob-title__logo {
+  left: 80px;
+  top: 59px;
+  width: 242px;
+}
+.ob-title__start {
+  position: absolute;
+  left: 63px;
+  top: 714px;
+  width: 276px;
+  animation: rise-in 0.5s var(--ease-out) 1.3s both;
+}
+@keyframes ob-fall {
+  0% {
+    transform: translateY(-1400px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes ob-shake {
+  0% {
+    transform: none;
+  }
+  14% {
+    transform: translateY(14px);
+  }
+  34% {
+    transform: translateY(-9px);
+  }
+  54% {
+    transform: translateY(6px);
+  }
+  74% {
+    transform: translateY(-3px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes ob-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(140px);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ob-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* ---------- 1〜5 共通の見出し */
+.ob-head {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  padding: var(--top-gap) var(--gutter) 0;
+  text-align: center;
+}
+.ob-head__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--primary-deep);
+}
+.ob-head__row {
+  position: relative;
   display: flex;
+  justify-content: center;
   align-items: center;
-  justify-content: space-between;
+  height: 44px;
+  margin-top: 0;
 }
-.onboard__dots {
+.ob-dots {
   display: flex;
   gap: 8px;
-  padding-left: 4px;
 }
-.onboard__dots span {
-  width: 8px;
-  height: 8px;
-  border-radius: 8px;
-  background: #e6dfcc;
-  transition: width var(--t-mid), background-color var(--t-mid);
+.ob-dots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary-tint);
+  transition: background-color var(--t-mid);
 }
-.onboard__dots .is-on {
-  width: 24px;
-  background: var(--ink-strong);
+.ob-dots .is-on {
+  background: var(--primary);
 }
-.onboard__card {
+.ob-skip {
+  position: absolute;
+  right: 0;
+  top: 0;
+  height: 44px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 700;
+}
+.ob-body {
+  position: relative;
   flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  padding: 0 var(--gutter);
+  overflow: hidden;
+  overflow: clip;
+  animation: rise-in 360ms var(--ease-out);
+}
+.ob-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 0 var(--gutter) var(--bottom-gap);
+}
+
+/* ---------- 1 パートナーを選ぶ */
+.ob-body--1 {
+  justify-content: center;
+  padding-bottom: 104px;
+}
+.ob-pick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 160px));
+  gap: 24px;
+}
+.ob-pick__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  aspect-ratio: 1;
+  padding: 16px 12px 16px;
+  border: 3px solid transparent;
+  border-radius: 32px;
+  background: var(--primary-tint);
+  font-family: var(--font);
+  transition: border-color var(--t-mid), transform var(--t-fast) var(--ease-out);
+}
+.ob-pick__card:active {
+  transform: scale(0.97);
+}
+.ob-pick__card.is-on {
+  border-color: var(--primary);
+}
+.ob-pick__art {
+  width: 92px;
+}
+.ob-pick__art .pet-sprite {
+  width: 100%;
+}
+/* 選ぶ画面と名前の画面では どの子も同じくらいの大きさで見せる（部屋の中だけ犬に合わせて小さくする） */
+.ob-pick__art .asset,
+.ob-name__pet .asset {
+  transform: none !important;
+}
+.ob-pick__name {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--primary);
+}
+
+/* ---------- 2 名前 */
+.ob-name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding-top: 36px;
+}
+.ob-name__pet {
+  width: 204px;
+  margin-bottom: 36px;
+}
+.ob-name__pet .pet-sprite {
+  width: 100%;
+}
+.ob-name__field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 56px;
+  padding: 0 16px 0 8px;
+  border-radius: 20px;
+  background: var(--primary-tint);
+  border: 2px solid transparent;
+  transition: border-color var(--t-mid);
+}
+.ob-name__field:focus-within {
+  border-color: var(--primary);
+}
+.ob-name__shuffle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary);
+}
+.ob-name__shuffle .icon {
+  width: 24px;
+  height: 24px;
+  transition: rotate 0.5s var(--ease-out);
+}
+.ob-name__field input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink-strong);
+}
+.ob-name__field input::placeholder {
+  color: var(--ink-mute);
+  font-weight: 400;
+}
+.ob-name__count {
+  flex: none;
+  width: 40px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--primary-deep);
+}
+.ob-name__note {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--primary);
+}
+.ob-name__note + .ob-name__note {
+  margin-top: 8px;
+}
+.ob-name__noteicon {
+  width: 16px;
+  height: 16px;
+}
+
+/* ---------- 3〜5 ひとこと（＼ ／ ではさむ） */
+.ob-lead {
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  padding: 24px 20px;
-  border-radius: var(--r-l);
+  margin: 52px 0 24px;
+}
+.ob-lead__text {
+  font-size: 16px;
+  line-height: 28px;
+  color: var(--primary-deep);
   text-align: center;
-  animation: rise-in 360ms var(--ease-out);
+  white-space: pre-line;
 }
-.onboard__logo {
-  margin: 0;
-  line-height: 0;
+.ob-lead__slash {
+  flex: none;
+  width: 3px;
+  height: 32px;
+  margin-top: 24px;
+  border-radius: 2px;
+  background: var(--primary);
+  rotate: -28deg;
 }
-.onboard__logo img {
-  width: 136px;
-  height: auto;
+.ob-lead__slash--r {
+  rotate: 28deg;
 }
-.onboard__pet {
-  display: grid;
-  place-items: end center;
-  width: 172px;
-  aspect-ratio: 1;
-  padding: 28px 24px 28px;
-  border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
-  background: var(--primary-tint);
+/* 背の低い画面（iPhone SE など）は ひとことの上下をつめて スマホの絵を多く見せる */
+@media (max-height: 720px) {
+  .ob-lead {
+    margin: 20px 0 16px;
+  }
 }
-.onboard__pet .pet-sprite {
+
+/* ---------- 白い枠のスマホ（下は画面の外へ切れる） */
+.ob-phone {
+  flex: none;
+  width: min(348px, 100%);
+  padding: 12px 12px 0;
+  border: 1px solid #e6e1d8;
+  border-bottom: 0;
+  border-radius: 56px 56px 0 0;
+  background: var(--surface);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6), 0 8px 32px rgba(74, 64, 56, 0.08);
+}
+.ob-phone__screen {
+  position: relative;
+  aspect-ratio: 402 / 874;
+  overflow: hidden;
+  border: 1px solid #eeeae2;
+  border-radius: 44px 44px 0 0;
+  background: var(--bg);
+}
+.ob-phone__device {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 402px;
+  height: 874px;
+  transform: scale(var(--k, 1));
+  transform-origin: 0 0;
+}
+.ob-phone__shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ob-phone__status {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 34px 0 44px;
+  color: #000;
+  pointer-events: none;
+}
+.ob-phone__time {
+  font-family: -apple-system, 'SF Pro Text', var(--font);
+  font-size: 17px;
+  font-weight: 600;
+}
+.ob-phone__island {
+  position: absolute;
+  left: 50%;
+  top: 11px;
+  width: 124px;
+  height: 36px;
+  border-radius: 18px;
+  background: #000;
+  translate: -50% 0;
+}
+.ob-phone__icons {
+  width: 66px;
+  height: 14px;
+}
+.ob-phone__headpet {
+  position: absolute;
+  left: 338px;
+  top: 76px;
+  width: 48px;
+  height: 44px;
+  display: flex;
+  align-items: flex-end;
+}
+.ob-phone__headpet .pet-sprite {
   width: 100%;
 }
-.onboard__name {
-  width: min(100%, 260px);
-  background: var(--surface-warm);
+
+/* ---------- 5 ゲットして ごはんをあげる */
+.ob-feed {
+  /* 部屋の上の方（検索欄）は切って ごはんかごまでスマホの見えている所に入れる */
+  position: absolute;
+  left: 0;
+  top: calc(var(--shift, 190px) * -1);
+  width: 402px;
+  height: 874px;
+  animation: ob-feed-in 0.4s ease-out both;
 }
-.onboard__name input {
+.ob-feed.is-out {
+  opacity: 0;
+  transition: opacity 0.5s ease-in;
+}
+@keyframes ob-feed-in {
+  from {
+    opacity: 0;
+  }
+}
+.ob-feed__table {
+  position: absolute;
+  height: auto;
+  z-index: 2;
+  opacity: 0;
+}
+.ob-feed__table.is-placed {
+  animation: ob-land 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+@keyframes ob-land {
+  0% {
+    opacity: 0;
+    transform: translate(-60px, -300px) scale(0.6);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.ob-feed__pet {
+  position: absolute;
+  z-index: 1;
+}
+.ob-feed__pet .pet-sprite {
+  width: 100%;
+}
+.ob-feed__fx {
+  inset: 0 -10% 0;
+  z-index: 4;
+}
+.ob-feed__bite {
+  position: absolute;
+  left: 58%;
+  top: 46%;
+  width: 34%;
+  aspect-ratio: 1;
+  animation: ob-bite 2.6s ease-in both;
+}
+@keyframes ob-bite {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+.ob-feed__carry {
+  position: absolute;
+  z-index: 5;
+  aspect-ratio: 1;
+  opacity: 0;
+  transition: transform 1.1s cubic-bezier(0.45, 0, 0.3, 1);
+}
+.ob-feed.is-hand .ob-feed__carry,
+.ob-feed.is-drag .ob-feed__carry {
+  opacity: 1;
+}
+.ob-feed.is-drag .ob-feed__carry {
+  transform: translate(var(--tx), var(--ty));
+}
+.ob-feed__food {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.ob-feed.is-drag .ob-feed__food {
+  opacity: 1;
+  transform: scale(1.12);
+  filter: drop-shadow(0 6px 8px rgba(74, 64, 56, 0.2));
+}
+.ob-feed__hand {
+  position: absolute;
+  left: 38%;
+  top: 44%;
+  width: 78%;
+  aspect-ratio: 1;
+}
+.ob-feed.is-hand .ob-feed__hand {
+  animation: ob-press 0.6s var(--ease-out) both;
+}
+@keyframes ob-press {
+  0% {
+    opacity: 0;
+    transform: translate(16px, 24px);
+  }
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+  80% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(0.94);
+  }
+}
+.ob-feed__get {
+  position: absolute;
+  inset: var(--shift, 190px) 0 0;
+  z-index: 6;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 120px 32px 0;
+  background: rgba(58, 48, 41, 0.32);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.ob-feed.is-get .ob-feed__get {
+  opacity: 1;
+}
+.ob-feed__card {
+  width: 100%;
+  padding: 28px 20px 24px;
+  border-radius: var(--r-l);
+  background: var(--surface);
+  box-shadow: var(--shadow-float);
   text-align: center;
-  font-weight: 700;
+  transform: scale(0.9);
+  transition: transform 0.35s var(--ease-out);
 }
-.onboard__mock {
+.ob-feed.is-get .ob-feed__card {
+  animation: reward-pop 0.6s var(--ease-pop) both;
+}
+.ob-feed__head {
+  margin: 0 0 16px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--primary-deep);
+}
+.ob-feed__items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.ob-feed__item {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+  padding: 16px 8px 12px;
+  border-radius: var(--r-m);
+  background: var(--sun-tint);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-strong);
+  animation: reward-pop 0.6s var(--ease-pop) both;
+}
+.ob-feed__item + .ob-feed__item {
+  animation-delay: 0.35s;
+}
+.ob-feed__art {
+  position: relative;
   width: 100%;
-  margin-bottom: 8px;
+  height: 72px;
 }
-.onboard__mock .search-pill {
-  max-width: 300px;
-  padding-right: 16px;
-  background: var(--surface-warm);
-}
-.onboard__mock-row {
-  gap: 20px;
-}
-.onboard__mock-icon {
-  width: 40px;
-  height: 40px;
-  color: var(--primary);
-}
-.onboard__food {
-  display: grid;
-  place-items: center;
-  width: 172px;
-  aspect-ratio: 1;
-  padding: 32px;
-  border-radius: 50% 50% 46% 54% / 48% 52% 48% 52%;
-  background: var(--primary-tint);
-  animation: reward-pop 700ms var(--ease-pop) both;
-}
-.onboard__food .art-box {
+.ob-feed__art .asset {
+  position: absolute;
+  inset: 0;
   width: 100%;
-}
-.onboard__actions {
-  display: flex;
-  gap: 12px;
+  height: 100%;
 }
 
 /* ============================================================ カメラ・声 */

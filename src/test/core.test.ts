@@ -102,7 +102,7 @@ describe('保存と復元', () => {
   it('再読み込みしても状態が戻る', () => {
     const storage = new MemStorage();
     const a = createStore(storage, T0);
-    a.dispatch({ type: 'onboard', name: 'だいふく', at: T0 });
+    a.dispatch({ type: 'onboard', name: 'だいふく', species: 'owl', at: T0 });
     a.dispatch({ type: 'searched', query: '目標', wordId: 'w_mokuhyou', at: T0 + 1 });
     a.dispatch({ type: 'saveWord', wordId: 'w_mokuhyou', tags: ['write'], at: T0 + 2 });
     a.dispatch({ type: 'feed', foodId: 'onigiri', mealId: 'm1', at: T0 + 3 });
@@ -110,6 +110,7 @@ describe('保存と復元', () => {
     const b = createStore(storage, T0 + 1000);
     expect(b.getState()).toEqual(a.getState());
     expect(b.getState().pet.name).toBe('だいふく');
+    expect(b.getState().pet.species).toBe('owl');
     expect(b.getState().pocket.w_mokuhyou.tags).toEqual(['write']);
     expect(b.getState().foods.onigiri).toBe(0);
   });
@@ -130,6 +131,8 @@ describe('保存と復元', () => {
     storage.setItem(STORAGE_KEY, JSON.stringify(raw));
     const { state } = loadState(storage, T0);
     expect(state.pet.name).toBe('みかん');
+    // 種類のない古い保存は犬になる
+    expect(state.pet.species).toBe('dog');
     expect(state.foods.onigiri).toBe(1);
     expect(state.pocket.w_mokuhyou.tags).toEqual(['read']);
   });
@@ -264,7 +267,7 @@ describe('データ', () => {
 
 describe('相棒のようす', () => {
   it('おなかは時間で減るが、深刻な状態には進まない', () => {
-    const s = { pet: { name: 'x', metAt: T0, lastFedAt: T0, fullness: 100 } };
+    const s = { pet: { name: 'x', species: 'dog' as const, metAt: T0, lastFedAt: T0, fullness: 100 } };
     expect(hungerOf(s, T0 + 1000)).toBe('content');
     expect(hungerOf(s, T0 + 12 * 3600_000)).toBe('peckish');
     expect(hungerOf(s, T0 + 20 * 3600_000)).toBe('hungry');

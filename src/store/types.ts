@@ -1,6 +1,10 @@
 import type { Difficulty } from '../config/game.config';
 import type { FoodId, FurnitureId, SlotId } from '../data/catalog';
 
+/** パートナーの種類（はじめの案内で選ぶ） */
+export type Species = 'dog' | 'hamster' | 'owl' | 'ojisan';
+export const SPECIES: Species[] = ['dog', 'hamster', 'owl', 'ojisan'];
+
 export type Tag = 'read' | 'write' | 'meaning';
 export const TAGS: Tag[] = ['read', 'write', 'meaning'];
 export const TAG_LABEL: Record<Tag, string> = { read: '読み', write: '書き', meaning: '意味' };
@@ -77,7 +81,7 @@ export interface GameState {
   createdAt: number;
   onboarded: boolean;
   /** fullness は 最後にごはんを食べた直後（まだなら出会ったとき）のおなかの量 0〜100 */
-  pet: { name: string; metAt: number; lastFedAt: number | null; fullness: number };
+  pet: { name: string; species: Species; metAt: number; lastFedAt: number | null; fullness: number };
   recentSearches: number[];
   meals: Meal[];
   foods: Record<FoodId, number>;
@@ -104,7 +108,7 @@ export interface GameState {
 }
 
 export type Action =
-  | { type: 'onboard'; name?: string; at: number }
+  | { type: 'onboard'; name?: string; species?: Species; at: number }
   | { type: 'resetOnboarding' }
   | { type: 'rename'; name: string }
   /** charge：新しく調べたとき true（候補の一覧から選び直しただけのときは数えない） */
