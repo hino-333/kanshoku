@@ -357,13 +357,13 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .nw{white-space:nowrap}
 .kb{display:inline-block;position:relative;font-size:1.2em;line-height:1;color:var(--primary)}
 .about .kb,.start .kb{color:var(--sun)}
-.kb__c{display:inline-block}
-.kb.is-on .kb__c{-webkit-mask:var(--bite) 0 0/100% 100% no-repeat;mask:var(--bite) 0 0/100% 100% no-repeat;animation:kbjolt .24s ease-out}
-.kb i{position:absolute;background:currentColor;border-radius:50%;opacity:0;pointer-events:none;transform:translate(var(--fx),var(--fy)) scale(.4);
+.kb__c{display:inline-block;transform-origin:50% 100%}
+.kb--bite.is-on .kb__c{-webkit-mask:var(--bite) 0 0/100% 100% no-repeat;mask:var(--bite) 0 0/100% 100% no-repeat;transform:rotate(var(--tilt));animation:kbtilt .5s cubic-bezier(.3,1.4,.5,1)}
+.kb i{position:absolute;background:currentColor;border-radius:30%;opacity:0;pointer-events:none;transform:translate(var(--fx),var(--fy)) scale(.4);
   transition:opacity .12s ease,transform .5s cubic-bezier(.2,1.3,.4,1)}
 .kb.is-on i{opacity:1;transform:none}
-@keyframes kbjolt{0%{transform:none}35%{transform:translate(var(--jx),var(--jy))}100%{transform:none}}
-@media (prefers-reduced-motion:reduce){.kb.is-on .kb__c{animation:none}.kb i{transition:none}}
+@keyframes kbtilt{0%{transform:none}30%{transform:rotate(var(--tilt2))}100%{transform:rotate(var(--tilt))}}
+@media (prefers-reduced-motion:reduce){.kb--bite.is-on .kb__c{animation:none}.kb i{transition:none}}
 
 /* ---------- パートナー紹介 ---------- */
 .pals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
@@ -1610,8 +1610,9 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   const ig = ink.getContext('2d', { willReadFrequently: true });
   const rnd = (seed) => { const x = Math.sin(seed * 12.9898) * 43758.5453; return x - Math.floor(x); };   // 毎回同じになる乱数
   const inkOf = new Map();
-  // かじるのは 角を少しだけ（小さな丸と 小さな歯のあと3つ）
-  const R = 11, MIN_INK = 22;                                                   // かじった所に これだけインクがないと「かじってない」に見える
+  // 見出しごとに 1文字だけ がぶっ：字の角を まるい一口でかじると 字が少し傾く
+  // 角は 線が角までしっかりある所を選ぶ（細い線の先だけ欠けると 壊れたように見えるので）
+  const R = 17, COVER = 0.4;                                                   // 一口の丸の大きさ（字の箱を100として）と 丸の中に入っている線の割合
   function glyphInk(ch) {
     if (inkOf.has(ch)) return inkOf.get(ch);
     ig.clearRect(0, 0, 100, 100);
@@ -1623,48 +1624,43 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     const d = ig.getImageData(0, 0, 100, 100).data;
     let x0 = 100, y0 = 100, x1 = 0, y1 = 0;
     for (let y = 0; y < 100; y++) for (let x = 0; x < 100; x++) if (d[(y * 100 + x) * 4 + 3] > 128) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-    const inkIn = (cx, cy) => { let n = 0; for (let y = Math.max(0, Math.floor(cy - R)); y <= Math.min(99, cy + R); y++) for (let x = Math.max(0, Math.floor(cx - R)); x <= Math.min(99, cx + R); x++) if ((x - cx) ** 2 + (y - cy) ** 2 < R * R && d[(y * 100 + x) * 4 + 3] > 128) n++; return n / 4; };
-    const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
-    // 4つの角から 字のまん中へ向かって 線に届くまで少しずつ寄せる（届かない角は使わない）
-    const corner = (sx, sy) => {
-      for (let s = 0; s <= 8; s++) {
-        const cx = sx + (mx - sx) * s * 0.05, cy = sy + (my - sy) * s * 0.05, n = inkIn(cx, cy);
-        if (n >= MIN_INK) return { cx, cy, n, s };
+    const cover = (cx, cy) => {                                                 // 丸の中に 線がどれだけ入っているか
+      let n = 0, a = 0;
+      for (let y = Math.floor(cy - R); y <= cy + R; y++) for (let x = Math.floor(cx - R); x <= cx + R; x++) {
+        if ((x - cx) ** 2 + (y - cy) ** 2 >= R * R) continue;
+        a++; if (x >= 0 && x < 100 && y >= 0 && y < 100 && d[(y * 100 + x) * 4 + 3] > 128) n++;
       }
+      return n / a;
+    };
+    const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+    // 角の外から 字のまん中へ ななめに近づけ 丸に線が COVER 入ったところで止める（早く止まる角ほど 線が角までしっかりある）
+    const corner = (right, top) => {
+      const ox = right ? x1 + 15 : x0 - 15, oy = top ? y0 - 15 : y1 + 15;
+      const len = Math.hypot(mx - ox, my - oy), ux = (mx - ox) / len, uy = (my - oy) / len;
+      for (let s = 0; s <= 40; s += 0.5) { const cx = ox + ux * s, cy = oy + uy * s; if (cover(cx, cy) >= COVER) return { cx, cy, s, right, top }; }
       return null;
     };
-    const m = {
-      top: [corner(x1 + 4, y0 - 4), corner(x0 - 4, y0 - 4)].filter(Boolean),
-      bottom: [corner(x1 + 4, y1 + 4), corner(x0 - 4, y1 + 4)].filter(Boolean),
-      mx, my,
-    };
+    const m = { top: [corner(true, true), corner(false, true)].filter(Boolean), bottom: [corner(true, false), corner(false, false)].filter(Boolean), mx, my };
     inkOf.set(ch, m); return m;
   }
-  function biteOf(ch, side, n) {
+  function biteOf(ch, side) {
     const g = glyphInk(ch);
-    const other = side === 'top' ? 'bottom' : 'top';
-    if (!g[side].length && g[other].length) side = other;                     // その側の角に線がない字は 反対側の角をかじる
-    let cand = g[side];
-    if (!cand.length) return null;
-    const near = Math.min(...cand.map((p) => p.s));
-    cand = cand.filter((p) => p.s <= near + 2);                                // 外がわの角を優先して 字ごとに左右を変える
-    const { cx, cy, n: inkN } = cand[(ch.codePointAt(0) + n) % cand.length];
-    const a = Math.atan2(g.my - cy, g.mx - cx) + (rnd(ch.codePointAt(0) + n * 7) - 0.5) * 0.4;   // 字の中心へ向かう向き
-    let circles = `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${R}"/>`;
-    for (let t = 0; t < 3; t++) {                                              // 同じ大きさの歯のあと3つ
-      const b = a + (-36 + t * 36) * Math.PI / 180;
-      circles += `<circle cx="${(cx + R * Math.cos(b)).toFixed(1)}" cy="${(cy + R * Math.sin(b)).toFixed(1)}" r="4.5"/>`;
-    }
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><mask id="m" maskUnits="userSpaceOnUse" x="-50" y="-50" width="200" height="200"><rect x="-50" y="-50" width="200" height="200" fill="#fff"/><g fill="#000">${circles}</g></mask></defs><rect width="100" height="100" mask="url(#m)"/></svg>`;
-    return { url: `url("data:image/svg+xml,${encodeURIComponent(svg)}")`, a, fx: Math.min(Math.max(cx, 8), 92) / 100, ink: inkN, side };
+    const p = [...g[side]].sort((q, r) => q.s - r.s)[0];
+    if (!p) return null;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><mask id="m" maskUnits="userSpaceOnUse" x="-50" y="-50" width="200" height="200"><rect x="-50" y="-50" width="200" height="200" fill="#fff"/><circle cx="${p.cx.toFixed(1)}" cy="${p.cy.toFixed(1)}" r="${R}" fill="#000"/></mask></defs><rect width="100" height="100" mask="url(#m)"/></svg>`;
+    return { url: `url("data:image/svg+xml,${encodeURIComponent(svg)}")`, a: Math.atan2(g.my - p.cy, g.mx - p.cx), ...p };
   }
-  // 食べかすのかたまり（まん丸 中心からのずれと直径 字の大きさを1として）
-  const PAT = [
-    [[-0.08, 0, 0.11], [0.05, 0.02, 0.07], [0.14, -0.01, 0.055]],
-    [[-0.07, 0.02, 0.08], [0.05, -0.01, 0.11]],
-    [[-0.1, 0, 0.1], [0.03, 0.01, 0.075], [-0.03, 0.12, 0.055]],
-    [[-0.06, 0.01, 0.1], [0.07, -0.02, 0.065], [0.15, 0.03, 0.055]],
-  ];
+  // 食べかす2こ：かじった所のすぐ外に 少し角ばった ふぞろいな形（字の箱を100として 向きのずれ・すきま・大きさ）
+  const CRUMBS = [[-0.4, 5, 9], [0.45, 8, 6]];
+  function crumbShape(i, seed) {
+    const pts = [];
+    for (let k = 0; k < 6; k++) {
+      const a = (k / 6) * Math.PI * 2 + rnd(seed + k) * 0.6, r = 0.5 * (0.8 + rnd(seed + k * 3) * 0.2);
+      pts.push(`${(50 + Math.cos(a) * r * 100).toFixed(0)}% ${(50 + Math.sin(a) * r * 100).toFixed(0)}%`);
+    }
+    i.style.clipPath = `polygon(${pts.join(',')})`;
+    i.style.rotate = `${Math.round(rnd(seed + 9) * 90)}deg`;
+  }
   function splitKanji() {
     // 1 漢字を包む
     heads.forEach((h) => {
@@ -1684,60 +1680,48 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
       };
       walk(h);
     });
-    // 2 行の折り返しを見て かじる角と食べかすを決める（画面の幅が変わったら決め直す）
+    // 2 行の折り返しを見て かじる1文字と角を決める（画面の幅が変わったら決め直す）
+    // 1行目の字は上の角を 最後の行の字は下の角をかじる（食べかすが ほかの行にかからないように）
     function layout() {
       heads.forEach((h, hi) => {
         const kbs = [...h.querySelectorAll('.kb')];
-        kbs.forEach((k) => k.querySelectorAll('i').forEach((i) => i.remove()));
+        kbs.forEach((k) => { k.querySelectorAll('i').forEach((i) => i.remove()); k.classList.remove('kb--bite'); k.style.removeProperty('--bite'); });
         if (!kbs.length) return;
-        const cs = getComputedStyle(h);
-        const fs = parseFloat(cs.fontSize);
-        const kf = parseFloat(getComputedStyle(kbs[0]).fontSize);                // 漢字はまわりより一回り大きい
-        const lh = parseFloat(cs.lineHeight) || fs * 1.5;
-        const hr = h.getBoundingClientRect();
+        const kf = parseFloat(getComputedStyle(kbs[0]).fontSize);
         const rects = kbs.map((k) => k.getBoundingClientRect());
         const first = Math.min(...rects.map((r) => r.top));
-        const last = Math.max(...rects.map((r) => r.top));
-        const oneLine = hr.height < lh * 1.5;
-        const topE = Math.min(hr.top + (lh - fs) / 2, first + kf * 0.06);
-        const botE0 = hr.bottom - (lh - fs) / 2;
-        const lastIsKanjiLine = botE0 - (last + kf) < fs * 0.5;
-        const botE = lastIsKanjiLine ? Math.max(botE0, last + kf * 0.95) : botE0;
+        // 見出しの最後の行（漢字がない行のこともある）の下の端
+        const cs = getComputedStyle(h), fs = parseFloat(cs.fontSize), lh = parseFloat(cs.lineHeight) || fs * 1.5;
+        const bottomLine = h.getBoundingClientRect().bottom - lh;
+        const cand = [];
         kbs.forEach((k, n) => {
           const r = rects[n];
-          let side = oneLine ? (n % 2 ? 'bottom' : 'top') : (Math.abs(r.top - first) < 2 ? 'top' : (Math.abs(r.top - last) < 2 && lastIsKanjiLine ? 'bottom' : 'top'));
-          const m = biteOf(k.textContent, side, n + hi);
-          if (!m) { k.dataset.side = ''; return; }
-          k.style.setProperty('--bite', m.url);
-          k.style.setProperty('--jx', (-Math.cos(m.a) * 0.03).toFixed(3) + 'em');
-          k.style.setProperty('--jy', (-Math.sin(m.a) * 0.03).toFixed(3) + 'em');
-          side = m.side; k.dataset.side = side; k.dataset.fx = m.fx; k.dataset.ink = m.ink;
-          // 上の角は1行目だけ 下の角は最後の行だけ 食べかすの候補にする
-          k.dataset.edge = (side === 'top' && Math.abs(r.top - first) < 2) || (side === 'bottom' && Math.abs(r.top - last) < 2 && lastIsKanjiLine) ? 1 : 0;
+          const sides = [];
+          if (Math.abs(r.top - first) < 2) sides.push('top');
+          if (r.top > bottomLine - fs * 0.5) sides.push('bottom');                 // 最後の行の字だけ 下の角をかじる
+          sides.forEach((sd) => { const m = biteOf(k.textContent, sd); if (m) cand.push({ k, m, n }); });
         });
-        const u = Math.min(fs, 64);                                              // 大きな見出しでも 食べかすは大きくしすぎない
-        ['top', 'bottom'].forEach((side, si) => {
-          const list = kbs.map((k, n) => ({ k, r: rects[n] })).filter((o) => o.k.dataset.side === side && o.k.dataset.edge === '1');
-          if (!list.length) return;
-          list.forEach((o) => { o.x = o.r.left + o.r.width * +o.k.dataset.fx; });     // かじった所の真上か真下
-          const picks = [list[(hi + si) % list.length]];
-          const far = list.filter((o) => Math.abs(o.x - picks[0].x) > u * 1.3);
-          if (far.length) picks.push(far[(hi * 3 + si) % far.length]);
-          picks.forEach((o, pn) => {
-            const pat = PAT[(hi + pn * 2 + si) % PAT.length];
-            const gap = 0.16 * u;
-            const cy = side === 'top' ? topE - gap - 0.08 * u : botE + gap + 0.08 * u;
-            pat.forEach(([dx, dy, w]) => {
-              const i = document.createElement('i');
-              // ここまでは px で決めて 最後に漢字の大きさ（em）に直す
-              const W = Math.max(w * u, w >= 0.1 ? 4.5 : w >= 0.07 ? 3.5 : 2.8);
-              const X = o.x - o.r.left + dx * u, Y = cy - o.r.top + (side === 'top' ? -dy : dy) * u;
-              const fx = (o.x - o.r.left - X) * 0.8, fy = ((side === 'top' ? 0 : o.r.height) - Y) * 0.8;   // かじった角から飛び出す
-              const em = (v) => (v / kf).toFixed(3) + 'em';
-              i.style.cssText = `width:${em(W)};height:${em(W)};left:${em(X - W / 2)};top:${em(Y - W / 2)};--fx:${em(fx)};--fy:${em(fy)}`;
-              o.k.append(i);
-            });
-          });
+        if (!cand.length) return;
+        // 線が角までしっかりある字の中から 見出しごとに順番に選ぶ
+        cand.sort((p, q) => p.m.s - q.m.s);
+        const good = cand.filter((c) => c.m.s <= cand[0].m.s + 4);
+        const { k, m, n } = good[hi % good.length];
+        const tilt = m.right ? -7 : 7;                                         // かじられた角と反対へ 少し傾く
+        k.classList.add('kb--bite');
+        k.style.setProperty('--bite', m.url);
+        k.style.setProperty('--tilt', tilt + 'deg');
+        k.style.setProperty('--tilt2', tilt * 1.8 + 'deg');
+        // 食べかす：かじった丸の外がわ（字の中心と反対の向き）に 2こ
+        const out = m.a + Math.PI;
+        const em = (v) => (v / 100).toFixed(3) + 'em';                          // 字の箱の 100 → em
+        CRUMBS.forEach(([da, gap, w], t) => {
+          const ang = out + da, dist = R * 0.75 + gap + w / 2;
+          const W = Math.max(w, (t ? 3.5 : 4.5) / kf * 100);                        // 小さい見出しでも ほこりに見えない大きさは残す
+          const X = m.cx + dist * Math.cos(ang), Y = m.cy + dist * Math.sin(ang);
+          const i = document.createElement('i');
+          i.style.cssText = `width:${em(W)};height:${em(W)};left:${em(X - W / 2)};top:${em(Y - W / 2)};--fx:${em((m.cx - X) * 0.7)};--fy:${em((m.cy - Y) * 0.7)}`;
+          crumbShape(i, k.textContent.codePointAt(0) + n * 13 + t * 7);
+          k.append(i);
         });
       });
     }
@@ -1750,10 +1734,10 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     const timers = new Map();
     const bite = (h) => {
       if (timers.has(h)) return;
-      const ks = [...h.querySelectorAll('.kb:not(.is-on)')];
+      const ks = [...h.querySelectorAll('.kb--bite:not(.is-on)')];
       if (!ks.length) { ko.unobserve(h); return; }
       if (reduce) { ks.forEach((k) => k.classList.add('is-on')); ko.unobserve(h); return; }
-      const ids = ks.map((k) => setTimeout(() => k.classList.add('is-on'), 550 + Math.random() * 250));
+      const ids = ks.map((k) => setTimeout(() => k.classList.add('is-on'), 700));
       timers.set(h, ids);
       setTimeout(() => { if (timers.get(h) === ids) { timers.delete(h); ko.unobserve(h); } }, 900);
     };
