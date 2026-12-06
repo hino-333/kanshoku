@@ -2193,23 +2193,12 @@
 .ob-dots .is-on {
   background: var(--primary);
 }
-/* もどる・スキップは Figma と同じく 画面のはしから 28px（余白16＋ボタンの内側12） */
+/* もどるは ほかの画面と同じ白い丸ボタン（.icon-btn） 行の高さ44にあわせて上下2pxはみ出す
+   スキップは Figma と同じく 画面のはしから 28px（余白16＋ボタンの内側12） */
 .ob-back {
   position: absolute;
   left: 0;
-  top: 0;
-  display: grid;
-  place-items: center start;
-  width: 48px;
-  height: 44px;
-  padding: 0 12px;
-  border: 0;
-  background: none;
-  color: var(--primary);
-}
-.ob-back .icon {
-  width: 24px;
-  height: 24px;
+  top: -2px;
 }
 .ob-skip {
   position: absolute;

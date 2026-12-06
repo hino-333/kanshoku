@@ -67,7 +67,7 @@ export function Onboarding() {
               <span key={i} className={i < step ? 'is-on' : ''} />
             ))}
           </span>
-          <button type="button" className="ob-back" onClick={() => setStep((s) => s - 1)} aria-label="もどる">
+          <button type="button" className="icon-btn ob-back" onClick={() => setStep((s) => s - 1)} aria-label="もどる">
             <Icon name="back" />
           </button>
           {/* 最後の画面はボタンで始めるので スキップは出さない */}
