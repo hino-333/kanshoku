@@ -303,8 +303,11 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   .lead{font-size:16px}
 }
 
-/* アプリの画面（白いフレームの画像） */
-.phone{width:100%;max-width:280px;margin:0 auto}
+/* アプリの画面（スマホの枠と動く画面） */
+.phone{width:100%;max-width:280px;margin:0 auto;position:relative;aspect-ratio:600/1227}
+/* 画面の動画（枠の画像を上にかさねる） */
+.phone video{position:absolute;left:4.73%;top:1.87%;width:90.54%;height:96.26%;object-fit:cover;border-radius:13.68%/6.29%;background:#fff}
+.phone__frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .pair{display:flex;justify-content:center;align-items:flex-start;gap:16px}
 .pair .phone{max-width:240px;min-width:0;flex:1}
 .pair .phone--low{margin-top:56px}
@@ -801,7 +804,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
               <li class="rv"><svg class="ways__ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-voice"/></svg><b>声で</b><span>調べたい言葉を声に出して調べる。<br>例：「りれきしょってどう書く？」</span></li>
             </ul>
           </div>
-          <figure class="feat__art rv"><img class="phone" src="img/app/ph-search.webp" alt="調べる画面 ことばを入れる欄の下にカメラで・声でのボタンと最近しらべたことばが並ぶ" width="600" height="1227" loading="lazy" decoding="async"></figure>
+          <figure class="feat__art rv"><div class="phone" role="img" aria-label="調べる画面 ことばを入れる欄の下にカメラで・声でのボタンと最近しらべたことばが並ぶ"><video src="video/ph-search.mp4" poster="video/ph-search.webp" muted loop playsinline preload="none" aria-hidden="true"></video><img class="phone__frame" src="img/app/phone-frame.webp" alt="" width="600" height="1227" loading="lazy" decoding="async"></div></figure>
         </div>
 
         <div class="block">
@@ -810,7 +813,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
             <p class="lead">読み・意味・使い方・書き順が一目で分かる！</p>
           </div>
           <div class="spec__body">
-            <figure class="rv"><img class="phone" src="img/app/ph-word.webp" alt="御中を調べた画面 読みのおんちゅうと意味と例文が出ている" width="600" height="1227" loading="lazy" decoding="async"></figure>
+            <figure class="rv"><div class="phone" role="img" aria-label="御中を調べた画面 読みのおんちゅうと意味と例文が出ている"><video src="video/ph-word.mp4" poster="video/ph-word.webp" muted loop playsinline preload="none" aria-hidden="true"></video><img class="phone__frame" src="img/app/phone-frame.webp" alt="" width="600" height="1227" loading="lazy" decoding="async"></div></figure>
             <div>
               <div class="spec__cards">
                 <div class="card rv">
@@ -868,8 +871,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
             </ul>
           </div>
           <div class="feat__art pair rv">
-            <img class="phone" src="img/app/ph-tags.webp" alt="あつめた漢字に入れる画面 読み・書き・意味のタグをえらぶ" width="600" height="1227" loading="lazy" decoding="async">
-            <img class="phone phone--low" src="img/app/ph-pocket.webp" alt="あつめた漢字の画面 タグのついたことばのカードが並ぶ" width="600" height="1227" loading="lazy" decoding="async">
+            <div class="phone" role="img" aria-label="あつめた漢字に入れる画面 読み・書き・意味のタグをえらぶ"><video src="video/ph-tags.mp4" poster="video/ph-tags.webp" muted loop playsinline preload="none" aria-hidden="true"></video><img class="phone__frame" src="img/app/phone-frame.webp" alt="" width="600" height="1227" loading="lazy" decoding="async"></div>
+            <div class="phone phone--low" role="img" aria-label="あつめた漢字の画面 タグのついたことばのカードが並ぶ"><video src="video/ph-pocket.mp4" poster="video/ph-pocket.webp" muted loop playsinline preload="none" aria-hidden="true"></video><img class="phone__frame" src="img/app/phone-frame.webp" alt="" width="600" height="1227" loading="lazy" decoding="async"></div>
           </div>
         </div>
       </div>
@@ -890,14 +893,14 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>途中でやめても後で続きから遊べる</li>
             </ul>
           </div>
-          <figure class="feat__art rv"><img class="phone" src="img/app/ph-play.webp" alt="あそぶ画面 遊び方と難しさのカードをえらぶ" width="600" height="1227" loading="lazy" decoding="async"></figure>
+          <figure class="feat__art rv"><div class="phone" role="img" aria-label="あそぶ画面 遊び方と難しさのカードをえらぶ"><video src="video/ph-play.mp4" poster="video/ph-play.webp" muted loop playsinline preload="none" aria-hidden="true"></video><img class="phone__frame" src="img/app/phone-frame.webp" alt="" width="600" height="1227" loading="lazy" decoding="async"></div></figure>
         </div>
 
         <div class="block">
           <div class="head rv"><h3 class="h3">遊び方は2つ</h3></div>
           <div class="games" style="margin-top:32px">
             <article class="game rv">
-              <img class="phone" src="img/app/ph-write.webp" alt="漢字を書く画面 まな板に御と手で書いてある" width="600" height="1227" loading="lazy" decoding="async">
+              <div class="phone" role="img" aria-label="漢字を書く画面 まな板に御と手で書いてある"><video src="video/ph-write.mp4" poster="video/ph-write.webp" muted loop playsinline preload="none" aria-hidden="true"></video><img class="phone__frame" src="img/app/phone-frame.webp" alt="" width="600" height="1227" loading="lazy" decoding="async"></div>
               <div>
                 <p class="game__name"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gameWrite"/></svg>漢字を書く</p>
                 <p class="game__desc">読みと例文を見て、問題の漢字を<br>まな板に手で書く。</p>
@@ -909,7 +912,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
               </div>
             </article>
             <article class="game rv">
-              <img class="phone" src="img/app/ph-match.webp" alt="答えをえらぶ画面 割愛の読みを4つの中からえらんで正解した" width="600" height="1227" loading="lazy" decoding="async">
+              <div class="phone" role="img" aria-label="答えをえらぶ画面 割愛の読みを4つの中からえらんで正解した"><video src="video/ph-match.mp4" poster="video/ph-match.webp" muted loop playsinline preload="none" aria-hidden="true"></video><img class="phone__frame" src="img/app/phone-frame.webp" alt="" width="600" height="1227" loading="lazy" decoding="async"></div>
               <div>
                 <p class="game__name"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gameMatch"/></svg>答えをえらぶ</p>
                 <p class="game__desc">読みや意味を3つか4つの選択肢の<br>中から選ぶ。</p>
@@ -983,7 +986,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
               <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>食べるとパートナーのまんぷく度がアップ</li>
             </ul>
           </div>
-          <figure class="feat__art rv"><img class="phone" src="img/app/ph-reward.webp" alt="できあがりの画面 おにぎりとおまけのたいやきと家具の引き出しをもらった" width="600" height="1227" loading="lazy" decoding="async"></figure>
+          <figure class="feat__art rv"><div class="phone" role="img" aria-label="できあがりの画面 おにぎりとおまけのたいやきと家具の引き出しをもらった"><video src="video/ph-reward.mp4" poster="video/ph-reward.webp" muted loop playsinline preload="none" aria-hidden="true"></video><img class="phone__frame" src="img/app/phone-frame.webp" alt="" width="600" height="1227" loading="lazy" decoding="async"></div></figure>
         </div>
 
         <div class="block">
@@ -1009,8 +1012,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
             </ul>
           </div>
           <div class="feat__art pair rv">
-            <img class="phone" src="img/app/ph-decor.webp" alt="模様替えの画面 かべ・家具・ゆかのタブから家具をえらぶ" width="600" height="1227" loading="lazy" decoding="async">
-            <img class="phone phone--low" src="img/app/ph-room.webp" alt="お部屋の画面 家具が置かれた部屋にパートナーがいる" width="600" height="1227" loading="lazy" decoding="async">
+            <div class="phone" role="img" aria-label="模様替えの画面 かべ・家具・ゆかのタブから家具をえらぶ"><video src="video/ph-decor.mp4" poster="video/ph-decor.webp" muted loop playsinline preload="none" aria-hidden="true"></video><img class="phone__frame" src="img/app/phone-frame.webp" alt="" width="600" height="1227" loading="lazy" decoding="async"></div>
+            <div class="phone phone--low" role="img" aria-label="お部屋の画面 家具が置かれた部屋にパートナーがいる"><video src="video/ph-room.mp4" poster="video/ph-room.webp" muted loop playsinline preload="none" aria-hidden="true"></video><img class="phone__frame" src="img/app/phone-frame.webp" alt="" width="600" height="1227" loading="lazy" decoding="async"></div>
           </div>
         </div>
       </div>
@@ -1040,7 +1043,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
               <li class="rv"><span class="ways__n" aria-hidden="true"></span><b>しらべ放題プラン</b><span>まんぷく度が0でも何回でも調べられる！<br>月300円。（今は授業用のデモなので、<br>申し込んでもお金はかかりません。）</span></li>
             </ol>
           </div>
-          <figure class="feat__art rv"><img class="phone" src="img/app/ph-hungry.webp" alt="まんぷく度が0の画面 1問こたえて1回しらべるボタンとごはんをあげるボタン" width="600" height="1227" loading="lazy" decoding="async"></figure>
+          <figure class="feat__art rv"><div class="phone" role="img" aria-label="まんぷく度が0の画面 1問こたえて1回しらべるボタンとごはんをあげるボタン"><video src="video/ph-hungry.mp4" poster="video/ph-hungry.webp" muted loop playsinline preload="none" aria-hidden="true"></video><img class="phone__frame" src="img/app/phone-frame.webp" alt="" width="600" height="1227" loading="lazy" decoding="async"></div></figure>
         </div>
 
         <div class="small-cards">
@@ -1102,7 +1105,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     <!-- はじめる -->
     <section class="start" id="start" aria-labelledby="s8-title">
       <div class="inner start__in">
-        <figure class="start__art rv"><img class="phone" src="img/app/ph-onboard.webp" alt="はじめての案内 パートナーになまえをつける画面" width="600" height="1227" loading="lazy" decoding="async"></figure>
+        <figure class="start__art rv"><div class="phone" role="img" aria-label="はじめての案内 パートナーをえらんで名前をつける画面"><video src="video/ph-onboard.mp4" poster="video/ph-onboard.webp" muted loop playsinline preload="none" aria-hidden="true"></video><img class="phone__frame" src="img/app/phone-frame.webp" alt="" width="600" height="1227" loading="lazy" decoding="async"></div></figure>
         <div class="start__text">
           <h2 class="start__title rv" id="s8-title">漢食、<span class="nw">始めてみない？</span></h2>
           <p class="rv">初めに名前をつけてあげてください。<br>パートナーがあなたを楽しみに待っています！</p>
@@ -1823,6 +1826,16 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     so.disconnect();
   }), { threshold: 0.6 });
   if (strokeBtns[0]) so.observe(strokeBtns[0]);
+
+  // スマホの画面の動画：見えている間だけ動かす（動きを減らす設定のときは表紙のコマのまま）
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const vo = new IntersectionObserver((es) => es.forEach((en) => {
+      const v = en.target;
+      if (en.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    }), { threshold: 0.35 });
+    document.querySelectorAll('.phone video').forEach((v) => vo.observe(v));
+  }
 })();
 </script>
 </body>
