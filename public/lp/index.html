@@ -35,8 +35,9 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   height:72px;padding:0 20px;padding-top:env(safe-area-inset-top,0px);box-sizing:content-box;pointer-events:none}
 .top a,.top button{pointer-events:auto}
 .top{align-items:flex-start;height:auto;padding-top:12px;padding-top:calc(12px + env(safe-area-inset-top,0px))}
-.top__right{display:flex;flex-direction:column;align-items:center;gap:4px}
-.top__skip{height:32px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:var(--primary);font:700 14px/1 var(--font);text-shadow:0 0 8px rgba(255,255,255,.9);cursor:pointer;transition:opacity .3s ease}
+/* スキップするは はじめるボタンの右はしにそろえる */
+.top__right{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.top__skip{height:32px;padding:0 0 0 12px;border:0;border-radius:12px;background:transparent;color:var(--primary);font:700 14px/1 var(--font);text-shadow:0 0 8px rgba(255,255,255,.9);cursor:pointer;transition:opacity .3s ease}
 .top__skip:hover{opacity:.7}
 .top__skip.is-off{opacity:0;pointer-events:none}
 .top__skip:focus-visible{outline:4px solid var(--primary);outline-offset:2px}
@@ -53,7 +54,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   .top__logo img{width:80px}
   .top__start{height:52px;padding:0 32px;font-size:18px}
   .top{padding-top:20px}
-  .top__skip{height:36px;font-size:16px}
+  .top__skip{height:36px;font-size:16px;margin-top:20px}
 }
 
 /* ---------- スクロールで進むシーン ---------- */
@@ -370,6 +371,20 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .pal{display:flex;flex-direction:column;align-items:center;gap:12px;padding:24px 12px 20px;border-radius:24px;background:#fff;text-align:center}
 .pal img{width:100%;max-width:160px;height:160px;object-fit:contain}
 .pal b{font-size:20px;color:var(--ink-strong)}
+/* 4匹とも ちがう動きで楽しそうに（足元を支点に） */
+.pal img{transform-origin:50% 100%}
+.pal--ojisan img{animation:pal-rock 2.6s ease-in-out infinite}
+.pal--hamster img{animation:pal-hop 1.1s ease-in-out infinite}
+.pal--dog img{animation:pal-wag 1.6s ease-in-out infinite}
+.pal--owl img{animation:pal-tilt 3.2s ease-in-out infinite}
+/* おじさん：のんびり左右にゆれる */
+@keyframes pal-rock{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+/* ハムスター：ぴょこぴょこ跳ねる（着地でちょっとつぶれる） */
+@keyframes pal-hop{0%,100%{transform:translateY(0) scale(1.04,.96)}15%{transform:translateY(0) scale(1)}45%{transform:translateY(-14px) scale(.98,1.02)}75%{transform:translateY(0) scale(1)}}
+/* 犬：うれしくて ぷるぷる体をふる → ひと休み */
+@keyframes pal-wag{0%,55%,100%{transform:rotate(0)}10%{transform:rotate(-7deg)}20%{transform:rotate(7deg)}30%{transform:rotate(-6deg)}40%{transform:rotate(5deg)}48%{transform:rotate(-2deg)}}
+/* ふくろう：首をかしげて ふわっと浮く */
+@keyframes pal-tilt{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-8deg) translateY(-4px)}50%{transform:rotate(0) translateY(-8px)}75%{transform:rotate(8deg) translateY(-4px)}}
 @media (min-width:880px){.pals{grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}.pal{padding:32px 20px 28px}.pal img{max-width:200px;height:200px}}
 
 /* ---------- 01 調べる ---------- */
@@ -584,6 +599,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   .h2-rise{opacity:1}
   .hero.is-dog .h2-char,.hero.is-dog .hero__shake,.hero.is-dog .h2-rise,.hero.is-dog .h2-f .h2-bob{animation:none!important}
   .deco{animation:none}
+  .pal img{animation:none!important}
   .top__menu,.mmenu{transition:none}
 }
 </style>
@@ -692,8 +708,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
           <div class="hero__box" id="heroBox">
             <span class="hx h2-char h2-ojisan"><img src="img/hero2/ojisan.webp" alt="おじさん" width="214" height="260"></span>
             <span class="hx h2-char h2-hamster"><img src="img/hero2/hamster.webp" alt="ハムスター" width="220" height="222"></span>
-            <span class="hx h2-char h2-dog"><img src="img/hero2/dog.webp" alt="いぬ" width="262" height="267"></span>
-            <span class="hx h2-char h2-owl"><img src="img/hero2/owl.webp" alt="フクロウ" width="256" height="265"></span>
+            <span class="hx h2-char h2-dog"><img src="img/hero2/dog.webp" alt="犬" width="262" height="267"></span>
+            <span class="hx h2-char h2-owl"><img src="img/hero2/owl.webp" alt="ふくろう" width="256" height="265"></span>
             <span class="hx h2-rise h2-logo"><img src="../assets/logo.svg" alt="漢食 KANSHOKU" width="650" height="560"></span>
             <span class="hx h2-rise h2-f h2-table" aria-hidden="true"><span class="h2-bob"><img src="img/hero2/table.webp" alt="" width="405" height="241"></span></span>
             <span class="hx h2-rise h2-f h2-carrot" aria-hidden="true"><span class="h2-bob"><img src="img/hero2/carrot.webp" alt="" width="146" height="65"></span></span>
@@ -758,10 +774,10 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
           <p class="lead">パートナーは4人の中から選べる。</p>
         </div>
         <ul class="pals">
-          <li class="pal rv"><img src="img/hero2/ojisan.webp" alt="" width="214" height="260" loading="lazy"><b>おじさん</b></li>
-          <li class="pal rv"><img src="img/hero2/hamster.webp" alt="" width="220" height="222" loading="lazy"><b>ハムスター</b></li>
-          <li class="pal rv"><img src="img/hero2/dog.webp" alt="" width="262" height="267" loading="lazy"><b>いぬ</b></li>
-          <li class="pal rv"><img src="img/hero2/owl.webp" alt="" width="256" height="265" loading="lazy"><b>フクロウ</b></li>
+          <li class="pal pal--ojisan rv"><img src="img/hero2/ojisan.webp" alt="" width="214" height="260" loading="lazy"><b>おじさん</b></li>
+          <li class="pal pal--hamster rv"><img src="img/hero2/hamster.webp" alt="" width="220" height="222" loading="lazy"><b>ハムスター</b></li>
+          <li class="pal pal--dog rv"><img src="img/hero2/dog.webp" alt="" width="262" height="267" loading="lazy"><b>犬</b></li>
+          <li class="pal pal--owl rv"><img src="img/hero2/owl.webp" alt="" width="256" height="265" loading="lazy"><b>ふくろう</b></li>
         </ul>
       </div>
     </section>
