@@ -37,7 +37,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .top{align-items:flex-start;height:auto;padding-top:12px;padding-top:calc(12px + env(safe-area-inset-top,0px))}
 /* スキップするは はじめるボタンの右はしにそろえる */
 .top__right{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-.top__skip{height:32px;padding:0 0 0 12px;border:0;border-radius:12px;background:transparent;color:var(--primary);font:700 14px/1 var(--font);text-shadow:0 0 8px rgba(255,255,255,.9);cursor:pointer;transition:opacity .3s ease}
+/* 右はしは ボタンの丸い角のぶん少し内側に入れて 見た目でそろえる（スマホはメニューのアイコンの右はしにそろう） */
+.top__skip{height:40px;padding:0 12px 0 12px;border:0;border-radius:12px;background:transparent;color:var(--primary);font:700 16px/1 var(--font);text-shadow:0 0 8px rgba(255,255,255,.9);cursor:pointer;transition:opacity .3s ease}
 .top__skip:hover{opacity:.7}
 .top__skip.is-off{opacity:0;pointer-events:none}
 .top__skip:focus-visible{outline:4px solid var(--primary);outline-offset:2px}
@@ -54,7 +55,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   .top__logo img{width:80px}
   .top__start{height:52px;padding:0 32px;font-size:18px}
   .top{padding-top:20px}
-  .top__skip{height:36px;font-size:16px;margin-top:20px}
+  .top__skip{height:44px;padding-right:16px;font-size:18px;margin-top:16px}
 }
 
 /* ---------- スクロールで進むシーン ---------- */
