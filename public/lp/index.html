@@ -365,7 +365,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .nw{white-space:nowrap}
 .kb{display:inline-block;position:relative;font-size:1.2em;line-height:1;color:var(--primary)}
 .about .kb,.start .kb{color:var(--sun)}
-.kb__c{display:inline-block;transform-origin:50% 100%}
+.kb__c{display:inline-block;transform-origin:50% 100%;transition:transform .3s ease}
 .kb--bite.is-on .kb__c{-webkit-mask:var(--bite) 0 0/100% 100% no-repeat;mask:var(--bite) 0 0/100% 100% no-repeat;transform:rotate(var(--tilt));animation:kbtilt .5s cubic-bezier(.3,1.4,.5,1)}
 .kb i{position:absolute;background:currentColor;border-radius:30%;opacity:0;pointer-events:none;transform:translate(var(--fx),var(--fy)) scale(.4);
   transition:opacity .12s ease,transform .5s cubic-bezier(.2,1.3,.4,1)}
@@ -1757,22 +1757,21 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     addEventListener('resize', () => { if (innerWidth === lw) return; lw = innerWidth; clearTimeout(lt); lt = setTimeout(layout, 200); });
 
     // 見出しが画面のまん中あたり（上下30%をのぞいた所）に入って ちゃんと目に入ってから ガブッ
-    // まん中に来る前に通りすぎたら やめて 次にまん中へ来たときにかじる
-    const timers = new Map();
+    // かじったら 1秒後に元の字に戻って またかじる をくり返す（画面から出たら止めて元に戻す）
+    const BITE_IN = 700, HOLD = 1500, REST = 1000;                             // 最初の間 かじった形（動き0.5秒＋1秒） 元の字
+    const loops = new Map();
+    const setOn = (h, on) => h.querySelectorAll(on ? '.kb--bite' : '.kb').forEach((k) => k.classList.toggle('is-on', on));
     const bite = (h) => {
-      if (timers.has(h)) return;
-      const ks = [...h.querySelectorAll('.kb--bite:not(.is-on)')];
-      if (!ks.length) { ko.unobserve(h); return; }
-      if (reduce) { ks.forEach((k) => k.classList.add('is-on')); ko.unobserve(h); return; }
-      const ids = ks.map((k) => setTimeout(() => k.classList.add('is-on'), 700));
-      timers.set(h, ids);
-      setTimeout(() => { if (timers.get(h) === ids) { timers.delete(h); ko.unobserve(h); } }, 900);
+      if (loops.has(h) || !h.querySelector('.kb--bite')) return;
+      if (reduce) { setOn(h, true); return; }
+      const on = () => { setOn(h, true); loops.set(h, setTimeout(off, HOLD)); };
+      const off = () => { setOn(h, false); loops.set(h, setTimeout(on, REST)); };
+      loops.set(h, setTimeout(on, BITE_IN));
     };
-    const cancel = (h) => { const ids = timers.get(h); if (!ids) return; ids.forEach(clearTimeout); timers.delete(h); };
-    const ko = new IntersectionObserver((es) => es.forEach((en) => {
-      if (en.isIntersecting) bite(en.target); else cancel(en.target);
-    }), { rootMargin: '-30% 0px -30% 0px', threshold: 0 });
-    heads.forEach((h) => ko.observe(h));
+    const stop = (h) => { if (!loops.has(h)) return; clearTimeout(loops.get(h)); loops.delete(h); setOn(h, false); };
+    const ko = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) bite(en.target); }), { rootMargin: '-30% 0px -30% 0px', threshold: 0 });
+    const vo = new IntersectionObserver((es) => es.forEach((en) => { if (!en.isIntersecting) stop(en.target); }), { threshold: 0 });
+    heads.forEach((h) => { ko.observe(h); vo.observe(h); });
     // ページのいちばん下まで来て まん中まで上がれない見出しは 見えていればかじる
     addEventListener('scroll', () => {
       if (innerHeight + scrollY < document.documentElement.scrollHeight - 4) return;
