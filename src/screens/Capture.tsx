@@ -15,6 +15,27 @@ function openFound(wordId: string, surface: string) {
   navigate(`/word/${wordId}?from=search`);
 }
 
+/* ============================================================ 資料にスマホをかざす絵 */
+function ScanArt() {
+  return (
+    <svg className="scan-art" viewBox="0 0 80 80" width="80" height="80">
+      <g className="scan-art__paper">
+        <rect x="12" y="12" width="44" height="56" rx="4" fill="var(--surface-warm)" />
+        <rect x="18" y="20" width="20" height="4" rx="2" fill="var(--ink-mute)" opacity=".5" />
+        <text x="34" y="52" textAnchor="middle" fontSize="20" fontWeight="800" fill="var(--ink-strong)">御</text>
+        <rect x="18" y="58" width="28" height="4" rx="2" fill="var(--ink-mute)" opacity=".5" />
+      </g>
+      <g className="scan-art__phone">
+        <rect x="24" y="16" width="30" height="48" rx="8" fill="var(--ink-strong)" />
+        <rect x="27" y="20" width="24" height="40" rx="5" fill="var(--surface)" />
+        <text className="scan-art__seen" x="39" y="47" textAnchor="middle" fontSize="16" fontWeight="800" fill="var(--primary)">御</text>
+        <path className="scan-art__box" d="M30 31v-3h3M45 28h3v3M48 49v3h-3M33 52h-3v-3" fill="none" stroke="var(--primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+        <rect className="scan-art__line" x="30" y="27" width="18" height="2" rx="1" fill="var(--primary)" />
+      </g>
+    </svg>
+  );
+}
+
 /* ============================================================ 確認・修正してから検索 */
 function ConfirmText({ initial, source, onRetry }: { initial: string; source: 'camera' | 'voice'; onRetry: () => void }) {
   const [text, setText] = useState(initial);
@@ -195,11 +216,11 @@ export function CameraSearch() {
         <div className="screen__body stack">
           {state === 'intro' && (
             <>
-              <div className="capture-hero card card--pad">
-                <div className="capture-hero__frame" aria-hidden="true">
-                  <span className="kanji">字</span>
+              <div className="capture-hero">
+                <div className="capture-hero__art" aria-hidden="true">
+                  <ScanArt />
                 </div>
-                <p className="lead">紙や画面に書かれた漢字を写すと文字を読み取って調べます</p>
+                <p className="lead capture-hero__lead">{'紙や画面に書かれた漢字を写すと\n文字を読み取って調べます'}</p>
               </div>
               <div className="stack stack--s">
                 {canLive && (

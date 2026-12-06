@@ -2748,20 +2748,72 @@
 .shutter:active {
   transform: scale(0.94);
 }
+/* 上に大きなアニメ その下に説明を真ん中ぞろえで置く */
 .capture-hero {
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 16px;
+  padding: 8px 0;
+  text-align: center;
 }
-.capture-hero__frame {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 80px;
-  height: 80px;
-  border-radius: 20px;
-  background: var(--primary-tint);
-  font-size: 44px;
+.capture-hero__art .scan-art {
+  width: 240px;
+  height: 240px;
+}
+/* 資料にスマホをかざす 近づける→枠が出て読み取る→離す をくり返す */
+.scan-art {
+  display: block;
+}
+.scan-art__paper {
+  transform: rotate(-6deg);
+  transform-origin: 34px 40px;
+}
+.scan-art__phone {
+  transform-origin: 39px 40px;
+  animation: scan-phone 3.6s cubic-bezier(.4, 0, .2, 1) infinite;
+}
+.scan-art__seen,
+.scan-art__box {
+  animation: scan-seen 3.6s ease infinite;
+}
+.scan-art__line {
+  animation: scan-line 3.6s ease-in-out infinite;
+}
+@keyframes scan-phone {
+  0%, 12%, 100% { opacity: 0; transform: translate(16px, 16px) rotate(14deg); }
+  24% { opacity: 1; }
+  34%, 82% { opacity: 1; transform: translate(0, 0) rotate(4deg); }
+  58% { transform: translate(0, -2px) rotate(4deg); }
+  92% { opacity: 0; }
+}
+@keyframes scan-seen {
+  0%, 34% { opacity: 0; }
+  42%, 80% { opacity: 1; }
+  88%, 100% { opacity: 0; }
+}
+@keyframes scan-line {
+  0%, 40% { opacity: 0; transform: translateY(0); }
+  44% { opacity: 1; }
+  64% { opacity: 1; transform: translateY(22px); }
+  68%, 100% { opacity: 0; transform: translateY(22px); }
+}
+:root[data-motion='reduce'] .scan-art *,
+:root[data-motion='reduce'] .scan-art__phone {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .scan-art * {
+    animation: none;
+  }
+}
+:root[data-motion='reduce'] .scan-art__line {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) .scan-art__line {
+    opacity: 0;
+  }
 }
 .progress {
   width: min(260px, 80%);
