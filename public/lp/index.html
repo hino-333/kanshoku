@@ -37,7 +37,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .top{align-items:flex-start;height:auto;padding-top:12px;padding-top:calc(12px + env(safe-area-inset-top,0px))}
 /* スキップするは はじめるボタンの右はしにそろえる */
 .top__right{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
-/* 右はしは ボタンの丸い角のぶん少し内側に入れて 見た目でそろえる（スマホはメニューのアイコンの右はしにそろう） */
+/* スマホはメニューのアイコンの右はしにそろえる パソコンは はじめるボタンの真ん中にそろえる */
 .top__skip{height:40px;padding:0 12px 0 12px;border:0;border-radius:12px;background:transparent;color:var(--primary);font:700 16px/1 var(--font);text-shadow:0 0 8px rgba(255,255,255,.9);cursor:pointer;transition:opacity .3s ease}
 .top__skip:hover{opacity:.7}
 .top__skip.is-off{opacity:0;pointer-events:none}
@@ -55,7 +55,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   .top__logo img{width:80px}
   .top__start{height:52px;padding:0 32px;font-size:18px}
   .top{padding-top:20px}
-  .top__skip{height:44px;padding-right:16px;font-size:18px;margin-top:16px}
+  .top__right{align-items:center}
+  .top__skip{height:44px;padding:0 12px;font-size:18px;margin-top:16px}
 }
 
 /* ---------- スクロールで進むシーン ---------- */
@@ -105,7 +106,9 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 /* 丸の中から顔を出すいぬ（でっかくなった丸と同じ位置に重ねる） */
 .ghost{position:absolute;z-index:5;border-radius:50%;background:var(--ink);display:none;pointer-events:none}
 .ghost.is-on{display:block}
-.peek{position:absolute;z-index:5;border-radius:50%;background:#fff;overflow:hidden;display:none;pointer-events:none}
+.peek{position:absolute;z-index:5;border-radius:50%;background:#d6f0fa;overflow:hidden;display:none;pointer-events:none}
+/* 丸の中はヒーローと同じかべ（ヒーローのかべと同じ位置に敷くので 丸が広がってもつなぎ目が見えない） */
+.peek__wall{position:absolute;background:#d6f0fa url(img/hero2/wall.webp) center top/cover no-repeat}
 .peek.is-on{display:block}
 .peek img{position:absolute;left:50%;width:64%;height:auto;margin-left:-32%;top:100%;
   transition:transform .32s cubic-bezier(.6,-.5,.7,.2)}
@@ -699,6 +702,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
       <div class="ghost" aria-hidden="true"></div>
       <div class="ghost" aria-hidden="true"></div>
       <div class="peek" id="peek">
+        <div class="peek__wall" id="peekWall" aria-hidden="true"></div>
         <p class="say" id="say">「御中だよ！」</p>
         <img src="../assets/character/dog-normal.webp" alt="" width="257" height="252">
       </div>
@@ -1155,7 +1159,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   const sweats = [$('sweat1'), $('sweat2')];
   const cap1 = $('cap1'), cap2 = $('cap2'), are = $('are');
   const fades = [...cap2.querySelectorAll('.fade')];
-  const kraft = $('kraft'), dot = $('dot'), peek = $('peek'), say = $('say');
+  const kraft = $('kraft'), dot = $('dot'), peek = $('peek'), say = $('say'), peekWall = $('peekWall');
   const others = [...are.querySelectorAll('.are-t, .ell i:not(#dot)')];
   const sideDots = [...are.querySelectorAll('.ell i:not(#dot)')];
   const ghosts = [...document.querySelectorAll('.ghost')];   // 左右の丸を画面の大きさで描いたもの
@@ -1327,6 +1331,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     if (autoStart !== null && (performance.now() - autoStart) / 1000 < 3.4) autoRaf = requestAnimationFrame(autoTick);
   }
   const INK = [0x47, 0x43, 0x38];
+  const SKY = [0xd6, 0xf0, 0xfa];
 
   // ヒーローの中身は画面に収まるように縮める
   function layoutHero() {
@@ -1383,7 +1388,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     const S2 = Math.max(S1, D / M.dot.d);
     others.forEach((el) => { el.style.opacity = 1 - span(u, 4.9, 5.8); });
     const wt = ease(span(u, 5.4, 6.2));
-    const dotColor = `rgb(${INK.map((c) => Math.round(c + (255 - c) * wt)).join(',')})`;
+    const dotColor = `rgb(${INK.map((c, i) => Math.round(c + (SKY[i] - c) * wt)).join(',')})`;   // 黒い丸 → ヒーローのかべの水色
     dot.style.background = dotColor;
 
     let S, tx, ty;
@@ -1414,6 +1419,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
       const cx = tx + S * M.dot.x, cy = ty + S * M.dot.y;
       Object.assign(peek.style, { left: cx - r / 2 + 'px', top: cy - r / 2 + 'px', width: r + 'px', height: r + 'px', background: dotColor });
       say.style.fontSize = Math.max(20, Math.round(r * 0.1 / 4) * 4) + 'px';   // 丸の大きさに合わせる
+      // かべの絵はヒーローのかべ（ステージより32px大きい）と同じ位置に置く 色が水色になるにつれて見えてくる
+      Object.assign(peekWall.style, { left: r / 2 - cx - 32 + 'px', top: r / 2 - cy - 32 + 'px', width: stage.clientWidth + 64 + 'px', height: stage.clientHeight + 64 + 'px', opacity: wt });
     }
     dot.style.visibility = swap ? 'hidden' : '';
     // 左右の丸も同じように入れかえる（拡大しすぎると四角っぽくゆがむため）
