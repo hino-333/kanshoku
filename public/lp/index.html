@@ -147,19 +147,21 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .h2-chest{left:915px;top:252px;width:113px}
 .h2-chest img{transform:rotate(21.1deg)}
 
-/* スマホのヒーロー（4人は2列 家具はロゴのまわり） */
-.is-sp .hero__box{width:390px;height:844px}
-.is-sp .h2-logo{left:83px;top:124px;width:224px}
-.is-sp .h2-ojisan{left:22px;top:418px;width:150px}
-.is-sp .h2-owl{left:206px;top:416px;width:166px}
-.is-sp .h2-hamster{left:28px;top:604px;width:162px}
-.is-sp .h2-dog{left:190px;top:582px;width:184px}
-.is-sp .h2-table{left:-14px;top:112px;width:104px}
-.is-sp .h2-carrot{left:112px;top:100px;width:58px}
-.is-sp .h2-cushion{left:2px;top:300px;width:88px}
-.is-sp .h2-clock{left:300px;top:100px;width:62px}
-.is-sp .h2-poster{left:316px;top:214px;width:60px}
-.is-sp .h2-chest{left:302px;top:318px;width:54px}
+/* スマホのヒーロー（アプリのはじめの画面と同じ配置 Figma 402×874 の値そのまま） */
+.is-sp .hero__box{width:402px;height:874px}
+.is-sp .h2-logo{left:80px;top:59px;width:242px;z-index:5}
+.is-sp .h2-ojisan{left:137px;top:347px;width:128px}
+.is-sp .h2-owl{left:223px;top:441px;width:128px;z-index:1}
+.is-sp .h2-hamster{left:34px;top:449px;width:128px;z-index:2}
+.is-sp .h2-dog{left:103px;top:413px;width:197px;z-index:3}
+/* 家具は中心の位置（アプリと同じく 真ん中を基準に置く） */
+.is-sp .h2-f{translate:-50% -50%;z-index:4}
+.is-sp .h2-table{left:15.7px;top:320.6px;width:96.7px}
+.is-sp .h2-carrot{left:101px;top:294.2px;width:49.6px}
+.is-sp .h2-cushion{left:86.7px;top:388px;width:72.2px}
+.is-sp .h2-clock{left:359.3px;top:290.2px;width:49.5px}
+.is-sp .h2-poster{left:387.6px;top:358.8px;width:57px}
+.is-sp .h2-chest{left:307px;top:370.4px;width:48px}
 
 /* 動き（丸が広がりきったら is-dog がつく） */
 .h2-char{transform:translateY(-1400px)}
@@ -223,6 +225,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .mmenu{display:none}
 @media (max-width:767px){
   .top__start{display:none}
+  /* スキップするは ロゴの高さの真ん中にそろえて 右はしの字の位置をロゴの左のよはく（20px）と同じにする */
+  .top__skip{position:absolute;right:8px;top:calc(env(safe-area-inset-top,0px) + 12px + 27.5px - 20px)}
   .top__menu{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:12px;background:none;color:var(--primary);cursor:pointer;
     opacity:0;transform:scale(.6);pointer-events:none;will-change:transform,opacity}
   .top .top__menu{pointer-events:none}
@@ -661,7 +665,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     <a class="mmenu__a" href="#pocket"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pocket"/></svg>あつめる</a>
     <a class="mmenu__a" href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play"/></svg>遊ぶ</a>
     <a class="mmenu__a" href="#feed"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-room"/></svg>ごちそうする</a>
-    <a class="mmenu__start" href="../">はじめる</a>
+    <a class="mmenu__start" href="../">漢食をはじめる！</a>
   </nav>
 </header>
 
@@ -1149,7 +1153,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   // ヒーローの大きさと青い波の形（ヒーローの座標）
   const HERO = {
     pc: { w: 1280, h: 832 },
-    sp: { w: 390, h: 844 },
+    sp: { w: 402, h: 874 },
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (id) => document.getElementById(id);
