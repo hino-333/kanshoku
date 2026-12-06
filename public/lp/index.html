@@ -354,7 +354,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 /* 見出しの漢字が かじられる（かじる虫は描かない かじった跡と食べかすだけ）
    かじる場所は字の形を測って 外側の角や辺から選ぶ（字の中まではかじらない）
    漢字の色：白や薄い水色の上はブルー 青の上はイエロー */
-.kb{display:inline-block;position:relative;line-height:1;color:var(--primary)}
+.nw{white-space:nowrap}
+.kb{display:inline-block;position:relative;font-size:1.2em;line-height:1;color:var(--primary)}
 .about .kb,.start .kb{color:var(--sun)}
 .kb__c{display:inline-block}
 .kb.is-on .kb__c{-webkit-mask:var(--bite) 0 0/100% 100% no-repeat;mask:var(--bite) 0 0/100% 100% no-repeat;animation:kbjolt .24s ease-out}
@@ -1082,7 +1083,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
       <div class="inner start__in">
         <figure class="start__art rv"><img class="phone" src="img/app/ph-onboard.webp" alt="はじめての案内 パートナーになまえをつける画面" width="600" height="1227" loading="lazy" decoding="async"></figure>
         <div class="start__text">
-          <h2 class="start__title rv" id="s8-title">漢食、始めてみない？</h2>
+          <h2 class="start__title rv" id="s8-title">漢食、<span class="nw">始めてみない？</span></h2>
           <p class="rv">初めに名前をつけてあげてください。<br>きっとパートナーはあなたを楽しみに待っています！</p>
           <a class="start__btn rv" href="../">はじめる<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
@@ -1609,7 +1610,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   const ig = ink.getContext('2d', { willReadFrequently: true });
   const rnd = (seed) => { const x = Math.sin(seed * 12.9898) * 43758.5453; return x - Math.floor(x); };   // 毎回同じになる乱数
   const inkOf = new Map();
-  const R = 19, MIN_INK = 80;                                                   // かじった所に これだけインクがないと「かじってない」に見える
+  // かじるのは 角を少しだけ（小さな丸と 小さな歯のあと3つ）
+  const R = 11, MIN_INK = 22;                                                   // かじった所に これだけインクがないと「かじってない」に見える
   function glyphInk(ch) {
     if (inkOf.has(ch)) return inkOf.get(ch);
     ig.clearRect(0, 0, 100, 100);
@@ -1621,31 +1623,37 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     const d = ig.getImageData(0, 0, 100, 100).data;
     let x0 = 100, y0 = 100, x1 = 0, y1 = 0;
     for (let y = 0; y < 100; y++) for (let x = 0; x < 100; x++) if (d[(y * 100 + x) * 4 + 3] > 128) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-    const inkIn = (cx, cy) => { let n = 0; for (let y = 0; y < 100; y += 2) for (let x = 0; x < 100; x += 2) if ((x - cx) ** 2 + (y - cy) ** 2 < R * R && d[(y * 100 + x) * 4 + 3] > 128) n++; return n; };
-    // 上と下それぞれ 字のはしから はしまで5か所を試す。インクが少なければ 字の内がわへ少しずつ寄せる
-    const side = (top) => [0, 0.25, 0.5, 0.75, 1].map((f) => {
-      const cx = f === 0 ? x0 - 3 : f === 1 ? x1 + 3 : x0 + (x1 - x0) * f;
-      let cy = top ? y0 - 3 : y1 + 3, n = inkIn(cx, cy);
-      for (let s = 1; s <= 4 && n < MIN_INK / 2; s++) { const yy = top ? y0 - 3 + s * 3 : y1 + 3 - s * 3; const nn = inkIn(cx, yy); if (nn > n) { n = nn; cy = yy; } }
-      return { cx, cy, n };
-    });
-    const m = { top: side(true), bottom: side(false), mx: (x0 + x1) / 2, my: (y0 + y1) / 2 }; inkOf.set(ch, m); return m;
+    const inkIn = (cx, cy) => { let n = 0; for (let y = Math.max(0, Math.floor(cy - R)); y <= Math.min(99, cy + R); y++) for (let x = Math.max(0, Math.floor(cx - R)); x <= Math.min(99, cx + R); x++) if ((x - cx) ** 2 + (y - cy) ** 2 < R * R && d[(y * 100 + x) * 4 + 3] > 128) n++; return n / 4; };
+    const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+    // 4つの角から 字のまん中へ向かって 線に届くまで少しずつ寄せる（届かない角は使わない）
+    const corner = (sx, sy) => {
+      for (let s = 0; s <= 8; s++) {
+        const cx = sx + (mx - sx) * s * 0.05, cy = sy + (my - sy) * s * 0.05, n = inkIn(cx, cy);
+        if (n >= MIN_INK) return { cx, cy, n, s };
+      }
+      return null;
+    };
+    const m = {
+      top: [corner(x1 + 4, y0 - 4), corner(x0 - 4, y0 - 4)].filter(Boolean),
+      bottom: [corner(x1 + 4, y1 + 4), corner(x0 - 4, y1 + 4)].filter(Boolean),
+      mx, my,
+    };
+    inkOf.set(ch, m); return m;
   }
   function biteOf(ch, side, n) {
     const g = glyphInk(ch);
-    const enough = (sd) => g[sd].some((p) => p.n >= MIN_INK);
-    if (!enough(side) && enough(side === 'top' ? 'bottom' : 'top')) side = side === 'top' ? 'bottom' : 'top';   // その側にインクが少ない字は 反対側をかじる
-    const spots = g[side];
-    // 角を先に使う。角にインクが足りない字だけ 1/4の所 それでもだめなら まん中をかじる
-    let cand = [];
-    for (const grp of [[0, 4], [1, 3], [2]]) { cand = grp.map((i) => spots[i]).filter((p) => p.n >= MIN_INK); if (cand.length) break; }
-    if (!cand.length) { const best = Math.max(...spots.map((p) => p.n)); cand = spots.filter((p) => p.n === best); }
+    const other = side === 'top' ? 'bottom' : 'top';
+    if (!g[side].length && g[other].length) side = other;                     // その側の角に線がない字は 反対側の角をかじる
+    let cand = g[side];
+    if (!cand.length) return null;
+    const near = Math.min(...cand.map((p) => p.s));
+    cand = cand.filter((p) => p.s <= near + 2);                                // 外がわの角を優先して 字ごとに左右を変える
     const { cx, cy, n: inkN } = cand[(ch.codePointAt(0) + n) % cand.length];
-    const a = Math.atan2(g.my - cy, g.mx - cx) + (rnd(ch.codePointAt(0) + n * 7) - 0.5) * 0.5;   // 字の中心へ向かう向き（少しずつずらす）
-    let circles = `<circle cx="${cx}" cy="${cy}" r="${R}"/>`;
+    const a = Math.atan2(g.my - cy, g.mx - cx) + (rnd(ch.codePointAt(0) + n * 7) - 0.5) * 0.4;   // 字の中心へ向かう向き
+    let circles = `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${R}"/>`;
     for (let t = 0; t < 3; t++) {                                              // 同じ大きさの歯のあと3つ
-      const b = a + (-34 + t * 34) * Math.PI / 180;
-      circles += `<circle cx="${(cx + R * Math.cos(b)).toFixed(1)}" cy="${(cy + R * Math.sin(b)).toFixed(1)}" r="8"/>`;
+      const b = a + (-36 + t * 36) * Math.PI / 180;
+      circles += `<circle cx="${(cx + R * Math.cos(b)).toFixed(1)}" cy="${(cy + R * Math.sin(b)).toFixed(1)}" r="4.5"/>`;
     }
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><defs><mask id="m" maskUnits="userSpaceOnUse" x="-50" y="-50" width="200" height="200"><rect x="-50" y="-50" width="200" height="200" fill="#fff"/><g fill="#000">${circles}</g></mask></defs><rect width="100" height="100" mask="url(#m)"/></svg>`;
     return { url: `url("data:image/svg+xml,${encodeURIComponent(svg)}")`, a, fx: Math.min(Math.max(cx, 8), 92) / 100, ink: inkN, side };
@@ -1684,43 +1692,49 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
         if (!kbs.length) return;
         const cs = getComputedStyle(h);
         const fs = parseFloat(cs.fontSize);
+        const kf = parseFloat(getComputedStyle(kbs[0]).fontSize);                // 漢字はまわりより一回り大きい
         const lh = parseFloat(cs.lineHeight) || fs * 1.5;
         const hr = h.getBoundingClientRect();
         const rects = kbs.map((k) => k.getBoundingClientRect());
         const first = Math.min(...rects.map((r) => r.top));
         const last = Math.max(...rects.map((r) => r.top));
         const oneLine = hr.height < lh * 1.5;
-        const topE = hr.top + (lh - fs) / 2;
-        const botE = hr.bottom - (lh - fs) / 2;
-        const lastIsKanjiLine = botE - (last + fs) < fs * 0.5;
+        const topE = Math.min(hr.top + (lh - fs) / 2, first + kf * 0.06);
+        const botE0 = hr.bottom - (lh - fs) / 2;
+        const lastIsKanjiLine = botE0 - (last + kf) < fs * 0.5;
+        const botE = lastIsKanjiLine ? Math.max(botE0, last + kf * 0.95) : botE0;
         kbs.forEach((k, n) => {
           const r = rects[n];
           let side = oneLine ? (n % 2 ? 'bottom' : 'top') : (Math.abs(r.top - first) < 2 ? 'top' : (Math.abs(r.top - last) < 2 && lastIsKanjiLine ? 'bottom' : 'top'));
           const m = biteOf(k.textContent, side, n + hi);
+          if (!m) { k.dataset.side = ''; return; }
           k.style.setProperty('--bite', m.url);
-          k.style.setProperty('--jx', (-Math.cos(m.a) * 0.04).toFixed(3) + 'em');
-          k.style.setProperty('--jy', (-Math.sin(m.a) * 0.04).toFixed(3) + 'em');
+          k.style.setProperty('--jx', (-Math.cos(m.a) * 0.03).toFixed(3) + 'em');
+          k.style.setProperty('--jy', (-Math.sin(m.a) * 0.03).toFixed(3) + 'em');
           side = m.side; k.dataset.side = side; k.dataset.fx = m.fx; k.dataset.ink = m.ink;
           // 上の角は1行目だけ 下の角は最後の行だけ 食べかすの候補にする
           k.dataset.edge = (side === 'top' && Math.abs(r.top - first) < 2) || (side === 'bottom' && Math.abs(r.top - last) < 2 && lastIsKanjiLine) ? 1 : 0;
         });
-        const u = Math.min(fs, 64) / fs;                                         // 大きな見出しでも 食べかすは大きくしすぎない
+        const u = Math.min(fs, 64);                                              // 大きな見出しでも 食べかすは大きくしすぎない
         ['top', 'bottom'].forEach((side, si) => {
           const list = kbs.map((k, n) => ({ k, r: rects[n] })).filter((o) => o.k.dataset.side === side && o.k.dataset.edge === '1');
           if (!list.length) return;
           list.forEach((o) => { o.x = o.r.left + o.r.width * +o.k.dataset.fx; });     // かじった所の真上か真下
           const picks = [list[(hi + si) % list.length]];
-          const far = list.filter((o) => Math.abs(o.x - picks[0].x) > Math.min(fs, 64) * 1.3);
+          const far = list.filter((o) => Math.abs(o.x - picks[0].x) > u * 1.3);
           if (far.length) picks.push(far[(hi * 3 + si) % far.length]);
           picks.forEach((o, pn) => {
             const pat = PAT[(hi + pn * 2 + si) % PAT.length];
-            const gap = 0.16 * Math.min(fs, 64);
-            const cy = side === 'top' ? topE - gap - 0.08 * fs * u : botE + gap + 0.08 * fs * u;
+            const gap = 0.16 * u;
+            const cy = side === 'top' ? topE - gap - 0.08 * u : botE + gap + 0.08 * u;
             pat.forEach(([dx, dy, w]) => {
               const i = document.createElement('i');
-              const W = Math.max(w * u, (w >= 0.1 ? 4.5 : w >= 0.07 ? 3.5 : 2.8) / fs), X = (o.x - o.r.left) / fs + dx * u, Y = (cy - o.r.top) / fs + (side === 'top' ? -dy : dy) * u;
-              const fx = ((o.x - o.r.left) / fs - X) * 0.8, fy = ((side === 'top' ? 0 : 1) - Y) * 0.8;   // かじった角から飛び出す
-              i.style.cssText = `width:${W.toFixed(3)}em;height:${W.toFixed(3)}em;left:${(X - W / 2).toFixed(3)}em;top:${(Y - W / 2).toFixed(3)}em;--fx:${fx.toFixed(3)}em;--fy:${fy.toFixed(3)}em`;
+              // ここまでは px で決めて 最後に漢字の大きさ（em）に直す
+              const W = Math.max(w * u, w >= 0.1 ? 4.5 : w >= 0.07 ? 3.5 : 2.8);
+              const X = o.x - o.r.left + dx * u, Y = cy - o.r.top + (side === 'top' ? -dy : dy) * u;
+              const fx = (o.x - o.r.left - X) * 0.8, fy = ((side === 'top' ? 0 : o.r.height) - Y) * 0.8;   // かじった角から飛び出す
+              const em = (v) => (v / kf).toFixed(3) + 'em';
+              i.style.cssText = `width:${em(W)};height:${em(W)};left:${em(X - W / 2)};top:${em(Y - W / 2)};--fx:${em(fx)};--fy:${em(fy)}`;
               o.k.append(i);
             });
           });
