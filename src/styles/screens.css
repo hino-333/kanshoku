@@ -2663,6 +2663,15 @@
   width: 100%;
   height: 100%;
 }
+.ob-feed__table-fit {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  height: 100%;
+  aspect-ratio: 405 / 241;
+  /* 絵の中身は 405 のうち 0〜334 にある → 中身の真ん中が枠の真ん中に来るよう 8.8% 右へ */
+  translate: calc(-50% + 8.8%) 0;
+}
 
 /* ============================================================ カメラ・声 */
 .viewfinder {

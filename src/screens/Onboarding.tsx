@@ -370,8 +370,11 @@ function FeedDemo({ species, name }: { species: Species; name: string }) {
               おにぎり
             </span>
             <span className="ob-feed__item">
+              {/* テーブルの絵は右に透明な余白があるので 絵の幅の分だけ右へずらして真ん中に見せる */}
               <span className="ob-feed__art">
-                <AssetImage def={ASSETS.furniture.table_dots} decorative />
+                <span className="ob-feed__table-fit">
+                  <AssetImage def={ASSETS.furniture.table_dots} decorative />
+                </span>
               </span>
               水玉のテーブル
             </span>
