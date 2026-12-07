@@ -583,6 +583,13 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .start__btn:hover{transform:translateY(-4px)}
 .start__btn svg{width:24px;height:24px}
 .start__sub{font-size:16px}
+/* ストアのバッジ（公式の黒いバッジをそのまま使う 色や形は変えない） 体験版の下に小さめに並べる
+   まわりの空きは Apple の決まり（バッジの高さの1/4）以上をとる */
+.start__stores{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
+.start__stores a{display:block;line-height:0;border-radius:8px;transition:transform .2s cubic-bezier(.34,1.4,.5,1)}
+.start__stores a:hover{transform:translateY(-4px)}
+.start__stores a:focus-visible{outline:4px solid var(--cream);outline-offset:4px}
+.start__stores img{height:48px;width:auto}
 .start .phone{max-width:260px}
 @media (min-width:880px){
   .start{padding:128px 0}
@@ -1122,6 +1129,11 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
           <h2 class="start__title rv" id="s8-title">漢食、<span class="nw">始めてみない？</span></h2>
           <p class="rv">初めに名前をつけてあげてください。<br>パートナーがあなたを楽しみに待っています！</p>
           <a class="start__btn rv" href="../">体験版をはじめる<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <!-- ストアにはまだ出していないので 今は押しても動かない仮のリンク -->
+          <div class="start__stores rv">
+            <a href="#" data-soon aria-label="App Storeからダウンロード（準備中）"><img src="img/badge-appstore-ja.svg" alt="" width="131" height="48" loading="lazy"></a>
+            <a href="#" data-soon aria-label="Google Playで手に入れよう（準備中）"><img src="img/badge-googleplay-ja.png" alt="" width="163" height="48" loading="lazy"></a>
+          </div>
         </div>
       </div>
     </section>
@@ -1130,6 +1142,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
       <div class="inner">
         <img class="foot__logo" src="../assets/logo.svg" alt="漢食" width="80" height="69" loading="lazy">
         <p>読みの照合：JMdict<br>画数：KANJIDIC2（EDRDG CC BY-SA 4.0）<br>部首と書き順：KanjiVG（CC BY-SA 3.0）<br>文字の読み取り：tesseract.js（Apache License 2.0）<br>フォント：LINE Seed JP・Yusei Magic（SIL Open Font License 1.1）<br>アイコン：Fluent UI System Icons（MIT License）</p>
+        <p>Apple・Appleのロゴ・App StoreはApple Inc.の商標です<br>Google PlayとGoogle PlayのロゴはGoogle LLCの商標です</p>
         <p>©漢食</p>
       </div>
     </footer>
@@ -1847,6 +1860,9 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
     }), { threshold: 0.35 });
     document.querySelectorAll('.phone video').forEach((v) => vo.observe(v));
   }
+
+  // ストアのバッジは仮のリンクなので 押してもページの先頭に飛ばないようにする
+  document.querySelectorAll('[data-soon]').forEach((a) => a.addEventListener('click', (e) => e.preventDefault()));
 
   // よくある質問：高さを変えながら なめらかに開け閉めする（アプリのアコーディオンと同じ動き）
   // 閉じる途中は data-state="closing" をつけて 矢印をその時点で下に向ける
