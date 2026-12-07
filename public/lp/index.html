@@ -227,6 +227,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .hnav__a:focus-visible{outline:4px solid var(--primary);outline-offset:2px}
 @media (min-width:768px){.hnav{height:52px}.hnav__a{height:52px}}
 @media (min-width:880px){.hnav{gap:4px}.hnav__a{padding:0 12px}.hnav__a span{display:inline}}
+/* 広い画面では4つのことを画面の真ん中にそろえる（せまいと はじめるボタンにぶつかるので ロゴとボタンのあいだのまま） */
+@media (min-width:1120px){.hnav{position:absolute;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%)}}
 @media (min-width:768px){.is-after .top{padding-top:12px;padding-top:calc(12px + env(safe-area-inset-top,0px))}}
 /* スマホ：はじめるボタンのかわりにメニュー 4つのことはメニューに吸いこまれる */
 .top__menu{display:none}
