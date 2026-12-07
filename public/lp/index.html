@@ -56,7 +56,10 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   .top__start{height:52px;padding:0 32px;font-size:18px}
   .top{padding-top:20px}
   .top__right{align-items:center}
-  .top__skip{height:44px;padding:0 12px;font-size:18px;margin-top:16px}
+  /* はじまりの場面では はじめるを出さず アプリと同じく スキップするだけをロゴの高さの真ん中に置く
+     右はしの字の位置は ヘッダーのよはく（40px）にそろえる */
+  html:not(.is-after) .top__start{display:none}
+  .top__skip{position:absolute;right:28px;top:calc(20px + 34.5px - 22px);height:44px;padding:0 12px;font-size:18px}
 }
 
 /* ---------- スクロールで進むシーン ---------- */
