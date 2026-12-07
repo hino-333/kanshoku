@@ -132,6 +132,9 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .hero__box{position:absolute;left:0;top:0;width:1280px;height:832px;transform-origin:0 0}
 .hx{position:absolute;display:block}
 .hx img{display:block;width:100%;height:auto}
+/* 家具はキャラクターのうしろ */
+.h2-char{z-index:1}
+.h2-f{z-index:0}
 .h2-logo{left:450px;top:65px;width:380px}
 .h2-ojisan{left:83px;top:443px;width:238px}
 .h2-hamster{left:315px;top:508px;width:281px}
@@ -154,12 +157,12 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
    箱の高さは 4人の下に進む印のぶん（84px）だけ残す */
 .is-sp .hero__box{width:402px;height:756px}
 .is-sp .h2-logo{left:81px;top:20px;width:240px;z-index:5}
-.is-sp .h2-ojisan{left:127.6px;top:325.0px;width:166.4px}
-.is-sp .h2-owl{left:226.5px;top:447.2px;width:166.4px;z-index:1}
-.is-sp .h2-hamster{left:9.1px;top:457.6px;width:166.4px;z-index:2}
-.is-sp .h2-dog{left:83.3px;top:410.8px;width:256.1px;z-index:3}
-/* 家具は中心の位置（アプリと同じく 真ん中を基準に置く） */
-.is-sp .h2-f{translate:-50% -50%;z-index:4}
+.is-sp .h2-ojisan{left:127.6px;top:325.0px;width:166.4px;z-index:1}
+.is-sp .h2-owl{left:226.5px;top:447.2px;width:166.4px;z-index:2}
+.is-sp .h2-hamster{left:9.1px;top:457.6px;width:166.4px;z-index:3}
+.is-sp .h2-dog{left:83.3px;top:410.8px;width:256.1px;z-index:4}
+/* 家具は中心の位置（アプリと同じく 真ん中を基準に置く） キャラクターのうしろに置く */
+.is-sp .h2-f{translate:-50% -50%;z-index:0}
 .is-sp .h2-table{left:15.7px;top:290.7px;width:120.9px}
 .is-sp .h2-carrot{left:101.0px;top:256.4px;width:62.0px}
 .is-sp .h2-cushion{left:86.7px;top:378.3px;width:90.2px}
