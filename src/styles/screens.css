@@ -701,10 +701,11 @@
   height: 20px;
   margin-left: auto;
   color: var(--primary-deep);
-  transition: transform var(--t-mid);
+  transition: transform 0.25s ease;
 }
+/* LPのよくある質問と同じく 開くと半回転して上を向く */
 .more-card[open] .more-card__chev {
-  transform: scaleY(-1);
+  transform: rotate(180deg);
 }
 .kanji-list {
   margin: 0;

@@ -147,21 +147,22 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .h2-chest{left:915px;top:252px;width:113px}
 .h2-chest img{transform:rotate(21.1deg)}
 
-/* スマホのヒーロー（アプリのはじめの画面と同じ配置 Figma 402×874 の値そのまま） */
-.is-sp .hero__box{width:402px;height:874px}
-.is-sp .h2-logo{left:80px;top:59px;width:242px;z-index:5}
-.is-sp .h2-ojisan{left:137px;top:347px;width:128px}
-.is-sp .h2-owl{left:223px;top:441px;width:128px;z-index:1}
-.is-sp .h2-hamster{left:34px;top:449px;width:128px;z-index:2}
-.is-sp .h2-dog{left:103px;top:413px;width:197px;z-index:3}
+/* スマホのヒーロー（アプリのはじめの画面の並びを 4人と家具だけ1.3倍にして下のあきを詰める）
+   箱の高さは 4人の下に進む印のぶん（84px）だけ残す */
+.is-sp .hero__box{width:402px;height:756px}
+.is-sp .h2-logo{left:81px;top:20px;width:240px;z-index:5}
+.is-sp .h2-ojisan{left:127.6px;top:325.0px;width:166.4px}
+.is-sp .h2-owl{left:226.5px;top:447.2px;width:166.4px;z-index:1}
+.is-sp .h2-hamster{left:9.1px;top:457.6px;width:166.4px;z-index:2}
+.is-sp .h2-dog{left:83.3px;top:410.8px;width:256.1px;z-index:3}
 /* 家具は中心の位置（アプリと同じく 真ん中を基準に置く） */
 .is-sp .h2-f{translate:-50% -50%;z-index:4}
-.is-sp .h2-table{left:15.7px;top:320.6px;width:96.7px}
-.is-sp .h2-carrot{left:101px;top:294.2px;width:49.6px}
-.is-sp .h2-cushion{left:86.7px;top:388px;width:72.2px}
-.is-sp .h2-clock{left:359.3px;top:290.2px;width:49.5px}
-.is-sp .h2-poster{left:387.6px;top:358.8px;width:57px}
-.is-sp .h2-chest{left:307px;top:370.4px;width:48px}
+.is-sp .h2-table{left:15.7px;top:290.7px;width:120.9px}
+.is-sp .h2-carrot{left:101.0px;top:256.4px;width:62.0px}
+.is-sp .h2-cushion{left:86.7px;top:378.3px;width:90.2px}
+.is-sp .h2-clock{left:359.3px;top:251.2px;width:61.9px}
+.is-sp .h2-poster{left:387.6px;top:340.3px;width:71.2px}
+.is-sp .h2-chest{left:307.0px;top:355.4px;width:60.0px}
 
 /* 動き（丸が広がりきったら is-dog がつく） */
 .h2-char{transform:translateY(-1400px)}
@@ -196,7 +197,8 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 .scene--sp .caption{left:24px;top:612px;font-size:28px}
 
 /* ヒーローから下へ進む印（青い波の上） */
-.hero__cue{position:absolute;left:50%;bottom:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:2;width:56px;height:56px;margin-left:-28px;
+/* 舞台はバーが引っこんだ高さまであるので 下からではなく バーが出ているときの画面の下（svh）から置く */
+.hero__cue{position:absolute;left:50%;top:calc(100vh - 80px);top:calc(100svh - 80px - env(safe-area-inset-bottom,0px));z-index:2;width:56px;height:56px;margin-left:-28px;
   display:grid;place-items:center;color:var(--primary);opacity:0;pointer-events:none;transition:opacity .4s ease;border-radius:20px}
 .hero__cue svg{width:32px;height:32px;fill:currentColor}
 .hero.is-dog .hero__cue{opacity:1;pointer-events:auto;transition:opacity .4s ease 2s}
@@ -1153,7 +1155,7 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
   // ヒーローの大きさと青い波の形（ヒーローの座標）
   const HERO = {
     pc: { w: 1280, h: 832 },
-    sp: { w: 402, h: 874 },
+    sp: { w: 402, h: 756 },
   };
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (id) => document.getElementById(id);
