@@ -704,7 +704,7 @@
   transition: transform 0.25s ease;
 }
 /* LPのよくある質問と同じく 開くと半回転して上を向く */
-.more-card[open] .more-card__chev {
+.more-card[open]:not([data-state='closing']) .more-card__chev {
   transform: rotate(180deg);
 }
 .kanji-list {

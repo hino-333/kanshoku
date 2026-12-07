@@ -559,13 +559,13 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
 
 /* ---------- よくある質問 ---------- */
 .faq{display:grid;gap:12px;max-width:800px;margin:40px auto 0}
-.faq details{border-radius:20px;background:var(--pale)}
+.faq details{border-radius:20px;background:var(--pale);overflow:hidden}
 .faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;font-weight:700;color:var(--ink-strong);cursor:pointer;list-style:none}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary svg{flex:none;width:24px;height:24px;color:var(--primary);transition:transform .25s ease}
-.faq details[open] summary svg{transform:rotate(180deg)}
+.faq details[open]:not([data-state='closing']) summary svg{transform:rotate(180deg)}
 .faq details p{padding:0 24px 20px;color:var(--ink-body)}
-.faq summary:focus-visible{outline:4px solid var(--primary);outline-offset:0;border-radius:20px}
+.faq summary:focus-visible{outline:4px solid var(--primary);outline-offset:-4px;border-radius:20px}
 
 /* ---------- はじめる ---------- */
 .start{background:var(--primary);color:var(--cream);padding:96px 0;overflow:hidden;scroll-margin-top:64px}
@@ -1840,6 +1840,36 @@ html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--fo
       else v.pause();
     }), { threshold: 0.35 });
     document.querySelectorAll('.phone video').forEach((v) => vo.observe(v));
+  }
+
+  // よくある質問：高さを変えながら なめらかに開け閉めする（アプリのアコーディオンと同じ動き）
+  // 閉じる途中は data-state="closing" をつけて 矢印をその時点で下に向ける
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const faqAnims = new WeakMap();
+    document.querySelectorAll('.faq details').forEach((d) => {
+      const summary = d.querySelector('summary');
+      summary.addEventListener('click', (e) => {
+        e.preventDefault();
+        const from = d.offsetHeight;
+        faqAnims.get(d)?.cancel();
+        const closing = d.open && d.dataset.state !== 'closing';
+        let to;
+        if (closing) {
+          d.dataset.state = 'closing';
+          to = summary.offsetHeight;
+        } else {
+          delete d.dataset.state;
+          d.open = true;
+          to = d.offsetHeight;
+        }
+        const a = d.animate({ height: [from + 'px', to + 'px'] }, { duration: 280, easing: 'cubic-bezier(.4,0,.2,1)' });
+        faqAnims.set(d, a);
+        a.onfinish = () => {
+          faqAnims.delete(d);
+          if (closing) { d.open = false; delete d.dataset.state; }
+        };
+      });
+    });
   }
 })();
 </script>
